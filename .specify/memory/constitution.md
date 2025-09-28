@@ -71,6 +71,7 @@
 
 ## Arbeitsweise
 - Architektur: Klare Trennung zwischen Datenzugriff (HealthKit/WorkoutKit), Domänenlogik und Präsentationsschicht. Verwende Protokolle und Test-Doubles zur Entkopplung, wo sinnvoll für manuelle Prüfungen.
+- Projektstruktur: Wir arbeiten im Repository (CLI/Editor), verändern die bestehende Ordnerstruktur jedoch nicht. Neue Dateien oder Unterordner werden ausschließlich innerhalb der vorhandenen Struktur ergänzt (keine Verschiebungen/Löschungen bestehender Ordner). Die Datei `LiftVolt.xcodeproj/project.pbxproj` wird nie manuell editiert; Anpassungen daran erfolgen, falls nötig, ausschließlich durch dich in Xcode.
 - Entwicklungsprozess: Feature-Branches folgen dem `/specify → /plan → /tasks → /implement`-Workflow mit manuellen Testchecklisten als verpflichtendem Abschluss.
 - Dokumentation: Jede neue Funktion dokumentiert Metrikdefinition, HealthKit-Berechtigungen, Nutzerfluss und die zugehörige manuelle Prüfsequenz in `docs/` oder projektspezifischen Ordnern.
 - Sicherheit & Datenschutz: Führe regelmäßige Audits für Berechtigungen durch; Logging darf keine Gesundheitsdaten enthalten.
