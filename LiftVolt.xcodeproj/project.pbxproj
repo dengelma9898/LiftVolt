@@ -1,0 +1,991 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E1BACD882E8964EB001597FC /* LiftVolt (Watch) Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E1BACD682E8964E7001597FC /* LiftVolt (Watch) Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E1BACD482E89648C001597FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1BACD2D2E89648B001597FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1BACD342E89648B001597FC;
+			remoteInfo = LiftVolt;
+		};
+		E1BACD522E89648C001597FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1BACD2D2E89648B001597FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1BACD342E89648B001597FC;
+			remoteInfo = LiftVolt;
+		};
+		E1BACD752E8964EB001597FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1BACD2D2E89648B001597FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1BACD672E8964E7001597FC;
+			remoteInfo = "LiftVolt (Watch) Watch App";
+		};
+		E1BACD7F2E8964EB001597FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1BACD2D2E89648B001597FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1BACD672E8964E7001597FC;
+			remoteInfo = "LiftVolt (Watch) Watch App";
+		};
+		E1BACD862E8964EB001597FC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1BACD2D2E89648B001597FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1BACD672E8964E7001597FC;
+			remoteInfo = "LiftVolt (Watch) Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E1BACD8C2E8964EB001597FC /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				E1BACD882E8964EB001597FC /* LiftVolt (Watch) Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		E1BACD352E89648B001597FC /* LiftVolt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiftVolt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BACD472E89648C001597FC /* LiftVoltTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftVoltTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BACD512E89648C001597FC /* LiftVoltUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiftVoltUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BACD682E8964E7001597FC /* LiftVolt (Watch) Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LiftVolt (Watch) Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BACD742E8964EB001597FC /* LiftVolt (Watch) Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "LiftVolt (Watch) Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BACD7E2E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "LiftVolt (Watch) Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E1BACD372E89648B001597FC /* LiftVolt */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiftVolt;
+			sourceTree = "<group>";
+		};
+		E1BACD4A2E89648C001597FC /* LiftVoltTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiftVoltTests;
+			sourceTree = "<group>";
+		};
+		E1BACD542E89648C001597FC /* LiftVoltUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiftVoltUITests;
+			sourceTree = "<group>";
+		};
+		E1BACD692E8964E7001597FC /* LiftVolt (Watch) Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "LiftVolt (Watch) Watch App";
+			sourceTree = "<group>";
+		};
+		E1BACD772E8964EB001597FC /* LiftVolt (Watch) Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "LiftVolt (Watch) Watch AppTests";
+			sourceTree = "<group>";
+		};
+		E1BACD812E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "LiftVolt (Watch) Watch AppUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E1BACD322E89648B001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD442E89648C001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD4E2E89648C001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD652E8964E7001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD712E8964EB001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD7B2E8964EB001597FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E1BACD2C2E89648B001597FC = {
+			isa = PBXGroup;
+			children = (
+				E1BACD372E89648B001597FC /* LiftVolt */,
+				E1BACD4A2E89648C001597FC /* LiftVoltTests */,
+				E1BACD542E89648C001597FC /* LiftVoltUITests */,
+				E1BACD692E8964E7001597FC /* LiftVolt (Watch) Watch App */,
+				E1BACD772E8964EB001597FC /* LiftVolt (Watch) Watch AppTests */,
+				E1BACD812E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests */,
+				E1BACD362E89648B001597FC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E1BACD362E89648B001597FC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1BACD352E89648B001597FC /* LiftVolt.app */,
+				E1BACD472E89648C001597FC /* LiftVoltTests.xctest */,
+				E1BACD512E89648C001597FC /* LiftVoltUITests.xctest */,
+				E1BACD682E8964E7001597FC /* LiftVolt (Watch) Watch App.app */,
+				E1BACD742E8964EB001597FC /* LiftVolt (Watch) Watch AppTests.xctest */,
+				E1BACD7E2E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1BACD342E89648B001597FC /* LiftVolt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD5B2E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVolt" */;
+			buildPhases = (
+				E1BACD312E89648B001597FC /* Sources */,
+				E1BACD322E89648B001597FC /* Frameworks */,
+				E1BACD332E89648B001597FC /* Resources */,
+				E1BACD8C2E8964EB001597FC /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1BACD872E8964EB001597FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD372E89648B001597FC /* LiftVolt */,
+			);
+			name = LiftVolt;
+			packageProductDependencies = (
+			);
+			productName = LiftVolt;
+			productReference = E1BACD352E89648B001597FC /* LiftVolt.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E1BACD462E89648C001597FC /* LiftVoltTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD5E2E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVoltTests" */;
+			buildPhases = (
+				E1BACD432E89648C001597FC /* Sources */,
+				E1BACD442E89648C001597FC /* Frameworks */,
+				E1BACD452E89648C001597FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1BACD492E89648C001597FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD4A2E89648C001597FC /* LiftVoltTests */,
+			);
+			name = LiftVoltTests;
+			packageProductDependencies = (
+			);
+			productName = LiftVoltTests;
+			productReference = E1BACD472E89648C001597FC /* LiftVoltTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E1BACD502E89648C001597FC /* LiftVoltUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD612E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVoltUITests" */;
+			buildPhases = (
+				E1BACD4D2E89648C001597FC /* Sources */,
+				E1BACD4E2E89648C001597FC /* Frameworks */,
+				E1BACD4F2E89648C001597FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1BACD532E89648C001597FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD542E89648C001597FC /* LiftVoltUITests */,
+			);
+			name = LiftVoltUITests;
+			packageProductDependencies = (
+			);
+			productName = LiftVoltUITests;
+			productReference = E1BACD512E89648C001597FC /* LiftVoltUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E1BACD672E8964E7001597FC /* LiftVolt (Watch) Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD892E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch App" */;
+			buildPhases = (
+				E1BACD642E8964E7001597FC /* Sources */,
+				E1BACD652E8964E7001597FC /* Frameworks */,
+				E1BACD662E8964E7001597FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD692E8964E7001597FC /* LiftVolt (Watch) Watch App */,
+			);
+			name = "LiftVolt (Watch) Watch App";
+			packageProductDependencies = (
+			);
+			productName = "LiftVolt (Watch) Watch App";
+			productReference = E1BACD682E8964E7001597FC /* LiftVolt (Watch) Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E1BACD732E8964EB001597FC /* LiftVolt (Watch) Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD8D2E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch AppTests" */;
+			buildPhases = (
+				E1BACD702E8964EB001597FC /* Sources */,
+				E1BACD712E8964EB001597FC /* Frameworks */,
+				E1BACD722E8964EB001597FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1BACD762E8964EB001597FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD772E8964EB001597FC /* LiftVolt (Watch) Watch AppTests */,
+			);
+			name = "LiftVolt (Watch) Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "LiftVolt (Watch) Watch AppTests";
+			productReference = E1BACD742E8964EB001597FC /* LiftVolt (Watch) Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E1BACD7D2E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1BACD902E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch AppUITests" */;
+			buildPhases = (
+				E1BACD7A2E8964EB001597FC /* Sources */,
+				E1BACD7B2E8964EB001597FC /* Frameworks */,
+				E1BACD7C2E8964EB001597FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1BACD802E8964EB001597FC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1BACD812E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests */,
+			);
+			name = "LiftVolt (Watch) Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "LiftVolt (Watch) Watch AppUITests";
+			productReference = E1BACD7E2E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E1BACD2D2E89648B001597FC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					E1BACD342E89648B001597FC = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					E1BACD462E89648C001597FC = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = E1BACD342E89648B001597FC;
+					};
+					E1BACD502E89648C001597FC = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = E1BACD342E89648B001597FC;
+					};
+					E1BACD672E8964E7001597FC = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					E1BACD732E8964EB001597FC = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = E1BACD672E8964E7001597FC;
+					};
+					E1BACD7D2E8964EB001597FC = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = E1BACD672E8964E7001597FC;
+					};
+				};
+			};
+			buildConfigurationList = E1BACD302E89648B001597FC /* Build configuration list for PBXProject "LiftVolt" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E1BACD2C2E89648B001597FC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E1BACD362E89648B001597FC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1BACD342E89648B001597FC /* LiftVolt */,
+				E1BACD462E89648C001597FC /* LiftVoltTests */,
+				E1BACD502E89648C001597FC /* LiftVoltUITests */,
+				E1BACD672E8964E7001597FC /* LiftVolt (Watch) Watch App */,
+				E1BACD732E8964EB001597FC /* LiftVolt (Watch) Watch AppTests */,
+				E1BACD7D2E8964EB001597FC /* LiftVolt (Watch) Watch AppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1BACD332E89648B001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD452E89648C001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD4F2E89648C001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD662E8964E7001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD722E8964EB001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD7C2E8964EB001597FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E1BACD312E89648B001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD432E89648C001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD4D2E89648C001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD642E8964E7001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD702E8964EB001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1BACD7A2E8964EB001597FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E1BACD492E89648C001597FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1BACD342E89648B001597FC /* LiftVolt */;
+			targetProxy = E1BACD482E89648C001597FC /* PBXContainerItemProxy */;
+		};
+		E1BACD532E89648C001597FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1BACD342E89648B001597FC /* LiftVolt */;
+			targetProxy = E1BACD522E89648C001597FC /* PBXContainerItemProxy */;
+		};
+		E1BACD762E8964EB001597FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1BACD672E8964E7001597FC /* LiftVolt (Watch) Watch App */;
+			targetProxy = E1BACD752E8964EB001597FC /* PBXContainerItemProxy */;
+		};
+		E1BACD802E8964EB001597FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1BACD672E8964E7001597FC /* LiftVolt (Watch) Watch App */;
+			targetProxy = E1BACD7F2E8964EB001597FC /* PBXContainerItemProxy */;
+		};
+		E1BACD872E8964EB001597FC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1BACD672E8964E7001597FC /* LiftVolt (Watch) Watch App */;
+			targetProxy = E1BACD862E8964EB001597FC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E1BACD592E89648C001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E1BACD5A2E89648C001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1BACD5C2E89648C001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVolt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E1BACD5D2E89648C001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVolt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E1BACD5F2E89648C001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVoltTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftVolt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftVolt";
+			};
+			name = Debug;
+		};
+		E1BACD602E89648C001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVoltTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftVolt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftVolt";
+			};
+			name = Release;
+		};
+		E1BACD622E89648C001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVoltUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LiftVolt;
+			};
+			name = Debug;
+		};
+		E1BACD632E89648C001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVoltUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LiftVolt;
+			};
+			name = Release;
+		};
+		E1BACD8A2E8964EB001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "LiftVolt (Watch)";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.dengelma.LiftVolt;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVolt.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E1BACD8B2E8964EB001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "LiftVolt (Watch)";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.dengelma.LiftVolt;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.dengelma.LiftVolt.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		E1BACD8E2E8964EB001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.dengelma.LiftVolt--Watch--Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftVolt (Watch) Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftVolt (Watch) Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E1BACD8F2E8964EB001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.dengelma.LiftVolt--Watch--Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LiftVolt (Watch) Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LiftVolt (Watch) Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		E1BACD912E8964EB001597FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.dengelma.LiftVolt--Watch--Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "LiftVolt (Watch) Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E1BACD922E8964EB001597FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4T9BXP692G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.dengelma.LiftVolt--Watch--Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "LiftVolt (Watch) Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E1BACD302E89648B001597FC /* Build configuration list for PBXProject "LiftVolt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD592E89648C001597FC /* Debug */,
+				E1BACD5A2E89648C001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD5B2E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVolt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD5C2E89648C001597FC /* Debug */,
+				E1BACD5D2E89648C001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD5E2E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVoltTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD5F2E89648C001597FC /* Debug */,
+				E1BACD602E89648C001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD612E89648C001597FC /* Build configuration list for PBXNativeTarget "LiftVoltUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD622E89648C001597FC /* Debug */,
+				E1BACD632E89648C001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD892E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD8A2E8964EB001597FC /* Debug */,
+				E1BACD8B2E8964EB001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD8D2E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD8E2E8964EB001597FC /* Debug */,
+				E1BACD8F2E8964EB001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1BACD902E8964EB001597FC /* Build configuration list for PBXNativeTarget "LiftVolt (Watch) Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1BACD912E8964EB001597FC /* Debug */,
+				E1BACD922E8964EB001597FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E1BACD2D2E89648B001597FC /* Project object */;
+}
