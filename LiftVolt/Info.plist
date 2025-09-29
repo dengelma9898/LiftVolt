@@ -7,5 +7,7 @@
 		<string>remote-notification</string>
 		<string>processing</string>
 	</array>
+	<key>UIObservationTrackingEnabled</key>
+	<true/>
 </dict>
 </plist>

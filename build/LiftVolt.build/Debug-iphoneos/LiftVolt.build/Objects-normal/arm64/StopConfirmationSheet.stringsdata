@@ -1,0 +1,128 @@
+{
+  "source": "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/StopConfirmationSheet.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Workout beenden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Abbrechen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 47
+        }
+      },
+      {
+        "comment": "",
+        "key": "Workout beenden?",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dieses Workout wurde auf der Apple Watch gestartet und muss dort beendet werden. Bitte verwende die Stopp-Funktion auf deiner Watch.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 176
+        }
+      },
+      {
+        "comment": "",
+        "key": "Auf Apple Watch beenden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 169
+        }
+      },
+      {
+        "comment": "",
+        "key": "Das Workout wird beendet und die Daten werden in HealthKit und deiner Workout-Historie gespeichert.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 202
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bereit zum Beenden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 195
+        }
+      },
+      {
+        "comment": "",
+        "key": "Mit Apple Watch verbunden",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verbindung getrennt",
+        "location": {
+          "startingColumn": 76,
+          "startingLine": 228
+        }
+      },
+      {
+        "comment": "",
+        "key": "Synchronisation aktiv",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 233
+        }
+      },
+      {
+        "comment": "",
+        "key": "Daten werden nachträglich synchronisiert",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 234
+        }
+      },
+      {
+        "comment": "",
+        "key": "Verwende die Digital Crown oder den Stopp-Button auf deiner Apple Watch",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 268
+        }
+      },
+      {
+        "comment": "",
+        "key": "Auf Apple Watch beenden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 257
+        }
+      },
+      {
+        "comment": "",
+        "key": "Workout beenden",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 297
+        }
+      },
+      {
+        "comment": "",
+        "key": "Abbrechen",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 316
+        }
+      }
+    ]
+  },
+  "version": 1
+}

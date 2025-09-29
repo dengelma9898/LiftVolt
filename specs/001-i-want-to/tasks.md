@@ -9,36 +9,36 @@
 - [X] T002 Ergänze HealthKit-, WorkoutKit- und App-Group-Capabilities durch neue Entitlement-Dateien `/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVolt.entitlements` und `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/LiftVolt_Watch.entitlements`, inklusive Zuordnung im Projekt (Xcode-Schritt durch dich).
 - [X] T003 Aktualisiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Persistence.swift`, um den gemeinsamen Core-Data-Container mit der App Group aus `research.md` zu initialisieren und die bisherigen Persistence-Hilfen zu migrieren.
 - [X] T004 Trage in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Info.plist` und `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/Info.plist` alle benötigten HealthKit-Usage-Strings, WorkoutKit-Anforderungen sowie Hintergrundmodi für WatchConnectivity ein (Info.plist-Zuordnung zu den Targets via Xcode durch dich).
-- [ ] T005 Führe `.specify/scripts/bash/update-agent-context.sh cursor` aus und aktualisiere `/Users/dengelma/develop/private/LiftVolt/cursor.md` mit WorkoutKit-, HealthKit- und Core-Data-Details aus `plan.md` und `research.md`.
+- [X] T005 Führe `.specify/scripts/bash/update-agent-context.sh cursor` aus und aktualisiere `/Users/dengelma/develop/private/LiftVolt/cursor.md` mit WorkoutKit-, HealthKit- und Core-Data-Details aus `plan.md` und `research.md`.
 
 ## Phase 3.2: Core Implementation
-- [ ] T006 Pflege `/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVolt.xcdatamodeld/LiftVolt.xcdatamodel/contents`, um die Entitäten `WorkoutSession`, `WorkoutMetric` und `SyncState` samt Relationen und Validierungsregeln aus `data-model.md` anzulegen.
-- [ ] T007 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Models/WorkoutSession.swift` mit `NSManagedObject`-Subclass, Domain-Mapping und Statusübergängen laut `data-model.md`.
-- [ ] T008 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Models/WorkoutMetric.swift` inklusive Validierungslogik für Segmentmetriken sowie Hilfsfunktionen für Pace- und Durchschnittsberechnungen.
-- [ ] T009 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Models/SyncState.swift` mit Codierung für Pending Actions und Konfliktindikatoren aus `SyncConflictResolution.md`.
-- [ ] T010 [P] Lege `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Models/SyncEvent.swift` an, um die in `WorkoutCoordinatorContract.md` beschriebenen SyncEvents typensicher abzubilden.
-- [ ] T011 Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Services/HealthKitAuthorizationService.swift` nach `HealthKitAuthorizationFlow.md`, inklusive getrennter Anfragepfade für iOS und watchOS.
-- [ ] T012 Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Services/WorkoutCoordinator.swift` als zentrale Orchestrierung der Start-, Pause-, Fortsetzen- und Stop-Flows gemäß `WorkoutCoordinatorContract.md`.
-- [ ] T013 Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Sync/WorkoutSyncService.swift` für WatchConnectivity-Nachrichten, Replay und Prioritätslogik laut `SyncConflictResolution.md`.
-- [ ] T014 Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Services/WorkoutSummaryBuilder.swift`, das aus `WorkoutMetric`-Daten die Zusammenfassung und Kilometersegmente inklusive Durchschnittsherzfrequenz erzeugt.
-- [ ] T015 Implementiere `/Users/dengelma/develop/private/LiftVolt/ios/Shared/ViewModels/WorkoutSessionViewModel.swift`, das Coordinator-Events, HealthKit-Zugriff und Persistenz für beide Targets bündelt.
-- [ ] T016 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/WorkoutHomeView.swift` als Startansicht mit Workout-CTA und Statusanzeige.
-- [ ] T017 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/ActivitySelectionView.swift` zur Aktivitätswahl (Laufen, Radfahren, Wandern) inklusive Übergabe an den Coordinator.
-- [ ] T018 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/ActiveWorkoutView.swift` mit Echtzeitmetriken Zeit, Distanz, Pace, Live-Herzfrequenz und Steuerbuttons.
-- [ ] T019 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/StopConfirmationSheet.swift` mit Bestätigungslogik und Gerätetrennung laut `WorkoutCoordinatorContract.md`.
-- [ ] T020 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/WorkoutSummaryView.swift` für Gesamt- und Kilometerwerte inkl. Durchschnittsherzfrequenz und Persistenzabruf.
-- [ ] T021 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/WorkoutHistoryView.swift`, das abgeschlossene Sessions aus Core Data auflistet.
-- [ ] T022 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/WatchApp/UI/WorkoutHomeView.swift` analog zur iOS-Startansicht mit Watch-optimiertem Layout.
-- [ ] T023 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/WatchApp/UI/ActiveWorkoutView.swift` mit reduzierter Metrikanzeige, Live-Herzfrequenz und Prioritäts-Hinweisen.
-- [ ] T024 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/WatchApp/UI/StopConfirmationView.swift` inklusive Szenario „Stop nur auf Watch zulässig“.
-- [ ] T025 Entwickle `/Users/dengelma/develop/private/LiftVolt/ios/WatchApp/UI/WorkoutSummaryView.swift` für kompakte Abschlussdarstellung.
+- [X] T006 Pflege `/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVolt.xcdatamodeld/LiftVolt.xcdatamodel/contents`, um die Entitäten `WorkoutSession`, `WorkoutMetric` und `SyncState` samt Relationen und Validierungsregeln aus `data-model.md` anzulegen.
+- [X] T007 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/WorkoutSession.swift` mit `NSManagedObject`-Subclass, Domain-Mapping und Statusübergängen laut `data-model.md`.
+- [X] T008 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/WorkoutMetric.swift` inklusive Validierungslogik für Segmentmetriken sowie Hilfsfunktionen für Pace- und Durchschnittsberechnungen.
+- [X] T009 [P] Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/SyncState.swift` mit Codierung für Pending Actions und Konfliktindikatoren aus `SyncConflictResolution.md`.
+- [X] T010 [P] Lege `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/SyncEvent.swift` an, um die in `WorkoutCoordinatorContract.md` beschriebenen SyncEvents typensicher abzubilden.
+- [X] T011 Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/HealthKitAuthorizationService.swift` nach `HealthKitAuthorizationFlow.md`, inklusive getrennter Anfragepfade für iOS und watchOS.
+- [X] T012 Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutCoordinator.swift` als zentrale Orchestrierung der Start-, Pause-, Fortsetzen- und Stop-Flows gemäß `WorkoutCoordinatorContract.md`.
+- [X] T013 Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Sync/WorkoutSyncService.swift` für WatchConnectivity-Nachrichten, Replay und Prioritätslogik laut `SyncConflictResolution.md`.
+- [X] T014 Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutSummaryBuilder.swift`, das aus `WorkoutMetric`-Daten die Zusammenfassung und Kilometersegmente inklusive Durchschnittsherzfrequenz erzeugt.
+- [X] T015 Implementiere `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/ViewModels/WorkoutSessionViewModel.swift`, das Coordinator-Events, HealthKit-Zugriff und Persistenz für beide Targets bündelt.
+- [X] T016 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutHomeView.swift` als Startansicht mit Workout-CTA und Statusanzeige.
+- [X] T017 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/ActivitySelectionView.swift` zur Aktivitätswahl (Laufen, Radfahren, Wandern) inklusive Übergabe an den Coordinator.
+- [X] T018 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/ActiveWorkoutView.swift` mit Echtzeitmetriken Zeit, Distanz, Pace, Live-Herzfrequenz und Steuerbuttons.
+- [X] T019 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/StopConfirmationSheet.swift` mit Bestätigungslogik und Gerätetrennung laut `WorkoutCoordinatorContract.md`.
+- [X] T020 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutSummaryView.swift` für Gesamt- und Kilometerwerte inkl. Durchschnittsherzfrequenz und Persistenzabruf.
+- [X] T021 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutHistoryView.swift`, das abgeschlossene Sessions aus Core Data auflistet.
+- [X] T022 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/WorkoutHomeView.swift` analog zur iOS-Startansicht mit Watch-optimiertem Layout.
+- [X] T023 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/ActiveWorkoutView.swift` mit reduzierter Metrikanzeige, Live-Herzfrequenz und Prioritäts-Hinweisen.
+- [X] T024 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/StopConfirmationView.swift` inklusive Szenario „Stop nur auf Watch zulässig".
+- [X] T025 Entwickle `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/WorkoutSummaryView.swift` für kompakte Abschlussdarstellung.
 
 ## Phase 3.3: Integration
-- [ ] T026 Integriere `HealthKitAuthorizationService` in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVoltApp.swift` und `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/LiftVolt__Watch_App.swift`, inklusive UI-Flows vor Workout-Start.
-- [ ] T027 Verdrahte `WorkoutCoordinator` und `WorkoutSessionViewModel` in `/Users/dengelma/develop/private/LiftVolt/ios/iOSApp/UI/` und `/Users/dengelma/develop/private/LiftVolt/ios/WatchApp/UI/`, sodass Befehle synchron beide Geräte erreichen.
-- [ ] T028 Binde `WorkoutSyncService` in `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Sync/` an WatchConnectivity-APIs an und implementiere Konflikt-Reconcile-Routinen.
-- [ ] T029 Erstelle `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Services/WorkoutHistoryStore.swift`, das Core-Data-Fetches für Historie und Zusammenfassung kapselt.
-- [ ] T030 Ergänze Datenschutzkonformes Logging in `/Users/dengelma/develop/private/LiftVolt/ios/Shared/Services/WorkoutCoordinator.swift` und verwandten Services, sodass nur Metadaten erfasst werden (siehe `research.md`).
+- [X] T026 Integriere `HealthKitAuthorizationService` in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVoltApp.swift` und `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/LiftVolt__Watch_App.swift`, inklusive UI-Flows vor Workout-Start.
+- [X] T027 Verdrahte `WorkoutCoordinator` und `WorkoutSessionViewModel` in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/` und `/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/`, sodass Befehle synchron beide Geräte erreichen.
+- [X] T028 Binde `WorkoutSyncService` in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Sync/` an WatchConnectivity-APIs an und implementiere Konflikt-Reconcile-Routinen.
+- [X] T029 Erstelle `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutHistoryStore.swift`, das Core-Data-Fetches für Historie und Zusammenfassung kapselt.
+- [X] T030 Ergänze Datenschutzkonformes Logging in `/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutCoordinator.swift` und verwandten Services, sodass nur Metadaten erfasst werden (siehe `research.md`).
 
 ## Phase 3.4: Manual Validation & Nachweise
 - [ ] T031 [P] Dokumentiere einen `.http`-Validierungsflow für den Workout-Koordinator in `/Users/dengelma/develop/private/LiftVolt/http/workouts/workout-coordinator.http`, der Start/Pause/Stop-SyncEvents simuliert.

@@ -1,0 +1,614 @@
+//
+//  WorkoutSyncService.swift
+//  LiftVolt
+//
+//  Created by LiftVolt Agent on 2025-09-29.
+//
+
+import Foundation
+import WatchConnectivity
+import CoreData
+import Observation
+import Combine
+
+@Observable
+@MainActor
+public final class WorkoutSyncService: NSObject {
+    // MARK: - Singleton
+    public static let shared = WorkoutSyncService()
+    
+    // MARK: - Dependencies
+    private let context: NSManagedObjectContext
+    private let workoutCoordinator = WorkoutCoordinator.shared
+    private let logger = PrivacyLogger.shared
+    
+    // MARK: - Properties
+    public private(set) var isSessionReachable: Bool = false
+    public private(set) var isSessionActivated: Bool = false
+    public private(set) var lastSyncDate: Date?
+    public private(set) var pendingEvents: [SyncEvent] = []
+    public private(set) var connectionStatus: ConnectionStatus = .disconnected
+    
+    // Current device type
+    #if os(watchOS)
+    private let currentDevice: DeviceType = .watch
+    #else
+    private let currentDevice: DeviceType = .phone
+    #endif
+    
+    // MARK: - Publishers
+    private let connectionStatusSubject = PassthroughSubject<ConnectionStatus, Never>()
+    public var connectionStatusUpdates: AnyPublisher<ConnectionStatus, Never> {
+        connectionStatusSubject.eraseToAnyPublisher()
+    }
+    
+    private let syncEventSubject = PassthroughSubject<SyncEvent, Never>()
+    public var syncEventUpdates: AnyPublisher<SyncEvent, Never> {
+        syncEventSubject.eraseToAnyPublisher()
+    }
+    
+    private let errorSubject = PassthroughSubject<SyncError, Never>()
+    public var errorUpdates: AnyPublisher<SyncError, Never> {
+        errorSubject.eraseToAnyPublisher()
+    }
+    
+    // MARK: - Timer for reconciliation
+    private var reconciliationTimer: Timer?
+    private var pendingReconciliation: Set<UUID> = []
+    
+    // MARK: - Types
+    public enum ConnectionStatus {
+        case disconnected
+        case connecting
+        case connected
+        case transferring
+        case conflict
+        
+        var displayName: String {
+            switch self {
+            case .disconnected:
+                return "Getrennt"
+            case .connecting:
+                return "Verbinde..."
+            case .connected:
+                return "Verbunden"
+            case .transferring:
+                return "Übertrage..."
+            case .conflict:
+                return "Konflikt"
+            }
+        }
+    }
+    
+    public enum SyncError: LocalizedError {
+        case sessionNotAvailable
+        case transmissionFailed(Error)
+        case conflictResolutionFailed
+        case invalidPayload
+        case timeoutError
+        
+        public var errorDescription: String? {
+            switch self {
+            case .sessionNotAvailable:
+                return "WatchConnectivity Session nicht verfügbar"
+            case .transmissionFailed(let error):
+                return "Übertragung fehlgeschlagen: \(error.localizedDescription)"
+            case .conflictResolutionFailed:
+                return "Konfliktauflösung fehlgeschlagen"
+            case .invalidPayload:
+                return "Ungültige Sync-Daten"
+            case .timeoutError:
+                return "Zeitüberschreitung bei Synchronisation"
+            }
+        }
+    }
+    
+    // MARK: - Initialization
+    override init() {
+        self.context = PersistenceController.shared.container.viewContext
+        super.init()
+        
+        // Setup WatchConnectivity
+        setupWatchConnectivity()
+        
+        // Start reconciliation timer
+        startReconciliationTimer()
+    }
+    
+    // MARK: - Public API
+    
+    /// Sendet ein SyncEvent an das andere Gerät
+    public func sendSyncEvent(_ event: SyncEvent) async {
+        guard event.isValid else {
+            errorSubject.send(.invalidPayload)
+            return
+        }
+        
+        // Add to pending events
+        pendingEvents.append(event)
+        
+        do {
+            // Convert to message
+            let message = try createMessage(from: event)
+            
+            // Update connection status
+            updateConnectionStatus(.transferring)
+            
+            // Send based on priority
+            if event.type.priority >= 3 { // High priority (start, stop)
+                try await sendHighPriorityMessage(message)
+            } else {
+                try await sendRegularMessage(message)
+            }
+            
+            // Mark as sent
+            removePendingEvent(event.id)
+            updateLastSyncDate()
+            updateConnectionStatus(.connected)
+            
+            // Log sync (privacy-safe)
+            logSyncEvent(event, success: true)
+            
+        } catch {
+            errorSubject.send(.transmissionFailed(error))
+            updateConnectionStatus(.conflict)
+            
+            // Schedule retry for important events
+            if event.type.priority >= 3 {
+                scheduleEventRetry(event)
+            }
+            
+            logSyncEvent(event, success: false, error: error)
+        }
+    }
+    
+    /// Verarbeitet eingehende SyncEvents
+    public func receiveSyncEvent(_ event: SyncEvent) async {
+        guard event.isValid else {
+            errorSubject.send(.invalidPayload)
+            return
+        }
+        
+        // Check for conflicts
+        if await hasConflict(with: event) {
+            await resolveConflict(with: event)
+            return
+        }
+        
+        // Forward to WorkoutCoordinator
+        await workoutCoordinator.handleSyncEvent(event)
+        
+        // Send acknowledgment
+        let ackEvent = SyncEvent.syncAck(
+            sourceDevice: currentDevice,
+            workoutId: event.workoutId,
+            acknowledgedEventId: event.id
+        )
+        await sendSyncEvent(ackEvent)
+        
+        // Update sync state in database
+        await updateSyncState(for: event)
+        
+        // Notify observers
+        syncEventSubject.send(event)
+        
+        updateLastSyncDate()
+        logSyncEvent(event, success: true)
+    }
+    
+    /// Führt eine manuelle Synchronisation durch
+    public func performFullSync() async {
+        updateConnectionStatus(.transferring)
+        
+        do {
+            // Get all pending actions from database
+            let pendingActions = await getAllPendingActions()
+            
+            // Send all pending events
+            for action in pendingActions {
+                await sendSyncEvent(action)
+            }
+            
+        // Request status update from other device
+        if let currentSession = workoutCoordinator.currentSession {
+            let statusEvent = SyncEvent.statusUpdate(
+                sourceDevice: currentDevice,
+                workoutId: currentSession.id!,
+                status: currentSession.statusEnum
+            )
+            await sendSyncEvent(statusEvent)
+        }
+            
+            updateConnectionStatus(.connected)
+            
+        } catch {
+            errorSubject.send(.transmissionFailed(error))
+            updateConnectionStatus(.conflict)
+        }
+    }
+    
+    /// Löst Konflikte basierend auf Priority Rules auf
+    public func resolveConflicts() async {
+        guard !pendingReconciliation.isEmpty else { return }
+        
+        updateConnectionStatus(.transferring)
+        
+        for workoutId in pendingReconciliation {
+            await resolveConflictForWorkout(workoutId)
+        }
+        
+        pendingReconciliation.removeAll()
+        updateConnectionStatus(.connected)
+    }
+    
+    // MARK: - Private Methods
+    
+    private func setupWatchConnectivity() {
+        guard WCSession.isSupported() else {
+            print("WatchConnectivity not supported on this device")
+            return
+        }
+        
+        let session = WCSession.default
+        session.delegate = self
+        session.activate()
+    }
+    
+    private func startReconciliationTimer() {
+        reconciliationTimer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                await self?.checkForStaleConflicts()
+            }
+        }
+    }
+    
+    private func createMessage(from event: SyncEvent) throws -> [String: Any] {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        
+        let data = try encoder.encode(event)
+        let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        
+        guard let message = json else {
+            throw SyncError.invalidPayload
+        }
+        
+        return [
+            "type": "syncEvent",
+            "payload": message,
+            "timestamp": Date().timeIntervalSince1970,
+            "sourceDevice": currentDevice.rawValue
+        ]
+    }
+    
+    private func sendHighPriorityMessage(_ message: [String: Any]) async throws {
+        let session = WCSession.default
+        
+        guard session.isReachable else {
+            throw SyncError.sessionNotAvailable
+        }
+        
+        return try await withCheckedThrowingContinuation { continuation in
+            session.sendMessage(message) { reply in
+                continuation.resume()
+            } errorHandler: { error in
+                continuation.resume(throwing: error)
+            }
+        }
+    }
+    
+    private func sendRegularMessage(_ message: [String: Any]) async throws {
+        let session = WCSession.default
+        
+        guard session.activationState == .activated else {
+            throw SyncError.sessionNotAvailable
+        }
+        
+        // Use transferUserInfo for background delivery
+        session.transferUserInfo(message)
+    }
+    
+    private func hasConflict(with event: SyncEvent) async -> Bool {
+        // Check if we have a pending event of the same type for the same workout
+        let conflictingEvents = pendingEvents.filter { pending in
+            pending.workoutId == event.workoutId &&
+            pending.type == event.type &&
+            pending.sourceDevice != event.sourceDevice
+        }
+        
+        return !conflictingEvents.isEmpty
+    }
+    
+    private func resolveConflict(with event: SyncEvent) async {
+        // Apply priority rules: Watch wins
+        if event.sourceDevice == .watch {
+            // Remove conflicting events from our pending queue
+            pendingEvents.removeAll { pending in
+                pending.workoutId == event.workoutId &&
+                pending.type == event.type
+            }
+            
+            // Process the watch event
+            await workoutCoordinator.handleSyncEvent(event)
+        } else {
+            // We're the watch, or phone has priority - ignore the incoming event
+            return
+        }
+        
+        // Add to reconciliation queue
+        pendingReconciliation.insert(event.workoutId)
+        
+        updateConnectionStatus(.conflict)
+    }
+    
+    private func resolveConflictForWorkout(_ workoutId: UUID) async {
+        // Get session from database
+        guard let session = findWorkoutSession(by: workoutId) else { return }
+        
+        // Apply priority rules based on device and origin
+        if session.originDeviceEnum == .watch {
+            // Watch started workout - watch has control
+            if currentDevice == .phone {
+                // Phone defers to watch
+                await syncFromWatch(for: session)
+            }
+        } else {
+            // Phone started workout - either device can control
+            await syncBidirectional(for: session)
+        }
+    }
+    
+    private func syncFromWatch(for session: WorkoutSession) async {
+        // Request latest status from watch
+        let statusEvent = SyncEvent.statusUpdate(
+            sourceDevice: currentDevice,
+            workoutId: session.id!,
+            status: session.statusEnum
+        )
+        await sendSyncEvent(statusEvent)
+    }
+    
+    private func syncBidirectional(for session: WorkoutSession) async {
+        // Send our current state
+        let statusEvent = SyncEvent.statusUpdate(
+            sourceDevice: currentDevice,
+            workoutId: session.id!,
+            status: session.statusEnum
+        )
+        await sendSyncEvent(statusEvent)
+    }
+    
+    private func updateSyncState(for event: SyncEvent) async {
+        guard let session = findWorkoutSession(by: event.workoutId),
+              let syncState = session.syncState else { return }
+        
+        // Update sync state based on source device
+        if event.sourceDevice == .watch {
+            syncState.watchStatusEnum = .synced
+        } else {
+            syncState.phoneStatusEnum = .synced
+        }
+        
+        syncState.lastSyncDate = Date()
+        
+        // Clear any resolved pending actions
+        if event.type.requiresConfirmation {
+            var pendingActions = syncState.pendingActionsList
+            pendingActions.removeAll { $0.type == .stopRequest }
+            syncState.pendingActionsList = pendingActions
+        }
+        
+        try? context.save()
+    }
+    
+    private func getAllPendingActions() async -> [SyncEvent] {
+        let request: NSFetchRequest<SyncState> = SyncState.fetchRequest()
+        request.predicate = NSPredicate(format: "pendingActions.@count > 0")
+        
+        do {
+            let syncStates = try context.fetch(request)
+            var events: [SyncEvent] = []
+            
+            for syncState in syncStates {
+                guard let session = syncState.session,
+                      let sessionId = session.id else { continue }
+                
+                for action in syncState.pendingActionsList {
+                    let event = createSyncEvent(for: action, workoutId: sessionId)
+                    events.append(event)
+                }
+            }
+            
+            return events
+        } catch {
+            print("Failed to fetch pending actions: \(error)")
+            return []
+        }
+    }
+    
+    private func createSyncEvent(for action: PendingAction, workoutId: UUID) -> SyncEvent {
+        switch action.type {
+        case .stopRequest:
+            return SyncEvent.stopRequested(sourceDevice: currentDevice, workoutId: workoutId)
+        case .pauseRequest:
+            return SyncEvent.pause(sourceDevice: currentDevice, workoutId: workoutId)
+        case .resumeRequest:
+            return SyncEvent.resume(sourceDevice: currentDevice, workoutId: workoutId)
+        case .startRequest:
+            return SyncEvent.start(sourceDevice: currentDevice, workoutId: workoutId, activityType: .running)
+        case .stopConfirmed:
+            // This should not happen as stopConfirmed is not a pending action
+            return SyncEvent.stopRequested(sourceDevice: currentDevice, workoutId: workoutId)
+        case .syncStatus:
+            return SyncEvent.statusUpdate(sourceDevice: currentDevice, workoutId: workoutId, status: .active)
+        case .metricUpdate:
+            let metrics = LiveWorkoutMetrics(currentDistance: 0, currentDuration: 0)
+            return SyncEvent.metricUpdate(sourceDevice: currentDevice, workoutId: workoutId, metrics: metrics)
+        }
+    }
+    
+    private func findWorkoutSession(by workoutId: UUID) -> WorkoutSession? {
+        let request: NSFetchRequest<WorkoutSession> = WorkoutSession.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", workoutId as CVarArg)
+        request.fetchLimit = 1
+        
+        do {
+            let sessions = try context.fetch(request)
+            return sessions.first
+        } catch {
+            print("Failed to find workout session: \(error)")
+            return nil
+        }
+    }
+    
+    private func checkForStaleConflicts() async {
+        // Check for conflicts that are older than 5 seconds
+        let staleThreshold = Date().addingTimeInterval(-5.0)
+        
+        let request: NSFetchRequest<SyncState> = SyncState.fetchRequest()
+        request.predicate = NSPredicate(format: "watchStatus == %@ OR phoneStatus == %@", 
+                                       WatchSyncStatus.conflict.rawValue, 
+                                       PhoneSyncStatus.conflict.rawValue)
+        
+        do {
+            let conflictStates = try context.fetch(request)
+            
+            for syncState in conflictStates {
+                if let lastSync = syncState.lastSyncDate, lastSync < staleThreshold {
+                    if let session = syncState.session, let sessionId = session.id {
+                        pendingReconciliation.insert(sessionId)
+                    }
+                }
+            }
+            
+            if !pendingReconciliation.isEmpty {
+                await resolveConflicts()
+            }
+            
+        } catch {
+            print("Failed to check for stale conflicts: \(error)")
+        }
+    }
+    
+    private func scheduleEventRetry(_ event: SyncEvent) {
+        // Retry important events after a delay
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            Task {
+                await self.sendSyncEvent(event)
+            }
+        }
+    }
+    
+    private func removePendingEvent(_ eventId: UUID) {
+        pendingEvents.removeAll { $0.id == eventId }
+    }
+    
+    private func updateConnectionStatus(_ status: ConnectionStatus) {
+        self.connectionStatus = status
+        connectionStatusSubject.send(status)
+    }
+    
+    private func updateLastSyncDate() {
+        self.lastSyncDate = Date()
+    }
+    
+    // MARK: - Privacy-Safe Logging
+    
+    private func logSyncEvent(_ event: SyncEvent, success: Bool, error: Error? = nil) {
+        if let error = error {
+            logger.logError(error, context: "sync_event_\(event.type.rawValue)", category: .sync)
+        } else {
+            logger.logSyncEvent(
+                "Sync event processed",
+                eventType: event.type.rawValue,
+                sourceDevice: event.sourceDevice.rawValue,
+                success: success,
+                level: success ? .info : .error
+            )
+        }
+    }
+}
+
+// MARK: - WCSessionDelegate
+
+extension WorkoutSyncService: WCSessionDelegate {
+    
+    public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        DispatchQueue.main.async {
+            self.isSessionActivated = activationState == .activated
+            
+            if let error = error {
+                self.errorSubject.send(.transmissionFailed(error))
+                self.updateConnectionStatus(.disconnected)
+            } else {
+                self.updateConnectionStatus(activationState == .activated ? .connected : .disconnected)
+            }
+        }
+    }
+    
+    #if os(iOS)
+    public func sessionDidBecomeInactive(_ session: WCSession) {
+        DispatchQueue.main.async {
+            self.updateConnectionStatus(.disconnected)
+        }
+    }
+    
+    public func sessionDidDeactivate(_ session: WCSession) {
+        DispatchQueue.main.async {
+            self.updateConnectionStatus(.disconnected)
+        }
+    }
+    #endif
+    
+    public func sessionReachabilityDidChange(_ session: WCSession) {
+        DispatchQueue.main.async {
+            self.isSessionReachable = session.isReachable
+            self.updateConnectionStatus(session.isReachable ? .connected : .disconnected)
+        }
+    }
+    
+    // MARK: - Message Handling
+    
+    public func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
+        Task {
+            await handleIncomingMessage(message)
+            replyHandler(["status": "received"])
+        }
+    }
+    
+    public func session(_ session: WCSession, didReceiveUserInfo userInfo: [String : Any]) {
+        Task {
+            await handleIncomingMessage(userInfo)
+        }
+    }
+    
+    private func handleIncomingMessage(_ message: [String: Any]) async {
+        guard let type = message["type"] as? String,
+              type == "syncEvent",
+              let payload = message["payload"] as? [String: Any] else {
+            await MainActor.run {
+                errorSubject.send(.invalidPayload)
+            }
+            return
+        }
+        
+        do {
+            let data = try JSONSerialization.data(withJSONObject: payload)
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            
+            let event = try decoder.decode(SyncEvent.self, from: data)
+            
+            await MainActor.run {
+                Task {
+                    await self.receiveSyncEvent(event)
+                }
+            }
+            
+        } catch {
+            await MainActor.run {
+                errorSubject.send(.invalidPayload)
+            }
+        }
+    }
+}

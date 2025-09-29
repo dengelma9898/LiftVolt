@@ -1,0 +1,99 @@
+{
+  "" : {
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt (Watch) Watch App-primary.dia",
+    "emit-module-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt (Watch) Watch App-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt (Watch) Watch App-primary-emit-module.dia",
+    "pch" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt (Watch) Watch App-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt (Watch) Watch App-primary.swiftdeps"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/ContentView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ContentView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/LiftVolt__Watch_App.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/LiftVolt__Watch_App~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/ActiveWorkoutView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActiveWorkoutView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/ActivitySelectionView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/ActivitySelectionView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/SimpleWorkoutHomeView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/SimpleWorkoutHomeView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/StopConfirmationView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/StopConfirmationView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/WorkoutHomeView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutHomeView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/UI/WorkoutSummaryView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/WorkoutSummaryView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-watchos/LiftVolt (Watch) Watch App.build/Objects-normal/arm64_32/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

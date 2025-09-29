@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'LiftVolt' in project 'LiftVolt'
+➜ Explicit dependency on target 'LiftVolt (Watch) Watch App' in project 'LiftVolt'
+Target 'LiftVolt (Watch) Watch App' in project 'LiftVolt' (no dependencies)

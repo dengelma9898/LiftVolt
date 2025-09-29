@@ -1,0 +1,112 @@
+{
+  "source": "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutHistoryView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Workout-Historie",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 37
+        }
+      },
+      {
+        "comment": "",
+        "key": "Workouts durchsuchen...",
+        "location": {
+          "startingColumn": 52,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Filter zurücksetzen",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 110
+        }
+      },
+      {
+        "comment": "",
+        "key": "Keine Workouts gefunden",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 92
+        }
+      },
+      {
+        "comment": "",
+        "key": "Versuche andere Suchkriterien oder entferne Filter",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 97
+        }
+      },
+      {
+        "comment": "",
+        "key": "Starte dein erstes Workout, um es hier zu sehen",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 102
+        }
+      },
+      {
+        "comment": "",
+        "key": "Aktive Filter:",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 127
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 253
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pace: %@ min/km",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 265
+        }
+      },
+      {
+        "comment": "",
+        "key": "Filter",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 377
+        }
+      },
+      {
+        "comment": "",
+        "key": "Aktivitätstyp",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 337
+        }
+      },
+      {
+        "comment": "",
+        "key": "Alle Aktivitäten",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 346
+        }
+      },
+      {
+        "comment": "",
+        "key": "Fertig",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 381
+        }
+      }
+    ]
+  },
+  "version": 1
+}

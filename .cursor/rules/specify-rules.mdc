@@ -1,0 +1,24 @@
+# LiftVolt Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2025-09-28
+
+## Active Technologies
+- Swift 6 (iOS 18, watchOS 11) + SwiftUI, HealthKit, WorkoutKit, ActivityKit (falls Live-Anzeigen erforderlich) (001-i-want-to)
+
+## Project Structure
+```
+src/
+tests/
+```
+
+## Commands
+# Add commands for Swift 6 (iOS 18, watchOS 11)
+
+## Code Style
+Swift 6 (iOS 18, watchOS 11): Follow standard conventions
+
+## Recent Changes
+- 001-i-want-to: Added Swift 6 (iOS 18, watchOS 11) + SwiftUI, HealthKit, WorkoutKit, ActivityKit (falls Live-Anzeigen erforderlich)
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

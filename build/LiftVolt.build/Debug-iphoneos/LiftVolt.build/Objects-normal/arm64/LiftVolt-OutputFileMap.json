@@ -1,0 +1,269 @@
+{
+  "" : {
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt-primary.dia",
+    "emit-module-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt-primary-emit-module.dia",
+    "pch" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt-primary.swiftdeps"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/ContentView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVoltApp.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVoltApp~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Persistence.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/Persistence~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/SyncEvent.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncEvent~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/SyncState.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/WorkoutMetric.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Models/WorkoutSession.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/HealthKitAuthorizationService.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/HealthKitAuthorizationService~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutCoordinator.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutCoordinator~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Services/WorkoutSummaryBuilder.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryBuilder~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/Sync/WorkoutSyncService.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSyncService~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/Shared/ViewModels/WorkoutSessionViewModel.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSessionViewModel~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/ActiveWorkoutView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActiveWorkoutView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/ActivitySelectionView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/ActivitySelectionView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/StopConfirmationSheet.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/StopConfirmationSheet~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutHistoryView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHistoryView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutHomeView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutHomeView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/WorkoutSummaryView.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSummaryView~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/LiftVolt+CoreDataModel.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/LiftVolt+CoreDataModel~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/SyncState+CoreDataClass.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataClass~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/SyncState+CoreDataProperties.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/SyncState+CoreDataProperties~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/WorkoutMetric+CoreDataClass.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataClass~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/WorkoutMetric+CoreDataProperties.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutMetric+CoreDataProperties~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/WorkoutSession+CoreDataClass.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataClass~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt/WorkoutSession+CoreDataProperties.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/WorkoutSession+CoreDataProperties~partial.swiftmodule"
+  },
+  "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/dengelma/develop/private/LiftVolt/build/LiftVolt.build/Debug-iphoneos/LiftVolt.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

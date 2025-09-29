@@ -1,7 +1,7 @@
 <!-- Sync Impact Report
-- Version change: 1.0.0 → 1.1.0
+- Version change: 1.1.0 → 1.2.0
 - Modified principles:
-  • V. Test- und Compliance-Gates → V. Operative Absicherungen
+  • V. Operative Absicherungen: Build-Validierung erweitert um verpflichtende iOS/watchOS Build-Verifikation am Ende jeder Task-Implementierung
 - Added sections: keine
 - Removed sections: keine
 - Templates requiring updates:
@@ -16,7 +16,8 @@
   ⚠ .cursor/commands/specify.md
   ⚠ .cursor/commands/tasks.md
 - Follow-up TODOs:
-  • TODO(Templates): „keine Tests erforderlich“ in Plan/Spec/Tasks/Commands verankern
+  • TODO(Templates): „keine Tests erforderlich" in Plan/Spec/Tasks/Commands verankern
+  • TODO(Templates): Verpflichtende Build-Verifikation (iOS/watchOS) in Task-Implementierungs-Workflow integrieren
 -->
 # LiftVolt Constitution
 
@@ -24,6 +25,7 @@
 
 ### I. Gesundheitsdaten verantwortungsvoll einsetzen
 - Alle Zugriffe auf HealthKit und WorkoutKit erfolgen ausschließlich nach expliziter Nutzerzustimmung.
+- WorkoutKit Workout-Scheduling erfolgt über `WorkoutScheduler.requestAuthorization()` anstatt veralteter Entitlements.
 - Daten werden nur für ausgewiesene Trainingsfunktionen erhoben und lokal verarbeitet; externe Übertragung ist untersagt.
 - Jede Verarbeitung von Herzfrequenz-, Standort-, Kalorien- oder Distanzdaten MUSS in manuellen Reviews verifiziert werden.
 - Berechtigungen werden granular angefragt und im UI begründet.
@@ -38,21 +40,32 @@
 
 **Rationale**: Das Produkt differenziert sich über präzises Workout-Tracking. Fokus verhindert Feature-Creep.
 
-### III. SwiftUI-Best Practices ohne Custom Layouts
+### III. SwiftUI-Best Practices und Human Interface Guidelines
 - Oberflächen werden ausschließlich mit nativen SwiftUI-Layouts (Stacks, Grids, NavigationSplitView, etc.) gestaltet; eigene Layout-Container sind untersagt.
-- Aktuelle Apple SDK-Versionen (mindestens iOS 18, watchOS 11, Swift 6) sind Standard.
+- Aktuelle Apple SDK-Versionen (mindestens iOS 26, watchOS 26, Swift 6) sind Standard.
+- **watchOS 26 Liquid Glass APIs** sind verpflichtend: `.glassEffect()`, `GlassEffectContainer`, `.buttonStyle(.glass)`, `.toolbar` mit Glass-Hintergründen.
+- **watchOS 26 Toolbar APIs** müssen verwendet werden: moderne `.toolbar { }` Syntax, `ToolbarItem`, `ToolbarItemGroup`, `.sharedBackgroundVisibility()`.
 - State-Management verwendet `@Observable`, `@State`, `@StateObject`, `@Environment` oder `@EnvironmentObject`; globale Singletons sind untersagt.
 - Asynchrone Datenflüsse nutzen Concurrency (`async/await`) und `TimelineView`/`LiveActivity` für Echtzeit-Anzeigen.
+- **iOS Human Interface Guidelines (HIG)** sind verpflichtend für alle iOS-UI-Implementierungen.
+- **watchOS Human Interface Guidelines** sind verpflichtend für alle Apple Watch-UI-Implementierungen.
+- Plattformspezifische Design-Patterns (iOS: große Bildschirme, Touch; watchOS: kleine Bildschirme, Digital Crown, Haptics) müssen befolgt werden.
 
-**Rationale**: Konforme SwiftUI-Muster sichern Wartbarkeit, Plattformintegration und Barrierefreiheit.
+**Rationale**: Konforme SwiftUI-Muster, HIG-Compliance und watchOS 26 Liquid Glass APIs sichern Wartbarkeit, Plattformintegration, Barrierefreiheit und modernste Nutzererfahrung auf beiden Plattformen.
 
-### IV. Geteilte Plattformidentität (iOS & watchOS)
+### IV. Plattformspezifische Entwicklung (iOS & watchOS)
 - Funktionsparität zwischen iOS- und watchOS-App ist Pflicht, sofern Hardwarefunktionen nicht entgegenstehen.
-- Gemeinsame Logik wird in geteilten Modulen oder Packages organisiert; UI bleibt plattformspezifisch.
+- **KEINE geteilten Dateien**: Alle Implementierungen (UI, Business Logic, Models, Services) sind strikt plattformspezifisch und befinden sich in den jeweiligen Target-Ordnern.
+- iOS-Dateien gehören ausschließlich in den `LiftVolt/` Target-Ordner.
+- watchOS-Dateien gehören ausschließlich in den `LiftVolt (Watch) Watch App/` Target-Ordner.
+- Code-Duplikation zwischen Plattformen ist akzeptiert und erwünscht für bessere Wartbarkeit und Build-Stabilität.
+- UI-Komponenten werden **nicht** zwischen Plattformen geteilt (Apple's empfohlener Ansatz).
+- watchOS-UI wird speziell für kleine Bildschirme und begrenzte Interaktionsmuster optimiert.
+- iOS-UI nutzt größere Bildschirmflächen und Touch-Interaktionen vollständig aus.
 - Watch-App ist primärer Begleiter für Live-Workouts; iOS-App dient Planung, Auswertung und Verwaltung.
-- Daten-Synchronisation zwischen Geräten MUSS deterministisch sein und Konflikte automatisch auflösen.
+- Daten-Synchronisation zwischen Geräten erfolgt über WatchConnectivity APIs und App Groups.
 
-**Rationale**: Ein konsistentes Erlebnis auf beiden Geräten erhöht Nutzerbindung und minimiert Fragmentierung.
+**Rationale**: Plattformspezifische Entwicklung ohne geteilte Module eliminiert Build-Komplexität, vereinfacht Dependency Management und folgt Apple's Designphilosophie. Code-Duplikation ist ein akzeptabler Trade-off für Build-Stabilität und plattformoptimierte Implementierungen.
 
 ### V. Operative Absicherungen ohne automatisierte Tests
 - Automatisierte Tests sind nicht erforderlich; stattdessen MUSS jede Änderung eine strukturierte manuelle Testcheckliste durchlaufen.
@@ -70,9 +83,10 @@
 - Performance: Live-Tracking MUSS 60 fps UI-Updates auf iPhone und 30 fps auf Apple Watch halten; Hintergrundverarbeitung MUSS energiesparend sein.
 
 ## Arbeitsweise
-- Architektur: Klare Trennung zwischen Datenzugriff (HealthKit/WorkoutKit), Domänenlogik und Präsentationsschicht. Verwende Protokolle und Test-Doubles zur Entkopplung, wo sinnvoll für manuelle Prüfungen.
+- Architektur: Klare Trennung zwischen Datenzugriff (HealthKit/WorkoutKit), Domänenlogik und Präsentationsschicht. Verwende Protokolle und Test-Doubles zur Entkopplung, wo sinnvoll für manuelle Prüfungen. **Alle Komponenten sind strikt plattformspezifisch** - keine geteilten Dateien zwischen iOS und watchOS Targets.
 - Projektstruktur: Wir arbeiten im Repository (CLI/Editor), verändern die bestehende Ordnerstruktur jedoch nicht. Neue Dateien oder Unterordner werden ausschließlich innerhalb der vorhandenen Struktur ergänzt (keine Verschiebungen/Löschungen bestehender Ordner). Die Datei `LiftVolt.xcodeproj/project.pbxproj` wird nie manuell editiert; Anpassungen daran erfolgen, falls nötig, ausschließlich durch dich in Xcode.
-- Entwicklungsprozess: Feature-Branches folgen dem `/specify → /plan → /tasks → /implement`-Workflow mit manuellen Testchecklisten als verpflichtendem Abschluss.
+- Entwicklungsprozess: Feature-Branches folgen dem `/specify → /plan → /tasks → /implement`-Workflow mit manuellen Testchecklisten als verpflichtendem Abschluss. Jede Task-Implementierung ist erst abgeschlossen, wenn sowohl der iOS- als auch der watchOS-Build über XcodeMCP erfolgreich validiert wurde.
+- UI-Entwicklung: Separate UI-Komponenten für iOS und watchOS gemäß Apple's Empfehlungen und Human Interface Guidelines. watchOS-UI folgt watchOS HIG (kompakte Layouts, Digital Crown, Haptic Feedback); iOS-UI folgt iOS HIG (Touch-Optimierung, große Bildschirme, Gestenerkennung).
 - Dokumentation: Jede neue Funktion dokumentiert Metrikdefinition, HealthKit-Berechtigungen, Nutzerfluss und die zugehörige manuelle Prüfsequenz in `docs/` oder projektspezifischen Ordnern.
 - Sicherheit & Datenschutz: Führe regelmäßige Audits für Berechtigungen durch; Logging darf keine Gesundheitsdaten enthalten.
 - Monitoring: Nutze Apple MetricKit oder Alternativen zur Nachverfolgung von Abstürzen und Performance.
@@ -84,4 +98,4 @@
 - Compliance Review: Vor jedem Release erfolgt ein Check auf Prinzip-Erfüllung (Datenzugriff, manuelle Prüfpfade, Plattformparität, SwiftUI-Standards).
 - Tooling: Builds werden mit XcodeMCP durchgeführt; `.http`- oder Markdown-Checklisten dienen als verbindliche Nachweise für manuelle Tests.
 
-**Version**: 1.1.0 | **Ratified**: 2025-09-28 | **Last Amended**: 2025-09-28
+**Version**: 1.3.0 | **Ratified**: 2025-09-28 | **Last Amended**: 2025-09-29

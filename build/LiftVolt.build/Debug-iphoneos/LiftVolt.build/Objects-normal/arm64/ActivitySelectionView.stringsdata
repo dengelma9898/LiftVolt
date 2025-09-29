@@ -1,0 +1,56 @@
+{
+  "source": "/Users/dengelma/develop/private/LiftVolt/LiftVolt/UI/ActivitySelectionView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Aktivität wählen",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "Abbrechen",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Favoriten",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 48
+        }
+      },
+      {
+        "comment": "",
+        "key": "Welche Aktivität möchtest du starten?",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Dein Workout wird automatisch auf deiner Apple Watch gestartet.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 77
+        }
+      },
+      {
+        "comment": "",
+        "key": "Startet...",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 187
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -4,5 +4,7 @@
 <dict>
 	<key>NSAppTransportSecurity</key>
 	<dict/>
+	<key>NSObservationTrackingEnabled</key>
+	<true/>
 </dict>
 </plist>
