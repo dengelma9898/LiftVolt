@@ -12,6 +12,15 @@
 - Q: Wie soll sich das System verhalten, wenn die Apple Watch während eines laufenden Workouts die Verbindung zum iPhone verliert? → A: Watch trackt autonom weiter und synchronisiert.
 - Q: Wie muss das Zusammenspiel beim Starten und Stoppen zwischen iOS- und watchOS-App aussehen? → A: Start auf Watch erfordert Beenden auf Watch; Start auf iOS darf auch auf Watch gestoppt werden.
 
+### Session 2025-09-30 - Implementation Fixes
+- **Issue**: Workout-Metriken (Zeit, Herzfrequenz, Distanz, Tempo) wurden nicht korrekt aktualisiert → **Fix**: ViewModel-Synchronisation zwischen ActivitySelectionView und ActiveWorkoutView behoben; echte HealthKit-Queries implementiert statt Simulation.
+- **Issue**: Timer zeigte statische "0:00" anstelle der verstrichenen Zeit → **Fix**: Echte Zeitberechnung basierend auf Workout-Startzeit implementiert mit 1-Sekunden-Updates.
+- **Issue**: Herzfrequenz, Distanz und aktive Energie zeigten keine Live-Daten → **Fix**: HKAnchoredObjectQuery für Echtzeit-HealthKit-Daten mit MainActor-Synchronisation implementiert.
+- **Issue**: Responsive Design fehlte für verschiedene Apple Watch Größen → **Fix**: WatchDeviceMetrics für 41mm-46mm+ Uhren mit adaptiven Schriftgrößen und Abständen implementiert.
+- **Issue**: Navigation-Controller-Fehler beim Workout-Stopp → **Fix**: Sheet-basierte Navigation anstelle von NavigationDestination für StopConfirmationView implementiert.
+- **Technical**: watchOS 26 Liquid Glass APIs (.glassEffect(), GlassEffectContainer, .buttonStyle(.glass)) und moderne Toolbar APIs implementiert.
+- **Architecture**: Platform-spezifische Implementierung ohne geteilte Dateien; iOS und watchOS Targets vollständig getrennt für Build-Stabilität.
+
 ## User Scenarios & Manual Validation *(mandatory)*
 
 ### Primary User Story
@@ -23,6 +32,13 @@ Eine fitnessaffine Person öffnet die LiftVolt-App, startet von der Home-Ansicht
 3. **Given** ein Workout läuft aktiv, **When** der Nutzer `Stop` auswählt, **Then** erscheint eine Bestätigungsabfrage, und erst nach expliziter Bestätigung endet der Workout, stoppt HealthKit auf beiden Geräten und zeigt die Zusammenfassung mit Gesamtwerten und Kilometeraufteilung.
 4. **Given** ein Workout wurde auf der Apple Watch gestartet, **When** der Nutzer versucht, auf dem iPhone zu stoppen, **Then** weist die iOS-App darauf hin, das Workout direkt auf der Watch zu beenden.
 5. **Given** ein Workout wurde auf dem iPhone gestartet und die Watch-App ist geöffnet, **When** der Nutzer das Workout auf der Watch beendet, **Then** wird die Beendigung akzeptiert und der Status synchronisiert sich zurück auf das iPhone.
+
+### Implementierungs-Validierung (Post-Fix)
+6. **Given** ein Workout ist auf der Apple Watch gestartet, **When** der Nutzer die ActiveWorkoutView öffnet, **Then** MUSS der Timer die korrekte verstrichene Zeit seit Workout-Start anzeigen und jede Sekunde aktualisieren (nicht statisch "0:00").
+7. **Given** ein aktiver Workout läuft mit HealthKit-Berechtigung, **When** der Nutzer die Metriken-Seite betrachtet, **Then** MÜSSEN Herzfrequenz, Distanz und aktive Energie Live-Daten von HealthKit anzeigen und alle 1-2 Sekunden aktualisieren.
+8. **Given** die App läuft auf verschiedenen Apple Watch Größen (41mm, 45mm, 46mm+), **When** der Nutzer die UI betrachtet, **Then** MÜSSEN Schriftgrößen, Abstände und Button-Größen responsiv an die Bildschirmgröße angepasst sein.
+9. **Given** ein Workout läuft und der Nutzer wählt "Stop", **When** die StopConfirmationView erscheint, **Then** MUSS eine native Zurück-Schaltfläche vorhanden sein und "Workout beenden" MUSS funktional das Workout stoppen ohne Navigation-Fehler.
+10. **Given** ein Workout ist aktiv, **When** der Nutzer zwischen Metriken- und Kontroll-Seite wechselt, **Then** DARF kein Flackern auftreten und die Digital Crown MUSS für Navigation funktionieren.
 
 ### Edge Cases & Sonderprüfungen
 - Wie reagiert das System, wenn der Nutzer eine Aktivität startet, während bereits ein laufender Workout existiert (Parallelstart verhindern oder Fortsetzung anbieten)?
@@ -49,8 +65,10 @@ Eine fitnessaffine Person öffnet die LiftVolt-App, startet von der Home-Ansicht
 
 ### Key Entities
 - **Workout-Aktivität**: Repräsentiert einen laufenden oder abgeschlossenen Workout inkl. Aktivitätstyp (Laufen, Radfahren, Wandern), Start-/Endzeit, Status (aktiv, pausiert, gestoppt) und referenzierten HealthKit-Workout.
-- **Workout-Metriken**: Aggregierte Zeit-, Distanz-, Pace- und Herzfrequenzwerte (Durchschnitt erst nach Abschluss), sowohl als Gesamtsummen als auch aufgeteilt nach Kilometern.
+- **Workout-Metriken**: Aggregierte Zeit-, Distanz-, Pace- und Herzfrequenzwerte (Durchschnitt erst nach Abschluss), sowohl als Gesamtsummen als auch aufgeteilt nach Kilometern. Implementiert mit HKAnchoredObjectQuery für Echtzeit-Updates alle 1-2 Sekunden.
 - **Synchronisationsstatus**: Abbild des Live-Zustands zwischen iOS- und watchOS-App (verknüpft mit Apple-Leitlinien zur deterministischen Konfliktauflösung).
+- **Responsive UI-Metriken**: WatchDeviceMetrics-System für adaptive Layouts basierend auf Apple Watch Größe (41mm=small, 45mm=standard, 46mm+=large) mit skalierten Schriftgrößen, Abständen und Button-Dimensionen.
+- **ViewModel-Synchronisation**: Geteiltes WorkoutSessionViewModel zwischen ActivitySelectionView und ActiveWorkoutView zur Sicherstellung konsistenter Datenaktualisierung ohne doppelte Instanzen.
 
 ## Review & Acceptance Checklist
 - [x] No implementation details (languages, frameworks, APIs)
@@ -71,4 +89,11 @@ Eine fitnessaffine Person öffnet die LiftVolt-App, startet von der Home-Ansicht
 - [x] User scenarios defined
 - [x] Requirements generated
 - [x] Entities identified
+- [x] Core implementation completed (2025-09-30)
+- [x] HealthKit integration with real-time metrics
+- [x] Responsive watchOS UI for all Apple Watch sizes
+- [x] Navigation and UX fixes implemented
+- [x] Both iOS and watchOS targets build successfully
 - [ ] Review checklist passed
+- [ ] Full cross-platform synchronization (pending)
+- [ ] Workout summary view (pending)
