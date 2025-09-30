@@ -214,7 +214,9 @@ public final class HealthKitAuthorizationService {
             HKObjectType.quantityType(forIdentifier: .heartRate)!,
             HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
             HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
-            HKSeriesType.workoutRoute()
+            HKSeriesType.workoutRoute(),
+            // Wichtig: Lesen von Workout-Routen erfordert zusätzliches Lesen von Workout-Typen
+            HKObjectType.workoutType()
         ]
         
         let shareTypes: [HKSampleType] = [

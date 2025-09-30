@@ -403,7 +403,6 @@ public final class WorkoutSyncService: NSObject {
     
     private func getAllPendingActions() async -> [SyncEvent] {
         let request: NSFetchRequest<SyncState> = SyncState.fetchRequest()
-        request.predicate = NSPredicate(format: "pendingActions.@count > 0")
         
         do {
             let syncStates = try context.fetch(request)
@@ -413,7 +412,11 @@ public final class WorkoutSyncService: NSObject {
                 guard let session = syncState.session,
                       let sessionId = session.id else { continue }
                 
-                for action in syncState.pendingActionsList {
+                // Filter in Swift: only non-empty pending actions
+                let actions = syncState.pendingActionsList
+                guard !actions.isEmpty else { continue }
+
+                for action in actions {
                     let event = createSyncEvent(for: action, workoutId: sessionId)
                     events.append(event)
                 }

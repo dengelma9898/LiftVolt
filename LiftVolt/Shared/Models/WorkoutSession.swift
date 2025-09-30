@@ -10,6 +10,10 @@ public enum WorkoutActivityType: String, CaseIterable, Codable {
     case running = "running"
     case cycling = "cycling"
     case hiking = "hiking"
+    case walking = "walking"
+    case strength = "strength"
+    case yoga = "yoga"
+    case swimming = "swimming"
     
     var hkWorkoutActivityType: HKWorkoutActivityType {
         switch self {
@@ -19,6 +23,14 @@ public enum WorkoutActivityType: String, CaseIterable, Codable {
             return .cycling
         case .hiking:
             return .hiking
+        case .walking:
+            return .walking
+        case .strength:
+            return .traditionalStrengthTraining
+        case .yoga:
+            return .yoga
+        case .swimming:
+            return .swimming
         }
     }
     
@@ -30,6 +42,14 @@ public enum WorkoutActivityType: String, CaseIterable, Codable {
             return "Radfahren"
         case .hiking:
             return "Wandern"
+        case .walking:
+            return "Gehen"
+        case .strength:
+            return "Krafttraining"
+        case .yoga:
+            return "Yoga"
+        case .swimming:
+            return "Schwimmen"
         }
     }
 }

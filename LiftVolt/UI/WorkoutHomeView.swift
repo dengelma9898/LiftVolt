@@ -375,6 +375,14 @@ struct WorkoutHomeView: View {
             return "figure.outdoor.cycle"
         case .hiking:
             return "figure.hiking"
+        case .walking:
+            return "figure.walk"
+        case .strength:
+            return "dumbbell"
+        case .yoga:
+            return "figure.yoga"
+        case .swimming:
+            return "figure.pool.swim"
         }
     }
     
@@ -404,6 +412,14 @@ private extension WorkoutActivityType {
             return "Radfahren"
         case .hiking:
             return "Wandern"
+        case .walking:
+            return "Gehen"
+        case .strength:
+            return "Krafttraining"
+        case .yoga:
+            return "Yoga"
+        case .swimming:
+            return "Schwimmen"
         }
     }
 }

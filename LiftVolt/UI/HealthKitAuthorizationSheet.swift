@@ -13,7 +13,7 @@ import Observation
 /// iOS 26-konforme HealthKit Authorization Sheet mit detaillierter Erklärung
 struct HealthKitAuthorizationSheet: View {
     let authService: HealthKitAuthorizationService
-    let onComplete: () -> Void
+    let onComplete: () -> Void  
     let onCancel: () -> Void
     
     @State private var isAuthorizing = false
@@ -23,38 +23,38 @@ struct HealthKitAuthorizationSheet: View {
     
     var body: some View {
         NavigationStack {
-            // iOS 26: GlassEffectContainer für morphende UI-Elemente
-            GlassEffectContainer(spacing: 20.0) {
+            ScrollView {
                 VStack(spacing: 24) {
                     headerSection
                     permissionsSection
                     privacySection
-                    actionButtons
-                    Spacer()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
+                .padding(.bottom, 120) // Platz für den fixierten CTA
             }
             .navigationTitle("HealthKit-Berechtigung")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
-            
-            // iOS 26: Moderne Toolbar mit Glass-Effekten
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Abbrechen") {
-                        onCancel()
-                    }
-                    .buttonStyle(.glass(.clear))
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") { onCancel() }
                 }
+            }
+            // Fixierter Bottom‑CTA oberhalb der Safe Area, immer klickbar
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 0) {
+                    primaryAuthorizeButton
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 12)
+                .background(.thinMaterial)
+                .overlay(Divider(), alignment: .top)
             }
             .alert("Fehler", isPresented: $showError) {
-                Button("OK", role: .cancel) {
-                    showError = false
-                }
-            } message: {
-                Text(errorMessage)
-            }
+                Button("OK", role: .cancel) { showError = false }
+            } message: { Text(errorMessage) }
         }
     }
     
@@ -65,9 +65,8 @@ struct HealthKitAuthorizationSheet: View {
                 .font(.system(size: 64))
                 .foregroundStyle(.pink)
                 .symbolRenderingMode(.hierarchical)
-                // iOS 26: Subtiler Glass Effect für Header-Icon
-                .glassEffect(.clear, in: .circle)
-                .glassEffectID("header-icon", in: glassNamespace)
+                .padding(8)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             
             VStack(spacing: 8) {
                 Text("HealthKit-Zugriff erforderlich")
@@ -79,6 +78,7 @@ struct HealthKitAuthorizationSheet: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.top, 20)
@@ -150,9 +150,6 @@ struct HealthKitAuthorizationSheet: View {
                 .symbolRenderingMode(.hierarchical)
                 .frame(width: 32, height: 32)
                 .background(.ultraThinMaterial, in: Circle())
-                // iOS 26: Glass Effect für Permission Icons
-                .glassEffect(.clear, in: .circle)
-                .glassEffectID(id + "-icon", in: glassNamespace)
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
@@ -169,9 +166,6 @@ struct HealthKitAuthorizationSheet: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-        // iOS 26: Glass Effect für Permission Rows
-        .glassEffect(.clear, in: .rect(cornerRadius: 12))
-        .glassEffectID(id + "-row", in: glassNamespace)
     }
     
     @ViewBuilder
@@ -201,54 +195,32 @@ struct HealthKitAuthorizationSheet: View {
         }
         .padding()
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-        // iOS 26: Glass Effect für Datenschutz-Sektion
-        .glassEffect(.clear, in: .rect(cornerRadius: 12))
-        .glassEffectID("privacy-section", in: glassNamespace)
     }
     
     @ViewBuilder
-    private var actionButtons: some View {
-        VStack(spacing: 12) {
-            Button(action: {
-                Task {
-                    await requestPermissions()
+    private var primaryAuthorizeButton: some View {
+        Button(action: {
+            Task { await requestPermissions() }
+        }) {
+            HStack(spacing: 8) {
+                if isAuthorizing {
+                    ProgressView().scaleEffect(0.9).tint(.white)
+                } else {
+                    Image(systemName: "checkmark.shield.fill").font(.headline)
                 }
-            }) {
-                HStack {
-                    if isAuthorizing {
-                        ProgressView()
-                            .scaleEffect(0.8)
-                            .tint(.white)
-                    } else {
-                        Image(systemName: "checkmark.shield.fill")
-                            .font(.title3)
-                            .symbolRenderingMode(.hierarchical)
-                    }
-                    Text(isAuthorizing ? "Wird autorisiert..." : "Berechtigung erteilen")
-                        .font(.headline)
-                        .fontWeight(.semibold)
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 56)
-                .foregroundStyle(.white)
+                Text(isAuthorizing ? "Wird autorisiert..." : "Berechtigung erteilen")
+                    .font(.headline).fontWeight(.semibold)
             }
-            // iOS 26: Glass Button Style für primäre Aktion
-            .buttonStyle(.glass(.regular.tint(Color.accentColor)))
-            .disabled(isAuthorizing)
-            // iOS 26: Prominenter Glass Effect für CTA
-            .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
-            .glassEffectID("authorize-btn", in: glassNamespace)
-            
-            Button("Später") {
-                onCancel()
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            .buttonStyle(.glass(.clear))
-            .disabled(isAuthorizing)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
         }
-        .padding(.horizontal)
+        .buttonStyle(.borderedProminent)
+        .tint(.accentColor)
+        .disabled(isAuthorizing)
+        .accessibilityLabel("Berechtigung erteilen")
     }
+
+    
     
     // MARK: - Actions
     

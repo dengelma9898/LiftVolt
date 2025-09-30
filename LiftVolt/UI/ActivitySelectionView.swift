@@ -14,39 +14,28 @@ struct ActivitySelectionView: View {
     @Environment(\.dismiss) private var dismiss
     @Namespace private var glassNamespace
     
-    private let activities: [WorkoutActivityType] = [.running, .cycling, .hiking]
+    // Angleichen an watchOS: gleiche Aktivitäten
+    private let activities: [WorkoutActivityType] = [.running, .cycling, .hiking, .walking, .strength, .yoga, .swimming]
     
     var body: some View {
         NavigationStack {
-            // iOS 26: GlassEffectContainer für morphende Activity-Cards
-            GlassEffectContainer(spacing: 24.0) {
+            ScrollView {
                 VStack(spacing: 24) {
-                    // Header mit Glass Effect
                     headerSection
-                    
-                    // Activity Selection Grid mit Glass Effects
                     activitySelectionGrid
-                    
-                    Spacer()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
+                .padding(.bottom, 20)
             }
             .navigationTitle("Aktivität wählen")
             .navigationBarTitleDisplayMode(.inline)
             
-            // iOS 26: Moderne Toolbar mit Glass-Effekten
+            // iOS 26: Schlichte Toolbar – nur Abbrechen
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Abbrechen") {
                         dismiss()
-                    }
-                    .buttonStyle(.glass(.clear))
-                }
-                
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Favoriten", systemImage: "heart.fill") {
-                        // Future: Favoriten anzeigen
                     }
                     .buttonStyle(.glass(.clear))
                 }
@@ -60,38 +49,25 @@ struct ActivitySelectionView: View {
 
     @ViewBuilder
     private var headerSection: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "figure.mixed.cardio")
-                .font(.system(size: 36, weight: .light))
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                // iOS 26: Glass Effect für Header-Icon
-                .glassEffect(.clear, in: .circle)
-                .glassEffectID("header-icon", in: glassNamespace)
-            
+        VStack(spacing: 8) {
             Text("Welche Aktivität möchtest du starten?")
                 .font(.title3)
-                .fontWeight(.medium)
+                .fontWeight(.semibold)
                 .multilineTextAlignment(.center)
-            
             Text("Dein Workout wird automatisch auf deiner Apple Watch gestartet.")
-                .font(.body)
+                .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
-                // iOS 26: Glass Effect für Info-Text
-                .glassEffect(.clear, in: .rect(cornerRadius: 12))
-                .glassEffectID("info-text", in: glassNamespace)
+                .padding(.horizontal, 8)
         }
     }
 
     @ViewBuilder
     private var activitySelectionGrid: some View {
+        // HIG-konformes, gleichmäßig beabstandetes Grid ohne Überlappungen
         LazyVGrid(columns: [
-            GridItem(.flexible()),
-            GridItem(.flexible())
+            GridItem(.flexible(minimum: 120), spacing: 16),
+            GridItem(.flexible(minimum: 120), spacing: 16)
         ], spacing: 16) {
             ForEach(activities, id: \.self) { activity in
                 ActivitySelectionCard(
@@ -130,50 +106,34 @@ struct ActivitySelectionCard: View {
     
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 16) {
-                // Activity Icon mit Glass Effect
-                VStack(spacing: 8) {
-                    Image(systemName: iconName(for: activity))
-                        .font(.system(size: 40, weight: .light))
-                        .foregroundStyle(colorForActivity(activity))
-                        .symbolRenderingMode(.hierarchical)
-                        .frame(width: 60, height: 60)
-                        .background(.ultraThinMaterial, in: Circle())
-                        // iOS 26: Glass Effect für Activity-Icon
-                        .glassEffect(.clear, in: .circle)
-                    
-                    // Activity Name
-                    Text(activity.localizedDisplayName)
-                        .font(.headline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.primary)
-                }
+            VStack(spacing: 12) {
+                Image(systemName: iconName(for: activity))
+                    .font(.system(size: 40, weight: .medium))
+                    .foregroundStyle(colorForActivity(activity))
+                    .symbolRenderingMode(.hierarchical)
                 
-                // Metrics Preview mit Glass Effect
-                VStack(spacing: 4) {
-                    Text(metricsText(for: activity))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                }
-                .padding(.horizontal, 8)
-                .padding(.vertical, 6)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
-                // iOS 26: Glass Effect für Metriken-Preview
-                .glassEffect(.clear, in: .rect(cornerRadius: 8))
+                Text(activity.localizedDisplayName)
+                    .font(.headline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.primary)
+                
+                Text(metricsText(for: activity))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 160)
+            .frame(height: 150)
             .padding()
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         }
-        // iOS 26: Glass Button Style für Activity-Auswahl
-        .buttonStyle(.glass(.regular.tint(colorForActivity(activity)).interactive()))
+        // Nur eine Karte; klarer Tap ohne zusätzliche Border
+        .buttonStyle(.plain)
         .disabled(isLoading)
         
-        // iOS 26: Interactive Glass Effect für Cards
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
+        // Genau eine Glas‑Karte
+        .glassEffect(.regular, in: .rect(cornerRadius: 16))
         .glassEffectID("activity-\(activity.rawValue)", in: namespace)
         
         // Loading Overlay
@@ -208,6 +168,14 @@ struct ActivitySelectionCard: View {
             return "figure.outdoor.cycle"
         case .hiking:
             return "figure.hiking"
+        case .walking:
+            return "figure.walk"
+        case .strength:
+            return "dumbbell"
+        case .yoga:
+            return "figure.yoga"
+        case .swimming:
+            return "figure.pool.swim"
         }
     }
     
@@ -219,6 +187,14 @@ struct ActivitySelectionCard: View {
             return .blue
         case .hiking:
             return .orange
+        case .walking:
+            return .mint
+        case .strength:
+            return .red
+        case .yoga:
+            return .purple
+        case .swimming:
+            return .cyan
         }
     }
     
@@ -230,6 +206,14 @@ struct ActivitySelectionCard: View {
             return "Zeit, Distanz, Tempo\nHerzfrequenz, Kalorien"
         case .hiking:
             return "Zeit, Distanz, Höhe\nHerzfrequenz, Kalorien"
+        case .walking:
+            return "Zeit, Distanz\nHerzfrequenz, Kalorien"
+        case .strength:
+            return "Zeit, Sätze\nHerzfrequenz, Kalorien"
+        case .yoga:
+            return "Zeit, Atem\nHerzfrequenz"
+        case .swimming:
+            return "Zeit, Distanz, Längen\nHerzfrequenz, Kalorien"
         }
     }
 }
@@ -245,6 +229,14 @@ private extension WorkoutActivityType {
             return "Radfahren"
         case .hiking:
             return "Wandern"
+        case .walking:
+            return "Gehen"
+        case .strength:
+            return "Krafttraining"
+        case .yoga:
+            return "Yoga"
+        case .swimming:
+            return "Schwimmen"
         }
     }
 }

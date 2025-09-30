@@ -286,6 +286,14 @@ struct WorkoutHistoryRow: View {
             return "figure.outdoor.cycle"
         case .hiking:
             return "figure.hiking"
+        case .walking:
+            return "figure.walk"
+        case .strength:
+            return "dumbbell"
+        case .yoga:
+            return "figure.yoga"
+        case .swimming:
+            return "figure.pool.swim"
         }
     }
     
@@ -297,6 +305,14 @@ struct WorkoutHistoryRow: View {
             return .green
         case .hiking:
             return .orange
+        case .walking:
+            return .mint
+        case .strength:
+            return .red
+        case .yoga:
+            return .purple
+        case .swimming:
+            return .cyan
         }
     }
     
@@ -395,6 +411,14 @@ struct FilterSheet: View {
             return "figure.outdoor.cycle"
         case .hiking:
             return "figure.hiking"
+        case .walking:
+            return "figure.walk"
+        case .strength:
+            return "dumbbell"
+        case .yoga:
+            return "figure.yoga"
+        case .swimming:
+            return "figure.pool.swim"
         }
     }
     
@@ -406,6 +430,14 @@ struct FilterSheet: View {
             return .green
         case .hiking:
             return .orange
+        case .walking:
+            return .mint
+        case .strength:
+            return .red
+        case .yoga:
+            return .purple
+        case .swimming:
+            return .cyan
         }
     }
 }

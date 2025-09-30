@@ -467,6 +467,14 @@ private extension WorkoutActivityType {
             return "Radfahren"
         case .hiking:
             return "Wandern"
+        case .walking:
+            return "Gehen"
+        case .strength:
+            return "Krafttraining"
+        case .yoga:
+            return "Yoga"
+        case .swimming:
+            return "Schwimmen"
         }
     }
 }
