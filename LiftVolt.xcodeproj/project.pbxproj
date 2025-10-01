@@ -642,9 +642,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LiftVolt/Info.plist;
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = dsfsdf;
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = sss;
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftVolt synchronisiert Workouts mit HealthKit, um Aktivitätsdaten aktuell zu halten.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "LiftVolt verwendet deinen Standort, um Workouts zuverlässig auch im Hintergrund zu tracken.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LiftVolt nutzt deinen Standort zur Erfassung von Outdoor‑Distanzen und Routen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -681,9 +681,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LiftVolt/Info.plist;
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = dsfsdf;
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = sss;
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "LiftVolt synchronisiert Workouts mit HealthKit, um Aktivitätsdaten aktuell zu halten.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "LiftVolt verwendet deinen Standort, um Workouts zuverlässig auch im Hintergrund zu tracken.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LiftVolt nutzt deinen Standort zur Erfassung von Outdoor‑Distanzen und Routen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

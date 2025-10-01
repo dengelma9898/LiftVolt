@@ -6,8 +6,18 @@
 	<array>
 		<string>remote-notification</string>
 		<string>processing</string>
+		<string>location</string>
 	</array>
 	<key>UIObservationTrackingEnabled</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>LiftVolt nutzt deinen Standort zur Erfassung von Outdoor‑Distanzen und Routen.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>LiftVolt verwendet deinen Standort, um Workouts zuverlässig auch im Hintergrund zu tracken.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>LocationPurposeWorkout</key>
+		<string>Benötigt präzisen Standort, um Distanz und Pace während Outdoor‑Workouts korrekt zu messen.</string>
+	</dict>
 </dict>
 </plist>

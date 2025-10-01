@@ -12,7 +12,7 @@ import Observation
 
 @Observable
 @MainActor
-public final class HealthKitAuthorizationService {
+public final class HealthKitAuthorizationService: NSObject {
     // MARK: - Singleton
     public static let shared = HealthKitAuthorizationService()
     
@@ -24,6 +24,7 @@ public final class HealthKitAuthorizationService {
     public private(set) var authorizationStatus: AuthorizationStatus = .notDetermined
     public private(set) var isLocationAuthorized: Bool = false
     public private(set) var lastAuthorizationError: Error?
+    private var pendingLocationContinuation: CheckedContinuation<Bool, Never>?
     
     // MARK: - Types
     public enum AuthorizationStatus {
@@ -55,7 +56,9 @@ public final class HealthKitAuthorizationService {
     }
     
     // MARK: - Initialization
-    private init() {
+    private override init() {
+        super.init()
+        locationManager.delegate = self
         checkInitialAuthorizationStatus()
     }
     
@@ -64,7 +67,7 @@ public final class HealthKitAuthorizationService {
     /// Prüft, ob alle erforderlichen Berechtigungen vorhanden sind
     public func checkAuthorizationStatus() async -> Bool {
         guard HKHealthStore.isHealthDataAvailable() else {
-            await updateAuthorizationStatus(.notAvailable)
+        updateAuthorizationStatus(.notAvailable)
             return false
         }
         
@@ -73,7 +76,7 @@ public final class HealthKitAuthorizationService {
         for type in requiredTypes.read {
             let status = healthStore.authorizationStatus(for: type)
             if status != .sharingAuthorized {
-                await updateAuthorizationStatus(.denied)
+                updateAuthorizationStatus(.denied)
                 return false
             }
         }
@@ -81,12 +84,12 @@ public final class HealthKitAuthorizationService {
         for type in requiredTypes.share {
             let status = healthStore.authorizationStatus(for: type)
             if status != .sharingAuthorized {
-                await updateAuthorizationStatus(.denied)
+                updateAuthorizationStatus(.denied)
                 return false
             }
         }
         
-        await updateAuthorizationStatus(.authorized)
+        updateAuthorizationStatus(.authorized)
         return true
     }
     
@@ -96,7 +99,7 @@ public final class HealthKitAuthorizationService {
             throw AuthorizationError.healthKitNotAvailable
         }
         
-        await updateAuthorizationStatus(.authorizing)
+        updateAuthorizationStatus(.authorizing)
         
         do {
             let requiredTypes = getRequiredHealthKitTypes()
@@ -123,7 +126,7 @@ public final class HealthKitAuthorizationService {
             }
             
         } catch {
-            await updateAuthorizationStatus(.denied)
+            updateAuthorizationStatus(.denied)
             self.lastAuthorizationError = error
             throw AuthorizationError.unknownError(error)
         }
@@ -132,31 +135,19 @@ public final class HealthKitAuthorizationService {
     /// Fordert Standortberechtigung für GPS-Tracking an
     public func requestLocationPermission() async throws {
         let currentStatus = locationManager.authorizationStatus
-        
         switch currentStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            await updateLocationStatus(true)
+            updateLocationStatus(true)
             return
         case .denied, .restricted:
             throw AuthorizationError.locationPermissionDenied
         case .notDetermined:
-            // Berechtigung anfordern
-            await withCheckedContinuation { continuation in
-                locationManager.requestWhenInUseAuthorization()
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    let status = self.locationManager.authorizationStatus
-                    let authorized = status == .authorizedWhenInUse || status == .authorizedAlways
-                    Task { @MainActor in
-                        await self.updateLocationStatus(authorized)
-                    }
-                    continuation.resume()
-                }
+            let authorized = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+                self.pendingLocationContinuation = continuation
+                self.locationManager.requestWhenInUseAuthorization()
             }
-            
-            if !isLocationAuthorized {
-                throw AuthorizationError.locationPermissionDenied
-            }
+            updateLocationStatus(authorized)
+            if !authorized { throw AuthorizationError.locationPermissionDenied }
         @unknown default:
             throw AuthorizationError.locationPermissionDenied
         }
@@ -166,6 +157,21 @@ public final class HealthKitAuthorizationService {
     public func requestFullAuthorization() async throws {
         try await requestAuthorization()
         try await requestLocationPermission()
+    }
+
+    // MARK: - Background Location Management
+    public func setBackgroundLocationUpdatesEnabled(_ enabled: Bool) {
+        // Nur setzen, wenn WhenInUse/Always erteilt wurde
+        let status = locationManager.authorizationStatus
+        let authorized = status == .authorizedWhenInUse || status == .authorizedAlways
+        guard authorized else { return }
+        locationManager.allowsBackgroundLocationUpdates = enabled
+        locationManager.pausesLocationUpdatesAutomatically = true
+        if enabled {
+            locationManager.startUpdatingLocation()
+        } else {
+            locationManager.stopUpdatingLocation()
+        }
     }
     
     /// Gibt detaillierte Informationen über fehlende Berechtigungen zurück
@@ -204,8 +210,8 @@ public final class HealthKitAuthorizationService {
     
     private func checkInitialAuthorizationStatus() {
         Task {
-            await checkAuthorizationStatus()
-            await updateLocationStatus(isLocationPermissionGranted())
+            _ = await checkAuthorizationStatus()
+            updateLocationStatus(isLocationPermissionGranted())
         }
     }
     
@@ -264,6 +270,26 @@ public final class HealthKitAuthorizationService {
     @MainActor
     private func updateLocationStatus(_ authorized: Bool) {
         self.isLocationAuthorized = authorized
+    }
+}
+
+// MARK: - CLLocationManagerDelegate
+extension HealthKitAuthorizationService: CLLocationManagerDelegate {
+    public func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus
+        let authorized = status == .authorizedWhenInUse || status == .authorizedAlways
+        Task { @MainActor in
+            self.updateLocationStatus(authorized)
+            if let cont = self.pendingLocationContinuation {
+                cont.resume(returning: authorized)
+                self.pendingLocationContinuation = nil
+            }
+        }
+    }
+
+    public func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        // Fallback für iOS < 14
+        locationManagerDidChangeAuthorization(manager)
     }
 }
 

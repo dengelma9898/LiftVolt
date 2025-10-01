@@ -251,9 +251,7 @@ extension WorkoutMetric {
         super.awakeFromInsert()
         
         // Set default values asynchronously on MainActor if needed
-        Task { @MainActor [weak self] in
-            guard let self = self else { return }
-            
+        Task { @MainActor in
             if self.id == nil {
                 self.id = UUID()
             }
@@ -271,8 +269,8 @@ extension WorkoutMetric {
         // Auto-update pace when distance or duration changes
         if hasChanges && (changedValues()["distance"] != nil || changedValues()["duration"] != nil) {
             if distance > 0 && duration > 0 {
-                Task { @MainActor [weak self] in
-                    self?.updatePaceFromDistanceAndDuration()
+                Task { @MainActor in
+                    self.updatePaceFromDistanceAndDuration()
                 }
             }
         }

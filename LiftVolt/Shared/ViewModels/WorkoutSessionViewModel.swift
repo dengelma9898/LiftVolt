@@ -9,6 +9,7 @@ import Foundation
 import Observation
 import Combine
 import HealthKit
+import CoreLocation
 
 @Observable
 @MainActor
@@ -27,6 +28,23 @@ public final class WorkoutSessionViewModel {
     public private(set) var isConnected: Bool = false
     public private(set) var errorMessage: String?
     public private(set) var isLoading: Bool = false
+    public private(set) var lastCompletedSession: WorkoutSession?
+#if os(iOS)
+    public private(set) var locationAccuracy: CLLocationAccuracy?
+    public private(set) var isLocationTrackingActive: Bool = false
+    public var isWatchConnectivitySupported: Bool {
+        syncService.isWatchConnectivitySupported
+    }
+    public var isWatchPaired: Bool {
+        syncService.isWatchPaired
+    }
+    public var isWatchAppInstalled: Bool {
+        syncService.isWatchAppInstalled
+    }
+    public var didFallbackToSignificantChanges: Bool {
+        LocationTrackingService.shared.didFallbackToSignificantChanges
+    }
+#endif
     
     // UI State
     public var showStopConfirmation: Bool = false
@@ -252,6 +270,14 @@ public final class WorkoutSessionViewModel {
                 self?.handleError(error)
             }
             .store(in: &cancellables)
+        
+        // Beobachte Location Tracking Service
+        NotificationCenter.default.publisher(for: .locationServiceUpdated)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.refreshLocationState()
+            }
+            .store(in: &cancellables)
     }
     
     private func checkInitialState() {
@@ -262,6 +288,8 @@ public final class WorkoutSessionViewModel {
             // Update current session
             currentSession = workoutCoordinator.currentSession
             sessionStatus = currentSession?.statusEnum ?? .planned
+            
+            refreshLocationState()
             
             // Update live metrics if session is active
             if let session = currentSession {
@@ -284,24 +312,30 @@ public final class WorkoutSessionViewModel {
             currentSession = session
             sessionStatus = session.statusEnum
             liveMetrics = summaryBuilder.calculateLiveMetrics(for: session)
+            refreshLocationState()
             
         case .sessionPaused(let session):
             currentSession = session
             sessionStatus = .paused
+            refreshLocationState()
             
         case .sessionResumed(let session):
             currentSession = session
             sessionStatus = .active
+            refreshLocationState()
             
         case .sessionCompleted(let session):
+            lastCompletedSession = session
             currentSession = nil
             sessionStatus = .completed
             liveMetrics = nil
+            refreshLocationState()
             
         case .sessionCancelled(let session):
             currentSession = nil
             sessionStatus = .cancelled
             liveMetrics = nil
+            refreshLocationState()
             
         case .metricsUpdated(let session, let metrics):
             if session == currentSession {
@@ -327,4 +361,19 @@ public final class WorkoutSessionViewModel {
         
         showErrorAlert = true
     }
+    
+    private func refreshLocationState() {
+#if os(iOS)
+        let service = LocationTrackingService.shared
+        locationAccuracy = service.lastHorizontalAccuracy
+        isLocationTrackingActive = service.isTracking
+#else
+        locationAccuracy = nil
+        isLocationTrackingActive = false
+#endif
+    }
+}
+
+extension Notification.Name {
+    static let locationServiceUpdated = Notification.Name("locationServiceUpdated")
 }

@@ -18,6 +18,8 @@
 - **Issue**: Herzfrequenz, Distanz und aktive Energie zeigten keine Live-Daten → **Fix**: HKAnchoredObjectQuery für Echtzeit-HealthKit-Daten mit MainActor-Synchronisation implementiert.
 - **Issue**: Responsive Design fehlte für verschiedene Apple Watch Größen → **Fix**: WatchDeviceMetrics für 41mm-46mm+ Uhren mit adaptiven Schriftgrößen und Abständen implementiert.
 - **Issue**: Navigation-Controller-Fehler beim Workout-Stopp → **Fix**: Sheet-basierte Navigation anstelle von NavigationDestination für StopConfirmationView implementiert.
+- **Issue**: Distanzmessung blieb auf 0m → **Fix**: iOS-spezifischer LocationTrackingService mit 10m-Inkrementen, Tempo in min/km und GPS-Fallback auf Significant-Change eingeführt.
+- **Issue**: UI zeigte falsche Watch-Verbindungsstatus → **Fix**: ActiveWorkoutView informiert differenziert über gekoppelte Watch, installierte Companion-App und GPS-Fallback.
 - **Technical**: watchOS 26 Liquid Glass APIs (.glassEffect(), GlassEffectContainer, .buttonStyle(.glass)) und moderne Toolbar APIs implementiert.
 - **Architecture**: Platform-spezifische Implementierung ohne geteilte Dateien; iOS und watchOS Targets vollständig getrennt für Build-Stabilität.
 
@@ -93,6 +95,7 @@ Eine fitnessaffine Person öffnet die LiftVolt-App, startet von der Home-Ansicht
 - [x] HealthKit integration with real-time metrics
 - [x] Responsive watchOS UI for all Apple Watch sizes
 - [x] Navigation and UX fixes implemented
+- [x] Distanz- und Pace-Tracking inkl. GPS-Statusindikator integriert
 - [x] Both iOS and watchOS targets build successfully
 - [ ] Review checklist passed
 - [ ] Full cross-platform synchronization (pending)

@@ -56,6 +56,7 @@
 - [ ] T041 Erstelle `/Users/dengelma/develop/private/LiftVolt/docs/manual-checks/workouts/architecture-notes.md` mit Übersicht zu Services, Datenfluss und offenen Erweiterungen.
 - [ ] T042 [P] Analysiere Performance (FPS, Latenz) und fixiere Ergebnisse in `/Users/dengelma/develop/private/LiftVolt/docs/manual-checks/workouts/performance-observations.md`.
 - [ ] T043 [P] Führe ein Privacy-Log-Audit durch und dokumentiere in `/Users/dengelma/develop/private/LiftVolt/docs/manual-checks/workouts/privacy-audit.md`, dass keine sensiblen Werte ausgegeben werden.
+- [x] T044 Dokumentiere GPS-Tracking und Companion-App-Hinweise in `/Users/dengelma/develop/private/LiftVolt/docs/manual-checks/workouts/gps-and-watch-app.md` inklusive Testprotokoll der iOS-ActiveWorkoutView.
 
 ## Dependencies
 - T001 → T002 → T003 → T004 → T005

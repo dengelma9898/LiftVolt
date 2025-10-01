@@ -308,7 +308,8 @@ public struct WorkoutSummaryMetrics: Codable, Equatable {
     }
     
     public var isValid: Bool {
-        if totalDistance <= 0 || totalDuration <= 0 {
+        // Distanz darf 0 sein (z. B. kurzer Test/Indoor ohne Distanz); nur < 0 ist ungültig
+        if totalDistance < 0 || totalDuration <= 0 {
             return false
         }
         

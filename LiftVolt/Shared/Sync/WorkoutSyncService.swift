@@ -28,6 +28,9 @@ public final class WorkoutSyncService: NSObject {
     public private(set) var lastSyncDate: Date?
     public private(set) var pendingEvents: [SyncEvent] = []
     public private(set) var connectionStatus: ConnectionStatus = .disconnected
+    public private(set) var isWatchConnectivitySupported: Bool
+    public private(set) var isWatchPaired: Bool = false
+    public private(set) var isWatchAppInstalled: Bool = false
     
     // Current device type
     #if os(watchOS)
@@ -106,6 +109,7 @@ public final class WorkoutSyncService: NSObject {
     // MARK: - Initialization
     override init() {
         self.context = PersistenceController.shared.container.viewContext
+        self.isWatchConnectivitySupported = WCSession.isSupported()
         super.init()
         
         // Setup WatchConnectivity
@@ -200,15 +204,14 @@ public final class WorkoutSyncService: NSObject {
     public func performFullSync() async {
         updateConnectionStatus(.transferring)
         
-        do {
-            // Get all pending actions from database
-            let pendingActions = await getAllPendingActions()
-            
-            // Send all pending events
-            for action in pendingActions {
-                await sendSyncEvent(action)
-            }
-            
+        // Get all pending actions from database
+        let pendingActions = await getAllPendingActions()
+        
+        // Send all pending events
+        for action in pendingActions {
+            await sendSyncEvent(action)
+        }
+        
         // Request status update from other device
         if let currentSession = workoutCoordinator.currentSession {
             let statusEvent = SyncEvent.statusUpdate(
@@ -218,13 +221,8 @@ public final class WorkoutSyncService: NSObject {
             )
             await sendSyncEvent(statusEvent)
         }
-            
-            updateConnectionStatus(.connected)
-            
-        } catch {
-            errorSubject.send(.transmissionFailed(error))
-            updateConnectionStatus(.conflict)
-        }
+        
+        updateConnectionStatus(.connected)
     }
     
     /// Löst Konflikte basierend auf Priority Rules auf
@@ -244,7 +242,7 @@ public final class WorkoutSyncService: NSObject {
     // MARK: - Private Methods
     
     private func setupWatchConnectivity() {
-        guard WCSession.isSupported() else {
+        guard isWatchConnectivitySupported else {
             print("WatchConnectivity not supported on this device")
             return
         }
@@ -252,6 +250,7 @@ public final class WorkoutSyncService: NSObject {
         let session = WCSession.default
         session.delegate = self
         session.activate()
+        updateWatchAvailability(session)
     }
     
     private func startReconciliationTimer() {
@@ -303,6 +302,8 @@ public final class WorkoutSyncService: NSObject {
         guard session.activationState == .activated else {
             throw SyncError.sessionNotAvailable
         }
+        
+        updateWatchAvailability(session)
         
         // Use transferUserInfo for background delivery
         session.transferUserInfo(message)
@@ -539,6 +540,9 @@ extension WorkoutSyncService: WCSessionDelegate {
     public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         DispatchQueue.main.async {
             self.isSessionActivated = activationState == .activated
+#if os(iOS)
+            self.updateWatchAvailability(session)
+#endif
             
             if let error = error {
                 self.errorSubject.send(.transmissionFailed(error))
@@ -552,12 +556,14 @@ extension WorkoutSyncService: WCSessionDelegate {
     #if os(iOS)
     public func sessionDidBecomeInactive(_ session: WCSession) {
         DispatchQueue.main.async {
+            self.updateWatchAvailability(session)
             self.updateConnectionStatus(.disconnected)
         }
     }
     
     public func sessionDidDeactivate(_ session: WCSession) {
         DispatchQueue.main.async {
+            self.updateWatchAvailability(session)
             self.updateConnectionStatus(.disconnected)
         }
     }
@@ -566,6 +572,7 @@ extension WorkoutSyncService: WCSessionDelegate {
     public func sessionReachabilityDidChange(_ session: WCSession) {
         DispatchQueue.main.async {
             self.isSessionReachable = session.isReachable
+            self.updateWatchAvailability(session)
             self.updateConnectionStatus(session.isReachable ? .connected : .disconnected)
         }
     }
@@ -614,4 +621,16 @@ extension WorkoutSyncService: WCSessionDelegate {
             }
         }
     }
+    
+#if os(iOS)
+    private func updateWatchAvailability(_ session: WCSession) {
+        isWatchPaired = session.isPaired
+        isWatchAppInstalled = session.isWatchAppInstalled
+        if !isWatchPaired || !isWatchAppInstalled {
+            updateConnectionStatus(.disconnected)
+        }
+    }
+#else
+    private func updateWatchAvailability(_ session: WCSession) { }
+#endif
 }

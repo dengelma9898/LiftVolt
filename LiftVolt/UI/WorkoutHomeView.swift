@@ -8,49 +8,48 @@
 
 import SwiftUI
 import Observation
+import Combine
 
 /// iOS 26-konforme Startansicht mit Liquid Glass Effects und modernen UI-Komponenten
 struct WorkoutHomeView: View {
     @State private var viewModel = WorkoutSessionViewModel()
     @State private var showActivitySelection = false
+    @State private var navigateToActiveView = false
     @State private var showAuthorizationSheet = false
+    @State private var showSummary = false
+    @State private var selectedHistorySession: WorkoutSession?
     @Environment(HealthKitAuthorizationService.self) private var authService
     @Namespace private var glassNamespace
     
     var body: some View {
         NavigationStack {
-            // iOS 26: GlassEffectContainer für morphende UI-Elemente
-            GlassEffectContainer(spacing: 24.0) {
-                VStack(spacing: 24) {
-                    // Header Section mit Glass Effect
+            ScrollView {
+                VStack(spacing: 28) {
                     headerSection
                     
-                    // Current Workout Section
-                    if let session = viewModel.currentSession {
+                    if let session = viewModel.currentSession,
+                       session.statusEnum == .active || session.statusEnum == .paused {
                         currentWorkoutSection(session)
                     } else {
-                        // Start Workout Section mit prominentem Glass Effect
                         startWorkoutSection
                     }
-                    
-                    // Quick Stats Section (nur wenn keine aktive Session)
-                    if viewModel.currentSession == nil {
-                        quickStatsSection
-                    }
-                    
-                    Spacer()
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
+                .padding(.horizontal, 24)
+                .padding(.top, 32)
+                .padding(.bottom, 48)
             }
-            .navigationTitle("LiftVolt")
-            .navigationBarTitleDisplayMode(.large)
+            .background(HomeBackgroundView().ignoresSafeArea())
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
             
             // iOS 26: Moderne Toolbar mit Glass-Effekten
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    TitleView()
+                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Verlauf", systemImage: "clock.arrow.circlepath") {
-                        // Future: Historie anzeigen
+                    NavigationLink(destination: WorkoutHistoryView()) {
+                        Label("Verlauf", systemImage: "clock.arrow.circlepath")
                     }
                     .buttonStyle(.glass(.clear))
                 }
@@ -69,6 +68,12 @@ struct WorkoutHomeView: View {
                         showAuthorizationSheet = false
                     }
                 )
+            }
+            // Workout-Zusammenfassung nach Abschluss
+            .sheet(isPresented: $showSummary, onDismiss: { selectedHistorySession = nil }) {
+                if let session = (selectedHistorySession ?? viewModel.lastCompletedSession) {
+                    WorkoutSummaryView(session: session)
+                }
             }
             .alert("HealthKit-Berechtigung", isPresented: $viewModel.showAuthorizationPrompt) {
                 Button("Einstellungen") {
@@ -95,6 +100,39 @@ struct WorkoutHomeView: View {
                     Text(errorMessage)
                 }
             }
+            // Navigation in aktive Ansicht, sobald eine Session aktiv ist
+            .navigationDestination(isPresented: $navigateToActiveView) {
+                ActiveWorkoutView(viewModel: viewModel)
+            }
+            .onAppear {
+                if let session = viewModel.currentSession,
+                   (session.statusEnum == .active || session.statusEnum == .paused) {
+                    navigateToActiveView = true
+                }
+            }
+            // Reagiere auf neue/aktualisierte Session und navigiere in die aktive Ansicht
+            .onChange(of: viewModel.currentSession) { _, newSession in
+                if let session = newSession {
+                    if session.statusEnum == .active || session.statusEnum == .paused {
+                        navigateToActiveView = true
+                    }
+                }
+                // Wenn keine Session mehr vorhanden ist, zur Startansicht zurück
+                if newSession == nil {
+                    navigateToActiveView = false
+                }
+            }
+            // Reagiere auf Statuswechsel und zeige bei Abschluss die Zusammenfassung
+            .onChange(of: viewModel.sessionStatus) { _, newStatus in
+                if newStatus == .completed {
+                    navigateToActiveView = false
+                    selectedHistorySession = nil
+                    showSummary = true
+                } else if newStatus == .cancelled {
+                    navigateToActiveView = false
+                    showSummary = false
+                }
+            }
         }
     }
     
@@ -102,21 +140,30 @@ struct WorkoutHomeView: View {
 
     @ViewBuilder
     private var headerSection: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "figure.run")
-                .font(.system(size: 48, weight: .light))
-                .foregroundStyle(.tint)
-                .symbolRenderingMode(.hierarchical)
-                // iOS 26: Subtiler Glass Effect für Header-Icon
-                .glassEffect(.clear, in: .circle)
-                .glassEffectID("header-icon", in: glassNamespace)
+        VStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(.thinMaterial)
+                    .frame(width: 72, height: 72)
+                    .glassEffect(.clear, in: .circle)
+                    .glassEffectID("header-icon", in: glassNamespace)
+                Image(systemName: "figure.run")
+                    .font(.system(size: 40, weight: .medium))
+                    .foregroundStyle(.tint)
+                    .symbolRenderingMode(.hierarchical)
+            }
             
-            Text("Bereit für dein Workout?")
-                .font(.title2)
-                .fontWeight(.medium)
-                .multilineTextAlignment(.center)
+            VStack(spacing: 6) {
+                Text("Bereit für dein Workout?")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                    .multilineTextAlignment(.center)
+                Text("Starte ein Training oder sieh dir den Verlauf über die Toolbar an.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
         }
-        .padding(.top, 20)
     }
 
     @ViewBuilder
@@ -129,24 +176,14 @@ struct WorkoutHomeView: View {
                     showAuthorizationSheet = true
                 }
             }) {
-                HStack {
-                    Image(systemName: "play.fill")
-                        .font(.title3)
-                        .symbolRenderingMode(.hierarchical)
-                    Text("Workout starten")
-                        .font(.headline)
-                        .fontWeight(.semibold)
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 56)
-                .foregroundStyle(.white)
+                Label("Workout starten", systemImage: "play.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .foregroundStyle(.white)
             }
-            // iOS 26: Glass Button Style für primäre Aktion
             .buttonStyle(.glass(.regular.tint(Color.accentColor)))
             .disabled(viewModel.isLoading)
-            // iOS 26: Prominenter Glass Effect für CTA
-            .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
-            .glassEffectID("main-cta", in: glassNamespace)
             
             if viewModel.isLoading {
                 HStack {
@@ -164,7 +201,12 @@ struct WorkoutHomeView: View {
                 .glassEffectID("loading", in: glassNamespace)
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 4)
+        .onChange(of: viewModel.sessionStatus) { _, newStatus in
+            if newStatus == .active {
+                navigateToActiveView = true
+            }
+        }
     }
 
     @ViewBuilder
@@ -334,37 +376,6 @@ struct WorkoutHomeView: View {
         .glassEffectID("connection-status", in: glassNamespace)
     }
 
-    @ViewBuilder
-    private var quickStatsSection: some View {
-        VStack(spacing: 12) {
-            Text("Letzte Workouts")
-                .font(.headline)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            
-            // Placeholder für Historie mit Glass Effect
-            VStack(spacing: 8) {
-                Image(systemName: "clock.arrow.circlepath")
-                    .font(.title2)
-                    .foregroundStyle(.tertiary)
-                    .symbolRenderingMode(.hierarchical)
-                
-                Text("Keine Workouts gefunden")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                Text("Starte dein erstes Workout!")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 100)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-            // iOS 26: Glass Effect für Historie-Platzhalter
-            .glassEffect(.clear, in: .rect(cornerRadius: 12))
-            .glassEffectID("history-placeholder", in: glassNamespace)
-        }
-        .padding(.horizontal)
-    }
-    
     // MARK: - Helper Methods
     
     private func workoutIconName(for activityType: WorkoutActivityType) -> String {
@@ -443,4 +454,51 @@ private extension WorkoutStatus {
 
 #Preview {
     WorkoutHomeView()
+}
+
+// MARK: - Animated Background
+
+private struct HomeBackgroundView: View {
+    var body: some View {
+        LinearGradient(
+            colors: [
+                Color.black.opacity(0.92),
+                Color.black.opacity(0.86)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        .overlay(
+            RadialGradient(
+                colors: [Color.accentColor.opacity(0.35), .clear],
+                center: .topLeading,
+                startRadius: 0,
+                endRadius: 280
+            )
+        )
+        .overlay(
+            RadialGradient(
+                colors: [Color.purple.opacity(0.28), .clear],
+                center: .bottomTrailing,
+                startRadius: 0,
+                endRadius: 320
+            )
+        )
+    }
+}
+
+private struct TitleView: View {
+    var body: some View {
+        Text("LiftVolt")
+            .font(.system(size: 32, weight: .heavy, design: .rounded))
+            .foregroundStyle(
+                AngularGradient(
+                    colors: [Color.accentColor, Color.purple, Color.accentColor.opacity(0.8)],
+                    center: .center
+                )
+            )
+            .shadow(color: Color.accentColor.opacity(0.25), radius: 6, x: 0, y: 3)
+            .blendMode(.plusLighter)
+            .accessibilityAddTraits(.isHeader)
+    }
 }

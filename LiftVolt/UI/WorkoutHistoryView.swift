@@ -275,6 +275,14 @@ struct WorkoutHistoryRow: View {
             }
             .padding(.vertical, 4)
         }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if let url = makeShareURL(for: workout) {
+                ShareLink(item: url) {
+                    Label("Teilen", systemImage: "square.and.arrow.up")
+                }
+                .tint(.blue)
+            }
+        }
         .buttonStyle(.plain)
     }
     
@@ -338,6 +346,33 @@ struct WorkoutHistoryRow: View {
     private func formatTime(_ date: Date?) -> String {
         guard let date = date else { return "" }
         return DateFormatter.time.string(from: date)
+    }
+
+    private func makeShareURL(for workout: WorkoutSession) -> URL? {
+        let activity = workout.activityTypeEnum.displayName
+        let date = DateFormatter.sectionHeader.string(from: workout.endDate ?? Date())
+        let distance = formatDistance(workout.totalDistance)
+        let duration = formatDuration(workout.totalDuration)
+        let avgHR = workout.averageHeartRate > 0 ? "\(Int(workout.averageHeartRate)) bpm" : "–"
+        let pace = workout.averagePaceFormatted
+        let lines = [
+            "LiftVolt Workout",
+            "Aktivität: \(activity)",
+            "Datum: \(date)",
+            "Distanz: \(distance)",
+            "Dauer: \(duration)",
+            "Durchschn. HF: \(avgHR)",
+            "Pace: \(pace)"
+        ]
+        let content = lines.joined(separator: "\n")
+        let filename = "LiftVolt-Workout-\(activity)-\(Int((workout.endDate ?? Date()).timeIntervalSince1970)).txt"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
+        do {
+            try content.data(using: .utf8)?.write(to: url)
+            return url
+        } catch {
+            return nil
+        }
     }
 }
 

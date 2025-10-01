@@ -10,6 +10,9 @@ import HealthKit
 import CoreData
 import Observation
 import Combine
+#if os(iOS)
+import CoreLocation
+#endif
 
 @Observable
 @MainActor
@@ -51,6 +54,9 @@ public final class WorkoutCoordinator {
     private var liveUpdateTimer: Timer?
     private var activeWorkout: HKWorkout?
     private var workoutBuilder: HKWorkoutBuilder?
+#if os(iOS)
+    private let locationService = LocationTrackingService.shared
+#endif
     
     // MARK: - Types
     public enum DeviceRole {
@@ -132,38 +138,45 @@ public final class WorkoutCoordinator {
             session.lastControlDevice = currentDevice.rawValue
             session.totalDistance = 0.0
             session.totalDuration = 0.0
+            session.liveHeartRate = 0
+            session.caloriesBurned = 0
             
-            // Erstelle SyncState
             let syncState = SyncState(context: context)
             syncState.id = UUID()
             session.syncState = syncState
-            syncState.watchStatus = currentDevice == .watch ? 
+            syncState.watchStatus = currentDevice == .watch ?
                 WatchSyncStatus.synced.rawValue : WatchSyncStatus.connecting.rawValue
-            syncState.phoneStatus = currentDevice == .phone ? 
+            syncState.phoneStatus = currentDevice == .phone ?
                 PhoneSyncStatus.synced.rawValue : PhoneSyncStatus.inactive.rawValue
             syncState.lastSyncDate = Date()
             syncState.pendingActionsList = []
             
-            session.syncState = syncState
-            
-            // Speichere in Core Data
             try context.save()
+            print("[Workout] session created id=\(session.id!.uuidString) act=\(activityType.rawValue)")
             
-            // Starte HealthKit Workout
             try await startHealthKitWorkout(for: session)
+            print("[Workout] healthkit workout started")
             
-            // Update Session Status
             session.status = WorkoutStatus.active.rawValue
             try context.save()
             
-            // Set as current session
             self.currentSession = session
             self.deviceRole = .primary
             
-            // Start live updates
             startLiveUpdates()
+#if os(iOS)
+            if currentDevice == .phone {
+                let isOutdoor = configureLocationService(for: session)
+                HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(isOutdoor)
+                if isOutdoor {
+                    print("[Workout] enable location service (outdoor)")
+                    locationService.start()
+                } else {
+                    locationService.stop()
+                }
+            }
+#endif
             
-            // Create and send sync event
             let syncEvent = SyncEvent.start(
                 sourceDevice: currentDevice,
                 workoutId: session.id!,
@@ -177,8 +190,8 @@ public final class WorkoutCoordinator {
                 device: currentDevice.rawValue
             )
             
-            // Notify observers
             sessionUpdatesSubject.send(.sessionStarted(session))
+            print("[Workout] session started | id=\(session.id!.uuidString)")
             
         } catch {
             self.lastError = error
@@ -203,28 +216,23 @@ public final class WorkoutCoordinator {
         }
         
         do {
-            // Pausiere HealthKit Workout
-            if let builder = workoutBuilder {
-                // Note: HKWorkoutBuilder does not have pauseWorkout method
-                // The pause is handled by status tracking only
-            }
-            
-            // Update Session
             session.status = WorkoutStatus.paused.rawValue
             session.lastControlDevice = currentDevice.rawValue
             try context.save()
             
-            // Create sync event
             let syncEvent = SyncEvent.pause(
                 sourceDevice: currentDevice,
                 workoutId: session.id!
             )
             await handleSyncEvent(syncEvent)
             
-            // Stop live updates temporarily
             stopLiveUpdates()
+#if os(iOS)
+            if currentDevice == .phone {
+                locationService.pause()
+            }
+#endif
             
-            // Notify observers
             sessionUpdatesSubject.send(.sessionPaused(session))
             
         } catch {
@@ -247,28 +255,30 @@ public final class WorkoutCoordinator {
         }
         
         do {
-            // Resume HealthKit Workout
-            if let builder = workoutBuilder {
-                // Note: HKWorkoutBuilder does not have resumeWorkout method
-                // The resume is handled by status tracking only
-            }
-            
-            // Update Session
             session.status = WorkoutStatus.active.rawValue
             session.lastControlDevice = currentDevice.rawValue
             try context.save()
             
-            // Create sync event
             let syncEvent = SyncEvent.resume(
                 sourceDevice: currentDevice,
                 workoutId: session.id!
             )
             await handleSyncEvent(syncEvent)
             
-            // Restart live updates
             startLiveUpdates()
+#if os(iOS)
+            if currentDevice == .phone {
+                let isOutdoor = configureLocationService(for: session)
+                HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(isOutdoor)
+                if isOutdoor {
+                    print("[Workout] resume -> resume location service")
+                    locationService.resume()
+                } else {
+                    locationService.stop()
+                }
+            }
+#endif
             
-            // Notify observers
             sessionUpdatesSubject.send(.sessionResumed(session))
             
         } catch {
@@ -334,7 +344,7 @@ public final class WorkoutCoordinator {
             session.totalDuration = session.endDate!.timeIntervalSince(session.startDate!)
             session.lastControlDevice = currentDevice.rawValue
             
-            // Save final metrics to session
+            session.totalDistance = finalMetrics.totalDistance
             if let avgPace = finalMetrics.averagePace {
                 session.averagePace = avgPace
             }
@@ -344,10 +354,8 @@ public final class WorkoutCoordinator {
             if let calories = finalMetrics.caloriesBurned {
                 session.caloriesBurned = calories
             }
-            
             try context.save()
             
-            // Create stop confirmed event
             let syncEvent = SyncEvent.stopConfirmed(
                 sourceDevice: currentDevice,
                 workoutId: session.id!,
@@ -355,25 +363,27 @@ public final class WorkoutCoordinator {
             )
             await handleSyncEvent(syncEvent)
             
-            // Clean up
             stopLiveUpdates()
+#if os(iOS)
+            if currentDevice == .phone {
+                locationService.stop()
+                HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(false)
+            }
+#endif
             clearPendingActions(for: session)
             
-            // Reset current session
             let completedSession = session
             self.currentSession = nil
             self.deviceRole = .secondary
             self.activeWorkout = nil
             self.workoutBuilder = nil
             
-            // Log workout completion (privacy-safe)
             logger.logWorkoutCompleted(
                 activityType: completedSession.activityTypeEnum.rawValue,
                 device: currentDevice.rawValue,
                 duration: completedSession.totalDuration
             )
             
-            // Notify observers
             sessionUpdatesSubject.send(.sessionCompleted(completedSession))
             
         } catch {
@@ -432,6 +442,18 @@ public final class WorkoutCoordinator {
                 
                 if session.statusEnum == .active {
                     startLiveUpdates()
+#if os(iOS)
+                    if currentDevice == .phone {
+                        let isOutdoor = configureLocationService(for: session)
+                        HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(isOutdoor)
+                        if isOutdoor {
+                            print("[Workout] restore -> start location service (outdoor)")
+                            locationService.start()
+                        } else {
+                            locationService.stop()
+                        }
+                    }
+#endif
                 }
             }
         } catch {
@@ -440,44 +462,57 @@ public final class WorkoutCoordinator {
     }
     
     private func startHealthKitWorkout(for session: WorkoutSession) async throws {
-        let activityType = WorkoutActivityType(rawValue: session.activityType!)!
+        let activityType = WorkoutActivityType(rawValue: session.activityType!) ?? .running
         let configuration = HKWorkoutConfiguration()
         configuration.activityType = activityType.hkWorkoutActivityType
-        configuration.locationType = .outdoor
+        configuration.locationType = activityType.defaultLocationType
         
         let builder = HKWorkoutBuilder(healthStore: healthStore, configuration: configuration, device: .local())
-        
-        try await builder.beginCollection(at: session.startDate!)
-        
+        try await builder.beginCollection(at: session.startDate ?? Date())
         self.workoutBuilder = builder
-        // session.healthKitIdentifier wird automatisch gesetzt wenn das Workout gestartet wird
+        
+#if os(iOS)
+        if currentDevice == .phone, activityType.defaultLocationType == .outdoor {
+            HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(true)
+            await reattachLocationServiceIfNeeded(for: session)
+        } else if currentDevice == .phone {
+            HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(false)
+        }
+#endif
     }
     
     private func finalizeHealthKitWorkout(for session: WorkoutSession) async throws -> WorkoutSummaryMetrics {
         guard let builder = workoutBuilder else {
-            throw WorkoutCoordinatorError.healthKitError(
-                NSError(domain: "WorkoutCoordinator", code: -1, userInfo: [NSLocalizedDescriptionKey: "No workout builder available"])
+            print("[Workout] finalize: no builder -> fallback metrics")
+            let endDate = Date()
+            let totalDuration = endDate.timeIntervalSince(session.startDate ?? endDate)
+            let totalDistance = session.totalDistance
+            let averagePace = totalDuration > 0 && totalDistance > 0 ? totalDuration / totalDistance : nil
+            return WorkoutSummaryMetrics(
+                totalDistance: totalDistance,
+                totalDuration: totalDuration,
+                averagePace: averagePace,
+                averageHeartRate: session.averageHeartRate.clamped(to: 40...220),
+                caloriesBurned: session.caloriesBurned > 0 ? session.caloriesBurned : nil,
+                segmentCount: session.metrics?.count ?? 0
             )
         }
         
         let endDate = Date()
         try await builder.endCollection(at: endDate)
-        
         let workout = try await builder.finishWorkout()
         self.activeWorkout = workout
         
-        // Calculate final metrics
-        let totalDuration = endDate.timeIntervalSince(session.startDate!)
+        let totalDuration = endDate.timeIntervalSince(session.startDate ?? endDate)
         let totalDistance = session.totalDistance
-        
         let averagePace = totalDuration > 0 && totalDistance > 0 ? totalDuration / totalDistance : nil
         
         return WorkoutSummaryMetrics(
             totalDistance: totalDistance,
             totalDuration: totalDuration,
             averagePace: averagePace,
-            averageHeartRate: session.averageHeartRate,
-            caloriesBurned: session.caloriesBurned,
+            averageHeartRate: session.averageHeartRate.clamped(to: 40...220),
+            caloriesBurned: session.caloriesBurned > 0 ? session.caloriesBurned : nil,
             segmentCount: session.metrics?.count ?? 0
         )
     }
@@ -488,10 +523,16 @@ public final class WorkoutCoordinator {
         try context.save()
         
         if let builder = workoutBuilder {
-            try await builder.discardWorkout()
+            builder.discardWorkout()
         }
         
         stopLiveUpdates()
+#if os(iOS)
+        if currentDevice == .phone {
+            locationService.stop()
+            HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(false)
+        }
+#endif
         clearPendingActions(for: session)
         
         self.currentSession = nil
@@ -520,29 +561,29 @@ public final class WorkoutCoordinator {
               session.statusEnum == .active else { return }
         
         let currentTime = Date()
-        let duration = currentTime.timeIntervalSince(session.startDate!)
+        let duration = currentTime.timeIntervalSince(session.startDate ?? currentTime)
+        let distance = session.totalDistance
         
         let liveMetrics = LiveWorkoutMetrics(
-            currentDistance: session.totalDistance,
+            currentDistance: distance,
             currentDuration: duration,
-            currentPace: duration > 0 && session.totalDistance > 0 ? duration / session.totalDistance : nil,
-            liveHeartRate: session.liveHeartRate,
-            caloriesBurned: session.caloriesBurned
+            currentPace: (distance > 0 && duration > 0) ? duration / distance : nil,
+            liveHeartRate: session.liveHeartRate > 0 ? session.liveHeartRate : nil,
+            caloriesBurned: session.caloriesBurned > 0 ? session.caloriesBurned : nil
         )
         
-        // Update session
         session.totalDuration = duration
         try? context.save()
         
-        // Send metrics update event
+        let paceStr = liveMetrics.currentPace.map { String(format: "%.2f min/km", ($0 * 1000) / 60) } ?? "--"
+        print("[Workout] live d=\(String(format: "%.3f", distance / 1000))km t=\(Int(duration))s pace=\(paceStr)")
+        
         let syncEvent = SyncEvent.metricUpdate(
             sourceDevice: currentDevice,
             workoutId: session.id!,
             metrics: liveMetrics
         )
         await handleSyncEvent(syncEvent)
-        
-        // Notify observers
         sessionUpdatesSubject.send(.metricsUpdated(session, liveMetrics))
     }
     
@@ -692,5 +733,39 @@ public final class WorkoutCoordinator {
     private func handleSyncAckEvent(_ event: SyncEvent) async {
         // Handle acknowledgment of sync events
         // TODO: Remove acknowledged events from pending queue
+    }
+    
+#if os(iOS)
+    @discardableResult
+    private func configureLocationService(for session: WorkoutSession) -> Bool {
+        let activity = WorkoutActivityType(rawValue: session.activityType ?? "") ?? .running
+        guard activity.defaultLocationType == .outdoor else {
+            locationService.onDistanceDelta = nil
+            return false
+        }
+        locationService.onDistanceDelta = { [weak self] delta in
+            guard let self = self, let session = self.currentSession else { return }
+            session.totalDistance += delta
+            try? self.context.save()
+            print("[Workout] distance += \(Int(delta))m -> total=\(String(format: "%.2f", session.totalDistance/1000))km")
+        }
+        return true
+    }
+
+    private func reattachLocationServiceIfNeeded(for session: WorkoutSession) async {
+        let isOutdoor = configureLocationService(for: session)
+        if isOutdoor {
+            locationService.start()
+        } else {
+            locationService.stop()
+        }
+    }
+#endif
+}
+
+private extension Double {
+    func clamped(to range: ClosedRange<Double>) -> Double {
+        if self.isNaN { return range.lowerBound }
+        return max(range.lowerBound, min(range.upperBound, self))
     }
 }

@@ -77,7 +77,8 @@ public final class WorkoutSummaryBuilder {
     
     private func getWorkoutMetrics(for session: WorkoutSession) async -> [WorkoutMetric] {
         let request: NSFetchRequest<WorkoutMetric> = WorkoutMetric.fetchRequest()
-        request.predicate = NSPredicate(format: "sessionId == %@", session.id! as CVarArg)
+        // Filter über Relationship statt nicht vorhandenem Feld "sessionId"
+        request.predicate = NSPredicate(format: "session == %@", session)
         request.sortDescriptors = [NSSortDescriptor(keyPath: \WorkoutMetric.segmentIndex, ascending: true)]
         
         do {
@@ -92,7 +93,7 @@ public final class WorkoutSummaryBuilder {
         return metrics.map { metric in
             SegmentSummary(
                 segmentIndex: Int(metric.segmentIndex),
-                distance: metric.distance,
+                distance: metric.distance, 
                 duration: metric.duration,
                 pace: metric.pace,
                 averageHeartRate: metric.averageHeartRate

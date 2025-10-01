@@ -54,6 +54,18 @@ public enum WorkoutActivityType: String, CaseIterable, Codable {
     }
 }
 
+// Standard-Ortungsprofil für Aktivitäten
+extension WorkoutActivityType {
+    var defaultLocationType: HKWorkoutSessionLocationType {
+        switch self {
+        case .running, .cycling, .hiking, .walking:
+            return .outdoor
+        case .strength, .yoga, .swimming:
+            return .indoor
+        }
+    }
+}
+
 public enum WorkoutStatus: String, CaseIterable, Codable {
     case planned = "planned"
     case active = "active"
@@ -264,9 +276,7 @@ extension WorkoutSession {
         super.awakeFromInsert()
         
         // Set default values asynchronously on MainActor if needed
-        Task { @MainActor [weak self] in
-            guard let self = self else { return }
-            
+        Task { @MainActor in
             if self.id == nil {
                 self.id = UUID()
             }

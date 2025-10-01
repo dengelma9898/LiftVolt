@@ -136,10 +136,9 @@ public final class WorkoutHistoryStore {
     
     /// Lädt Workout-Metriken für eine Session
     public func loadMetrics(for session: WorkoutSession) async -> [WorkoutMetric] {
-        guard let sessionId = session.id else { return [] }
-        
         let request: NSFetchRequest<WorkoutMetric> = WorkoutMetric.fetchRequest()
-        request.predicate = NSPredicate(format: "sessionId == %@", sessionId as CVarArg)
+        // Filter über Relationship statt nicht vorhandenem Feld "sessionId"
+        request.predicate = NSPredicate(format: "session == %@", session)
         request.sortDescriptors = [
             NSSortDescriptor(keyPath: \WorkoutMetric.segmentIndex, ascending: true)
         ]

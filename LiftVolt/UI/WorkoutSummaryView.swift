@@ -22,6 +22,8 @@ struct WorkoutSummaryView: View {
     @Namespace private var glassNamespace
     
     private let summaryBuilder = WorkoutSummaryBuilder.shared
+    private let cardColumns: [GridItem] = Array(repeating: GridItem(.flexible(), spacing: 16), count: 2)
+    private let cardHeight: CGFloat = 124
     
     var body: some View {
         NavigationStack {
@@ -40,10 +42,14 @@ struct WorkoutSummaryView: View {
             // iOS 26: Moderne Toolbar mit Glass-Effekten
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Fertig") {
-                        dismiss()
+                    Button(action: { dismiss() }) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.green)
                     }
-                    .buttonStyle(.glass(.regular.tint(.green)))
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
+                    .buttonStyle(.glass(.regular.tint(.clear)))
                 }
                 
                 ToolbarItem(placement: .topBarTrailing) {
@@ -216,10 +222,7 @@ struct WorkoutSummaryView: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
-            LazyVGrid(columns: [
-                GridItem(.flexible()),
-                GridItem(.flexible())
-            ], spacing: 16) {
+            LazyVGrid(columns: cardColumns, spacing: 16) {
                 // Gesamtdistanz
                 MetricSummaryCard(
                     title: "DISTANZ",
@@ -227,7 +230,8 @@ struct WorkoutSummaryView: View {
                     icon: "location.fill",
                     color: .blue,
                     id: "distance-metric",
-                    namespace: glassNamespace
+                    namespace: glassNamespace,
+                    height: cardHeight
                 )
                 
                 // Gesamtzeit
@@ -237,7 +241,8 @@ struct WorkoutSummaryView: View {
                     icon: "clock.fill",
                     color: .green,
                     id: "time-metric",
-                    namespace: glassNamespace
+                    namespace: glassNamespace,
+                    height: cardHeight
                 )
                 
                 // Durchschnittspace
@@ -247,7 +252,8 @@ struct WorkoutSummaryView: View {
                     icon: "speedometer",
                     color: .orange,
                     id: "pace-metric",
-                    namespace: glassNamespace
+                    namespace: glassNamespace,
+                    height: cardHeight
                 )
                 
                 // Durchschnittsherzfrequenz
@@ -257,7 +263,8 @@ struct WorkoutSummaryView: View {
                     icon: "heart.fill",
                     color: .red,
                     id: "heartrate-metric",
-                    namespace: glassNamespace
+                    namespace: glassNamespace,
+                    height: cardHeight
                 )
             }
         }
@@ -271,24 +278,25 @@ struct WorkoutSummaryView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                HStack(spacing: 16) {
+                LazyVGrid(columns: cardColumns, spacing: 16) {
                     MetricSummaryCard(
                         title: "KALORIEN",
                         value: String(format: "%.0f kcal", calories),
                         icon: "flame.fill",
                         color: .orange,
                         id: "calories-metric",
-                        namespace: glassNamespace
+                        namespace: glassNamespace,
+                        height: cardHeight
                     )
                     
-                    // Geschwindigkeit (berechnet aus Durchschnittspace)
                     MetricSummaryCard(
                         title: "⌀ GESCHWINDIGKEIT",
                         value: formatSpeed(summary.averagePace),
                         icon: "gauge.with.dots.needle.67percent",
                         color: .purple,
                         id: "speed-metric",
-                        namespace: glassNamespace
+                        namespace: glassNamespace,
+                        height: cardHeight
                     )
                 }
             }
@@ -330,11 +338,6 @@ struct WorkoutSummaryView: View {
                 DetailRow(
                     title: "Endzeitpunkt",
                     value: DateFormatter.workoutTime.string(from: summary.endDate)
-                )
-                
-                DetailRow(
-                    title: "Netto-Trainingszeit",
-                    value: formatDuration(summary.totalDuration)
                 )
                 
                 if let healthKitId = summary.healthKitWorkoutId {
@@ -467,6 +470,7 @@ struct MetricSummaryCard: View {
     let color: Color
     let id: String
     let namespace: Namespace.ID
+    let height: CGFloat
     
     var body: some View {
         VStack(spacing: 12) {
@@ -496,6 +500,8 @@ struct MetricSummaryCard: View {
         // iOS 26: Glass Effect für Metrik-Karten
         .glassEffect(.clear, in: .rect(cornerRadius: 12))
         .glassEffectID(id, in: namespace)
+        .frame(maxWidth: .infinity)
+        .frame(height: height)
     }
 }
 
