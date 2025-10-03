@@ -1,0 +1,107 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme LiftVolt -project LiftVolt.xcodeproj -configuration Debug -destination generic/platform=iOS build
+
+2025-10-01 22:08:54.192 xcodebuild[79206:14468483] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'LiftVolt' in project 'LiftVolt'
+        ➜ Explicit dependency on target 'LiftVolt (Watch) Watch App' in project 'LiftVolt'
+    Target 'LiftVolt (Watch) Watch App' in project 'LiftVolt' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/dengelma/develop/private/LiftVolt/LiftVolt (Watch) Watch App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/momc --dry-run --action generate --swift-version 5.0 --sdkroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk --iphoneos-deployment-target 26.0 --module LiftVolt /Users/dengelma/develop/private/LiftVolt/LiftVolt/LiftVolt.xcdatamodeld /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/LiftVolt.build/Debug-iphoneos/LiftVolt.build/DerivedSources/CoreDataGenerated/LiftVolt
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/dengelma/develop/private/LiftVolt/LiftVolt/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 7bddd18ddb5a551bf965c56f36c3373e
+Build description path: /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/XCBuildData/7bddd18ddb5a551bf965c56f36c3373e.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk /Users/dengelma/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.0-23A339-81ce72e5b06c9602b9d30b56f2eed08a.sdkstatcache
+    cd /Users/dengelma/develop/private/LiftVolt/LiftVolt.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk -o /Users/dengelma/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.0-23A339-81ce72e5b06c9602b9d30b56f2eed08a.sdkstatcache
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk /Users/dengelma/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/watchos26.0-23R351-268aa6920668647e54ec51dbaba07dc6.sdkstatcache
+    cd /Users/dengelma/develop/private/LiftVolt/LiftVolt.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk -o /Users/dengelma/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/watchos26.0-23R351-268aa6920668647e54ec51dbaba07dc6.sdkstatcache
+
+ProcessInfoPlistFile /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ (Watch)\ Watch\ App.app/Info.plist /Users/dengelma/develop/private/LiftVolt/LiftVolt--Watch--Watch-App-Info.plist (in target 'LiftVolt (Watch) Watch App' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    builtin-infoPlistUtility /Users/dengelma/develop/private/LiftVolt/LiftVolt--Watch--Watch-App-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/PkgInfo -expandbuildsettings -format binary -platform watchos -additionalcontentfile /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/LiftVolt.build/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.build/assetcatalog_generated_info.plist -o /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/Info.plist
+
+CopySwiftLibs /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ (Watch)\ Watch\ App.app (in target 'LiftVolt (Watch) Watch App' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    builtin-swiftStdLibTool --copy --verbose --sign EF4A5B9634BFCA49CEDF09EFFA69C77135F07E12 --scan-executable /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/LiftVolt\ \(Watch\)\ Watch\ App.debug.dylib --scan-folder /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/Frameworks --scan-folder /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/PlugIns --scan-folder /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/SystemExtensions --scan-folder /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/Extensions --platform watchos --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/LiftVolt.build/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+Copy /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Watch/LiftVolt\ (Watch)\ Watch\ App.app /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ (Watch)\ Watch\ App.app (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-watchos/LiftVolt\ \(Watch\)\ Watch\ App.app /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Watch
+
+ProcessInfoPlistFile /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Info.plist /Users/dengelma/develop/private/LiftVolt/LiftVolt/Info.plist (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    builtin-infoPlistUtility /Users/dengelma/develop/private/LiftVolt/LiftVolt/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/LiftVolt.build/Debug-iphoneos/LiftVolt.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Watch/LiftVolt\ \(Watch\)\ Watch\ App.app -requiredArchitecture arm64 -o /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Info.plist
+
+CodeSign /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/LiftVolt.debug.dylib (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    
+    Signing Identity:     "Apple Development: Dominik Engelmann (PT63ZZA6K6)"
+    Provisioning Profile: "iOS Team Provisioning Profile: de.dengelma.LiftVolt"
+                          (6554706b-b366-459b-813e-cf4b53048de0)
+    
+    /usr/bin/codesign --force --sign EF4A5B9634BFCA49CEDF09EFFA69C77135F07E12 --timestamp\=none --generate-entitlement-der /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/LiftVolt.debug.dylib
+/Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/LiftVolt.debug.dylib: replacing existing signature
+
+CodeSign /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/__preview.dylib (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    
+    Signing Identity:     "Apple Development: Dominik Engelmann (PT63ZZA6K6)"
+    Provisioning Profile: "iOS Team Provisioning Profile: de.dengelma.LiftVolt"
+                          (6554706b-b366-459b-813e-cf4b53048de0)
+    
+    /usr/bin/codesign --force --sign EF4A5B9634BFCA49CEDF09EFFA69C77135F07E12 --timestamp\=none --generate-entitlement-der /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/__preview.dylib
+/Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    
+    Signing Identity:     "Apple Development: Dominik Engelmann (PT63ZZA6K6)"
+    Provisioning Profile: "iOS Team Provisioning Profile: de.dengelma.LiftVolt"
+                          (6554706b-b366-459b-813e-cf4b53048de0)
+    
+    /usr/bin/codesign --force --sign EF4A5B9634BFCA49CEDF09EFFA69C77135F07E12 --entitlements /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Intermediates.noindex/LiftVolt.build/Debug-iphoneos/LiftVolt.build/LiftVolt.app.xcent --timestamp\=none --generate-entitlement-der /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app
+/Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app: replacing existing signature
+
+Validate /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    builtin-validationUtility /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app -shallow-bundle -infoplist-subpath Info.plist
+
+ValidateEmbeddedBinary /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Watch/LiftVolt\ (Watch)\ Watch\ App.app (in target 'LiftVolt' from project 'LiftVolt')
+    cd /Users/dengelma/develop/private/LiftVolt
+    /Applications/Xcode.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Watch/LiftVolt\ \(Watch\)\ Watch\ App.app -signing-cert EF4A5B9634BFCA49CEDF09EFFA69C77135F07E12 -info-plist-path /Users/dengelma/Library/Developer/Xcode/DerivedData/LiftVolt-esephqecsjqmooeleicdcvfeiehc/Build/Products/Debug-iphoneos/LiftVolt.app/Info.plist
+
+** BUILD SUCCEEDED **
+

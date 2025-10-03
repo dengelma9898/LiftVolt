@@ -275,26 +275,15 @@ extension WorkoutSession {
     nonisolated public override func awakeFromInsert() {
         super.awakeFromInsert()
         
-        // Set default values asynchronously on MainActor if needed
-        Task { @MainActor in
-            if self.id == nil {
-                self.id = UUID()
-            }
-            
-            if self.startDate == nil {
-                self.startDate = Date()
-            }
-            
-            if self.status == nil {
-                self.statusEnum = .planned
-            }
-            
-            if self.originDevice == nil {
-                self.originDeviceEnum = .phone
-            }
-            
-            if self.lastControlDevice == nil {
-                self.lastControlDeviceEnum = .phone
+        if let context = self.managedObjectContext {
+            let oid = self.objectID
+            context.perform {
+                guard let obj = try? context.existingObject(with: oid) as? WorkoutSession else { return }
+                if obj.id == nil { obj.id = UUID() }
+                if obj.startDate == nil { obj.startDate = Date() }
+                if obj.status == nil { obj.statusEnum = .planned }
+                if obj.originDevice == nil { obj.originDeviceEnum = .phone }
+                if obj.lastControlDevice == nil { obj.lastControlDeviceEnum = .phone }
             }
         }
     }

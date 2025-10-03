@@ -92,7 +92,7 @@ extension WorkoutMetric {
     
     // MARK: - Calculation Helpers
     
-    public static func calculatePace(distance: Double, duration: TimeInterval) -> Double {
+    public nonisolated static func calculatePace(distance: Double, duration: TimeInterval) -> Double {
         guard distance > 0 && duration > 0 else { return 0 }
         
         // Calculate pace as seconds per kilometer
@@ -100,14 +100,14 @@ extension WorkoutMetric {
         return duration / distanceInKm
     }
     
-    public static func calculateSpeed(distance: Double, duration: TimeInterval) -> Double {
+    public nonisolated static func calculateSpeed(distance: Double, duration: TimeInterval) -> Double {
         guard duration > 0 else { return 0 }
         
         // Calculate speed as meters per second
         return distance / duration
     }
     
-    public func updatePaceFromDistanceAndDuration() {
+    @MainActor public func updatePaceFromDistanceAndDuration() {
         pace = Self.calculatePace(distance: distance, duration: duration)
     }
     
@@ -250,15 +250,18 @@ extension WorkoutMetric {
     nonisolated public override func awakeFromInsert() {
         super.awakeFromInsert()
         
-        // Set default values asynchronously on MainActor if needed
-        Task { @MainActor in
-            if self.id == nil {
-                self.id = UUID()
-            }
-            
-            // Ensure pace is calculated if distance and duration are set
-            if self.distance > 0 && self.duration > 0 && self.pace == 0 {
-                self.updatePaceFromDistanceAndDuration()
+        // Set defaults on the context's queue (Main Queue for viewContext)
+        if let context = self.managedObjectContext {
+            let oid = self.objectID
+            context.perform {
+                guard let obj = try? context.existingObject(with: oid) as? WorkoutMetric else { return }
+                if obj.id == nil {
+                    obj.id = UUID()
+                }
+                if obj.distance > 0 && obj.duration > 0 && obj.pace == 0 {
+                    let pace = Self.calculatePace(distance: obj.distance, duration: obj.duration)
+                    obj.pace = pace
+                }
             }
         }
     }
@@ -268,9 +271,14 @@ extension WorkoutMetric {
         
         // Auto-update pace when distance or duration changes
         if hasChanges && (changedValues()["distance"] != nil || changedValues()["duration"] != nil) {
-            if distance > 0 && duration > 0 {
-                Task { @MainActor in
-                    self.updatePaceFromDistanceAndDuration()
+            if let context = self.managedObjectContext {
+                let oid = self.objectID
+                context.perform {
+                    guard let obj = try? context.existingObject(with: oid) as? WorkoutMetric else { return }
+                    if obj.distance > 0 && obj.duration > 0 {
+                        let pace = Self.calculatePace(distance: obj.distance, duration: obj.duration)
+                        obj.pace = pace
+                    }
                 }
             }
         }

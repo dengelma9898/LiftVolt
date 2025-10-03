@@ -218,8 +218,8 @@ struct ActiveWorkoutView: View {
                         namespace: glassNamespace
                     )
                     MetricCard(
-                        title: "GESCHWINDIGKEIT",
-                        value: formatSpeed(viewModel.liveMetrics?.currentPace),
+                    title: "GESCHWINDIGKEIT",
+                    value: formatSpeed(viewModel.liveMetrics?.currentPace),
                         icon: "gauge.with.dots.needle.67percent",
                         color: .cyan,
                         id: "speed-card",
@@ -258,15 +258,17 @@ struct ActiveWorkoutView: View {
                     }
                 }
                 
-                ControlButton(
-                    title: "Stoppen",
-                    icon: "stop.fill",
-                    color: .red,
-                    isLoading: viewModel.isLoading,
-                    id: "stop-control",
-                    namespace: glassNamespace
-                ) {
-                    Task { await viewModel.requestStopWorkout() }
+                if viewModel.currentSession?.originDeviceEnum != .watch {
+                    ControlButton(
+                        title: "Stoppen",
+                        icon: "stop.fill",
+                        color: .red,
+                        isLoading: viewModel.isLoading,
+                        id: "stop-control",
+                        namespace: glassNamespace
+                    ) {
+                        Task { await viewModel.requestStopWorkout() }
+                    }
                 }
             }
         }
@@ -427,9 +429,11 @@ struct ActiveWorkoutView: View {
     
     private func formatSpeed(_ pace: Double?) -> String {
         guard let pace = pace, pace > 0 else { return "—" }
-        let speedMeterPerSecond = 1.0 / pace
-        let speedKmPerHour = speedMeterPerSecond * 3.6
-        return String(format: "%.1f km/h", speedKmPerHour)
+        // pace ist s/m → Geschwindigkeit = 1/pace m/s → km/h
+        let mPerSec = 1.0 / pace
+        let kmPerHour = mPerSec * 3.6
+        if kmPerHour < 0.1 { return "0.0 km/h" }
+        return String(format: "%.1f km/h", kmPerHour)
     }
 }
 

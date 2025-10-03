@@ -130,6 +130,7 @@ public final class WorkoutSyncService: NSObject {
         
         // Add to pending events
         pendingEvents.append(event)
+        await updatePendingActions(for: event, isLocalEvent: true)
         
         do {
             // Convert to message
@@ -138,9 +139,15 @@ public final class WorkoutSyncService: NSObject {
             // Update connection status
             updateConnectionStatus(.transferring)
             
-            // Send based on priority
+            // Send based on priority with fallback for reachability
+            let session = WCSession.default
             if event.type.priority >= 3 { // High priority (start, stop)
-                try await sendHighPriorityMessage(message)
+                if session.isReachable {
+                    try await sendHighPriorityMessage(message)
+                } else {
+                    // Fallback to background delivery
+                    session.transferUserInfo(message)
+                }
             } else {
                 try await sendRegularMessage(message)
             }
@@ -154,15 +161,29 @@ public final class WorkoutSyncService: NSObject {
             logSyncEvent(event, success: true)
             
         } catch {
-            errorSubject.send(.transmissionFailed(error))
-            updateConnectionStatus(.conflict)
-            
-            // Schedule retry for important events
+            // Fallback: use background delivery for high priority when immediate send fails
             if event.type.priority >= 3 {
-                scheduleEventRetry(event)
+                let encoder = JSONEncoder()
+                encoder.dateEncodingStrategy = .iso8601
+                if let data = try? encoder.encode(event),
+                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    let wrapper: [String: Any] = [
+                        "type": "syncEvent",
+                        "payload": json,
+                        "timestamp": Date().timeIntervalSince1970,
+                        "sourceDevice": currentDevice.rawValue
+                    ]
+                    WCSession.default.transferUserInfo(wrapper)
+                }
+            } else {
+                errorSubject.send(.transmissionFailed(error))
+                updateConnectionStatus(.conflict)
+                // Schedule retry for important events
+                if event.type.priority >= 3 {
+                    scheduleEventRetry(event)
+                }
+                logSyncEvent(event, success: false, error: error)
             }
-            
-            logSyncEvent(event, success: false, error: error)
         }
     }
     
@@ -182,20 +203,26 @@ public final class WorkoutSyncService: NSObject {
         // Forward to WorkoutCoordinator
         await workoutCoordinator.handleSyncEvent(event)
         
-        // Send acknowledgment
-        let ackEvent = SyncEvent.syncAck(
-            sourceDevice: currentDevice,
-            workoutId: event.workoutId,
-            acknowledgedEventId: event.id
-        )
-        await sendSyncEvent(ackEvent)
+        // Send acknowledgment for high priority transitions or stop confirmations
+        if event.type.priority >= 3 || event.type == .stopConfirmed {
+            let ackEvent = SyncEvent.syncAck(
+                sourceDevice: currentDevice,
+                workoutId: event.workoutId,
+                acknowledgedEventId: event.id
+            )
+            await sendSyncEvent(ackEvent)
+        }
+
+        await updatePendingActions(for: event, isLocalEvent: false)
         
         // Update sync state in database
         await updateSyncState(for: event)
         
-        // Notify observers
-        syncEventSubject.send(event)
-        
+        // Notify observers immediately on main actor (UI responsive after unlock)
+        await MainActor.run {
+            self.syncEventSubject.send(event)
+        }
+
         updateLastSyncDate()
         logSyncEvent(event, success: true)
     }
@@ -223,6 +250,24 @@ public final class WorkoutSyncService: NSObject {
         }
         
         updateConnectionStatus(.connected)
+    }
+
+    /// Fordert vom Gegen-Gerät einen Live-Snapshot der aktuellen Metriken an
+    public func requestLiveSnapshot() async {
+        guard let session = workoutCoordinator.currentSession,
+              WCSession.default.activationState == .activated else { return }
+        let msg: [String: Any] = [
+            "type": "requestSnapshot",
+            "workoutId": session.id?.uuidString ?? "",
+            "timestamp": Date().timeIntervalSince1970,
+            "sourceDevice": currentDevice.rawValue
+        ]
+        do {
+            try await sendHighPriorityMessage(msg)
+        } catch {
+            // Nicht kritisch; FullSync/queued UserInfo übernehmen danach
+            errorSubject.send(.transmissionFailed(error))
+        }
     }
     
     /// Löst Konflikte basierend auf Priority Rules auf
@@ -288,10 +333,12 @@ public final class WorkoutSyncService: NSObject {
         }
         
         return try await withCheckedThrowingContinuation { continuation in
-            session.sendMessage(message) { reply in
+            session.sendMessage(message) { _ in
                 continuation.resume()
             } errorHandler: { error in
-                continuation.resume(throwing: error)
+                // Fallback: versuche background delivery statt Nutzerfehler anzuzeigen
+                session.transferUserInfo(message)
+                continuation.resume()
             }
         }
     }
@@ -305,8 +352,17 @@ public final class WorkoutSyncService: NSObject {
         
         updateWatchAvailability(session)
         
-        // Use transferUserInfo for background delivery
+        // Use transferUserInfo for background delivery; also try applicationContext for quick state hints
         session.transferUserInfo(message)
+        if let workoutId = message["payload"] as? [String: Any],
+           let idStr = workoutId["workoutId"] as? String {
+            let ctx: [String: Any] = [
+                "type": "activeContext",
+                "workoutId": idStr,
+                "status": "active"
+            ]
+            try? session.updateApplicationContext(ctx)
+        }
     }
     
     private func hasConflict(with event: SyncEvent) async -> Bool {
@@ -448,6 +504,9 @@ public final class WorkoutSyncService: NSObject {
         case .metricUpdate:
             let metrics = LiveWorkoutMetrics(currentDistance: 0, currentDuration: 0)
             return SyncEvent.metricUpdate(sourceDevice: currentDevice, workoutId: workoutId, metrics: metrics)
+        case .acknowledgement:
+            let payload = action.payload?["acknowledgedEventId"].flatMap(UUID.init(uuidString:)) ?? UUID()
+            return SyncEvent.syncAck(sourceDevice: currentDevice, workoutId: workoutId, acknowledgedEventId: payload)
         }
     }
     
@@ -514,6 +573,51 @@ public final class WorkoutSyncService: NSObject {
     
     private func updateLastSyncDate() {
         self.lastSyncDate = Date()
+    }
+    
+    private func updatePendingActions(for event: SyncEvent, isLocalEvent: Bool) async {
+        guard let session = findWorkoutSession(by: event.workoutId), let syncState = session.syncState else { return }
+
+        switch event.type {
+        case .start:
+            if isLocalEvent {
+                syncState.addPendingAction(PendingAction(type: .startRequest, sourceDevice: currentDevice))
+            } else {
+                syncState.removePendingAction(ofType: .startRequest, sourceDevice: event.sourceDevice)
+            }
+        case .pause:
+            if isLocalEvent {
+                syncState.addPendingAction(PendingAction(type: .pauseRequest, sourceDevice: currentDevice))
+            } else {
+                syncState.removePendingAction(ofType: .pauseRequest, sourceDevice: event.sourceDevice)
+            }
+        case .resume:
+            if isLocalEvent {
+                syncState.addPendingAction(PendingAction(type: .resumeRequest, sourceDevice: currentDevice))
+            } else {
+                syncState.removePendingAction(ofType: .resumeRequest, sourceDevice: event.sourceDevice)
+            }
+        case .stopRequested:
+            if isLocalEvent {
+                syncState.addPendingAction(PendingAction(type: .stopRequest, sourceDevice: currentDevice))
+            } else {
+                syncState.removePendingAction(ofType: .stopRequest, sourceDevice: event.sourceDevice)
+            }
+        case .stopConfirmed:
+            syncState.clearAllPendingActions()
+        case .statusUpdate, .metricUpdate:
+            break
+        case .syncAck:
+            if case .syncAck(let acknowledgedId) = event.payload {
+                syncState.removeAcknowledgement(for: acknowledgedId)
+            }
+        }
+
+        if event.type.priority >= 3 && !isLocalEvent {
+            syncState.addAcknowledgement(for: event.id, sourceDevice: event.sourceDevice)
+        }
+
+        try? context.save()
     }
     
     // MARK: - Privacy-Safe Logging
@@ -591,34 +695,45 @@ extension WorkoutSyncService: WCSessionDelegate {
             await handleIncomingMessage(userInfo)
         }
     }
+
+    public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
+        Task {
+            await handleIncomingMessage(applicationContext)
+        }
+    }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String : Any]) {
+        Task {
+            await handleIncomingMessage(message)
+        }
+    }
     
     private func handleIncomingMessage(_ message: [String: Any]) async {
-        guard let type = message["type"] as? String,
-              type == "syncEvent",
-              let payload = message["payload"] as? [String: Any] else {
-            await MainActor.run {
-                errorSubject.send(.invalidPayload)
+        if let kind = message["type"] as? String, kind == "activeContext" {
+            // Update UI immediately from applicationContext
+            if let status = message["status"] as? String {
+                // If inactive, we can clear any active banners locally
+                if status == "inactive" { return }
+            }
+            if let idStr = message["workoutId"] as? String, let wid = UUID(uuidString: idStr) {
+                // Ensure or create a local session shell if needed
+                if findWorkoutSession(by: wid) == nil {
+                    await workoutCoordinator.createSessionShellFromContext(workoutId: wid, activityRaw: message["activityType"] as? String, source: .watch)
+                }
             }
             return
         }
-        
+        guard let type = message["type"] as? String, type == "syncEvent", let payload = message["payload"] as? [String: Any] else {
+            await MainActor.run { errorSubject.send(.invalidPayload) }
+            return
+        }
         do {
             let data = try JSONSerialization.data(withJSONObject: payload)
-            let decoder = JSONDecoder()
-            decoder.dateDecodingStrategy = .iso8601
-            
+            let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
             let event = try decoder.decode(SyncEvent.self, from: data)
-            
-            await MainActor.run {
-                Task {
-                    await self.receiveSyncEvent(event)
-                }
-            }
-            
+            await self.receiveSyncEvent(event)
         } catch {
-            await MainActor.run {
-                errorSubject.send(.invalidPayload)
-            }
+            await MainActor.run { errorSubject.send(.invalidPayload) }
         }
     }
     

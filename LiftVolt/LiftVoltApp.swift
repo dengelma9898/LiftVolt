@@ -9,6 +9,7 @@ import SwiftUI
 import CoreData
 import HealthKit
 import Observation
+import SwiftUI
 
 @main
 struct LiftVoltApp: App {
@@ -17,6 +18,7 @@ struct LiftVoltApp: App {
     @State private var healthKitAuthorizationService = HealthKitAuthorizationService.shared
     @State private var workoutSyncService = WorkoutSyncService.shared
     @State private var workoutCoordinator = WorkoutCoordinator.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -30,6 +32,21 @@ struct LiftVoltApp: App {
                         
                         // Initialisiere WatchConnectivity-Sync
                         await workoutSyncService.performFullSync()
+                        await workoutSyncService.requestLiveSnapshot()
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                    Task {
+                        await workoutSyncService.performFullSync()
+                        await workoutSyncService.requestLiveSnapshot()
+                    }
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active {
+                        Task {
+                            await workoutSyncService.performFullSync()
+                            await workoutSyncService.requestLiveSnapshot()
+                        }
                     }
                 }
         }

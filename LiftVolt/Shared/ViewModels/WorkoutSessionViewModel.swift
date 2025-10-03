@@ -331,7 +331,7 @@ public final class WorkoutSessionViewModel {
             liveMetrics = nil
             refreshLocationState()
             
-        case .sessionCancelled(let session):
+        case .sessionCancelled(_):
             currentSession = nil
             sessionStatus = .cancelled
             liveMetrics = nil
@@ -354,7 +354,13 @@ public final class WorkoutSessionViewModel {
         } else if let authError = error as? HealthKitAuthorizationService.AuthorizationError {
             errorMessage = authError.errorDescription
         } else if let syncError = error as? WorkoutSyncService.SyncError {
-            errorMessage = syncError.errorDescription
+            // Nicht-störende Sync-Fehler nicht anzeigen (kurzlebige Transport-/Decode-Issues)
+            switch syncError {
+            case .invalidPayload, .sessionNotAvailable, .timeoutError:
+                return
+            default:
+                errorMessage = syncError.errorDescription
+            }
         } else {
             errorMessage = error.localizedDescription
         }

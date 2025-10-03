@@ -295,11 +295,7 @@ struct ActiveWorkoutView: View {
     }
 
     private func formatDistance(_ distance: Double) -> String {
-        if distance < 1000 {
-            return String(format: "%.0f m", distance)
-        } else {
-            return String(format: "%.2f km", distance / 1000)
-        }
+        return String(format: "%.2f km", distance / 1000)
     }
     
     private func formatPace() -> String {

@@ -219,9 +219,9 @@ public final class HealthKitAuthorizationService: NSObject {
         let readTypes: [HKObjectType] = [
             HKObjectType.quantityType(forIdentifier: .heartRate)!,
             HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
+            HKObjectType.quantityType(forIdentifier: .distanceCycling)!,
             HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
             HKSeriesType.workoutRoute(),
-            // Wichtig: Lesen von Workout-Routen erfordert zusätzliches Lesen von Workout-Typen
             HKObjectType.workoutType()
         ]
         
@@ -229,6 +229,7 @@ public final class HealthKitAuthorizationService: NSObject {
             HKObjectType.workoutType(),
             HKObjectType.quantityType(forIdentifier: .heartRate)!,
             HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning)!,
+            HKObjectType.quantityType(forIdentifier: .distanceCycling)!,
             HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
             HKSeriesType.workoutRoute()
         ]
@@ -301,6 +302,8 @@ extension HKObjectType {
             return "Herzfrequenz"
         case HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning):
             return "Laufstrecke"
+        case HKObjectType.quantityType(forIdentifier: .distanceCycling):
+            return "Radfahrstrecke"
         case HKObjectType.quantityType(forIdentifier: .activeEnergyBurned):
             return "Verbrannte Kalorien"
         case HKSeriesType.workoutRoute():

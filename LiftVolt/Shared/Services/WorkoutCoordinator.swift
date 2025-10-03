@@ -183,6 +183,7 @@ public final class WorkoutCoordinator {
                 activityType: activityType
             )
             await handleSyncEvent(syncEvent)
+            await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
             // Log workout start (privacy-safe)
             logger.logWorkoutStarted(
@@ -225,6 +226,7 @@ public final class WorkoutCoordinator {
                 workoutId: session.id!
             )
             await handleSyncEvent(syncEvent)
+            await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
             stopLiveUpdates()
 #if os(iOS)
@@ -264,6 +266,7 @@ public final class WorkoutCoordinator {
                 workoutId: session.id!
             )
             await handleSyncEvent(syncEvent)
+            await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
             startLiveUpdates()
 #if os(iOS)
@@ -306,6 +309,7 @@ public final class WorkoutCoordinator {
             workoutId: session.id!
         )
         await handleSyncEvent(syncEvent)
+        await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
         
         // Update sync state with pending action
         if let syncState = session.syncState {
@@ -315,9 +319,11 @@ public final class WorkoutCoordinator {
                 sourceDevice: currentDevice,
                 payload: nil
             )
-            pendingActions.append(stopAction)
-            syncState.pendingActionsList = pendingActions
-            try context.save()
+            if !pendingActions.contains(where: { $0.type == .stopRequest && $0.sourceDevice == currentDevice }) {
+                pendingActions.append(stopAction)
+                syncState.pendingActionsList = pendingActions
+                try? context.save()
+            }
         }
     }
     
@@ -362,6 +368,7 @@ public final class WorkoutCoordinator {
                 finalMetrics: finalMetrics
             )
             await handleSyncEvent(syncEvent)
+            await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
             stopLiveUpdates()
 #if os(iOS)
@@ -561,7 +568,7 @@ public final class WorkoutCoordinator {
               session.statusEnum == .active else { return }
         
         let currentTime = Date()
-        let duration = currentTime.timeIntervalSince(session.startDate ?? currentTime)
+        let duration = session.totalDuration > 0 && session.statusEnum != .active ? session.totalDuration : currentTime.timeIntervalSince(session.startDate ?? currentTime)
         let distance = session.totalDistance
         
         let liveMetrics = LiveWorkoutMetrics(
@@ -589,7 +596,7 @@ public final class WorkoutCoordinator {
     
     private func clearPendingActions(for session: WorkoutSession) {
         if let syncState = session.syncState {
-            syncState.pendingActionsList = []
+            syncState.clearAllPendingActions()
             try? context.save()
         }
     }
@@ -615,6 +622,8 @@ public final class WorkoutCoordinator {
             self.deviceRole = .secondary
             if let session = findSession(by: event.workoutId) {
                 self.currentSession = session
+            } else {
+                await createSessionFromStartEvent(event)
             }
         }
     }
@@ -629,6 +638,11 @@ public final class WorkoutCoordinator {
             
             if session == currentSession {
                 stopLiveUpdates()
+#if os(iOS)
+                if currentDevice == .phone {
+                    locationService.pause()
+                }
+#endif
                 sessionUpdatesSubject.send(.sessionPaused(session))
             }
         }
@@ -644,6 +658,13 @@ public final class WorkoutCoordinator {
             
             if session == currentSession {
                 startLiveUpdates()
+#if os(iOS)
+                if currentDevice == .phone {
+                    let isOutdoor = configureLocationService(for: session)
+                    HealthKitAuthorizationService.shared.setBackgroundLocationUpdatesEnabled(isOutdoor)
+                    if isOutdoor { locationService.resume() } else { locationService.stop() }
+                }
+#endif
                 sessionUpdatesSubject.send(.sessionResumed(session))
             }
         }
@@ -659,7 +680,7 @@ public final class WorkoutCoordinator {
                 sourceDevice: currentDevice,
                 payload: nil
             )
-            if !pendingActions.contains(where: { $0.type == .stopRequest }) {
+            if !pendingActions.contains(where: { $0.type == .stopRequest && $0.sourceDevice == currentDevice }) {
                 pendingActions.append(stopAction)
                 syncState.pendingActionsList = pendingActions
                 try? context.save()
@@ -668,7 +689,12 @@ public final class WorkoutCoordinator {
     }
     
     private func handleStopConfirmEvent(_ event: SyncEvent) async {
-        guard let session = findSession(by: event.workoutId) else { return }
+        guard let session = findSession(by: event.workoutId) else {
+            if let session = await createSessionFromStopEvent(event) {
+                currentSession = session
+            }
+            return
+        }
         
         session.status = WorkoutStatus.completed.rawValue
         session.endDate = Date()
@@ -731,8 +757,10 @@ public final class WorkoutCoordinator {
     }
     
     private func handleSyncAckEvent(_ event: SyncEvent) async {
-        // Handle acknowledgment of sync events
-        // TODO: Remove acknowledged events from pending queue
+        guard case .syncAck(let acknowledgedEventId) = event.payload else { return }
+        guard let session = findSession(by: event.workoutId), let syncState = session.syncState else { return }
+        syncState.removeAcknowledgement(for: acknowledgedEventId)
+        try? context.save()
     }
     
 #if os(iOS)
@@ -761,6 +789,120 @@ public final class WorkoutCoordinator {
         }
     }
 #endif
+    
+    private func createSessionFromStartEvent(_ event: SyncEvent) async {
+        guard case .start(let activityType) = event.payload else { return }
+        if findSession(by: event.workoutId) != nil { return }
+
+        let session = WorkoutSession(context: context)
+        session.id = event.workoutId
+        session.activityType = activityType.rawValue
+        session.startDate = event.timestamp
+        session.status = WorkoutStatus.active.rawValue
+        session.originDevice = event.sourceDevice.rawValue
+        session.lastControlDevice = event.sourceDevice.rawValue
+        session.totalDistance = 0
+        session.totalDuration = 0
+
+        let syncState = SyncState(context: context)
+        syncState.id = UUID()
+        syncState.watchStatus = event.sourceDevice == .watch ? WatchSyncStatus.synced.rawValue : WatchSyncStatus.connecting.rawValue
+        syncState.phoneStatus = event.sourceDevice == .phone ? PhoneSyncStatus.synced.rawValue : PhoneSyncStatus.inactive.rawValue
+        syncState.lastSyncDate = Date()
+        session.syncState = syncState
+
+        do {
+            try context.save()
+            currentSession = session
+            sessionUpdatesSubject.send(.sessionStarted(session))
+        } catch {
+            logger.logError(error, context: "create_session_from_start_event", category: .workout)
+            context.delete(session)
+        }
+    }
+
+    private func createSessionFromStopEvent(_ event: SyncEvent) async -> WorkoutSession? {
+        guard case .stopConfirmed(let metrics) = event.payload else { return nil }
+        if let existing = findSession(by: event.workoutId) { return existing }
+
+        let session = WorkoutSession(context: context)
+        session.id = event.workoutId
+        let inferredActivity: WorkoutActivityType
+        if let current = currentSession {
+            inferredActivity = current.activityTypeEnum
+        } else if let session = findSession(by: event.workoutId) {
+            inferredActivity = session.activityTypeEnum
+        } else if metrics.totalDistance > 0 {
+            inferredActivity = .running
+        } else {
+            inferredActivity = .running
+        }
+        session.activityType = inferredActivity.rawValue
+        session.startDate = event.timestamp.addingTimeInterval(-metrics.totalDuration)
+        session.endDate = event.timestamp
+        session.status = WorkoutStatus.completed.rawValue
+        session.originDevice = event.sourceDevice.rawValue
+        session.lastControlDevice = event.sourceDevice.rawValue
+        session.totalDistance = metrics.totalDistance
+        session.totalDuration = metrics.totalDuration
+        session.averagePace = metrics.averagePace ?? 0
+        session.averageHeartRate = metrics.averageHeartRate ?? 0
+        session.caloriesBurned = metrics.caloriesBurned ?? 0
+
+        let syncState = SyncState(context: context)
+        syncState.id = UUID()
+        syncState.watchStatus = WatchSyncStatus.synced.rawValue
+        syncState.phoneStatus = PhoneSyncStatus.synced.rawValue
+        syncState.lastSyncDate = Date()
+        session.syncState = syncState
+
+        do {
+            try context.save()
+            sessionUpdatesSubject.send(.sessionCompleted(session))
+            return session
+        } catch {
+            logger.logError(error, context: "create_session_from_stop_event", category: .workout)
+            context.delete(session)
+            return nil
+        }
+    }
+}
+
+extension WorkoutCoordinator {
+    /// Erstellt eine minimale lokale Session anhand eines Context-Hints (ohne HealthKit-Start),
+    /// damit die iOS-App eine auf der Watch gestartete Aktivität sofort anzeigen kann.
+    public func createSessionShellFromContext(workoutId: UUID, activityRaw: String?, source: DeviceType) async {
+        if let _ = findSession(by: workoutId) { return }
+
+        let activity = WorkoutActivityType(rawValue: activityRaw ?? "") ?? .running
+
+        let session = WorkoutSession(context: context)
+        session.id = workoutId
+        session.activityType = activity.rawValue
+        session.startDate = Date()
+        session.status = WorkoutStatus.active.rawValue
+        session.originDevice = source.rawValue
+        session.lastControlDevice = source.rawValue
+        session.totalDistance = 0
+        session.totalDuration = 0
+
+        let syncState = SyncState(context: context)
+        syncState.id = UUID()
+        syncState.watchStatus = source == .watch ? WatchSyncStatus.synced.rawValue : WatchSyncStatus.connecting.rawValue
+        syncState.phoneStatus = source == .phone ? PhoneSyncStatus.synced.rawValue : PhoneSyncStatus.inactive.rawValue
+        syncState.lastSyncDate = Date()
+        session.syncState = syncState
+
+        do {
+            try context.save()
+            self.currentSession = session
+            self.deviceRole = .secondary
+            sessionUpdatesSubject.send(.sessionStarted(session))
+        } catch {
+            logger.logError(error, context: "create_session_shell_from_context", category: .workout)
+            context.delete(session)
+        }
+    }
 }
 
 private extension Double {

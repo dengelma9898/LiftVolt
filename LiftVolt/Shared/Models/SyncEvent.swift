@@ -290,7 +290,7 @@ public struct WorkoutSummaryMetrics: Codable, Equatable {
     public let averageHeartRate: Double?
     public let caloriesBurned: Double?
     public let segmentCount: Int
-    
+
     public init(
         totalDistance: Double,
         totalDuration: TimeInterval,

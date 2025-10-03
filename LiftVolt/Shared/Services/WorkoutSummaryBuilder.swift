@@ -25,13 +25,14 @@ public final class WorkoutSummaryBuilder {
     // MARK: - Public API
     
     /// Erstellt eine Zusammenfassung aus WorkoutSession und WorkoutMetrics
+    @MainActor
     public func buildSummary(for session: WorkoutSession) async throws -> WorkoutSummary {
         guard session.statusEnum == .completed else {
             throw WorkoutSummaryError.sessionNotCompleted
         }
         
         // Get all metrics for this session
-        let metrics = await getWorkoutMetrics(for: session)
+        let metrics = try await getWorkoutMetrics(for: session)
         
         // Calculate totals
         let totalDistance = session.totalDistance
@@ -39,7 +40,7 @@ public final class WorkoutSummaryBuilder {
         let averagePace = calculateAveragePace(distance: totalDistance, duration: totalDuration)
         
         // Calculate segment-based metrics
-        let segmentSummaries = await buildSegmentSummaries(from: metrics)
+        let segmentSummaries = buildSegmentSummaries(from: metrics)
         let averageHeartRate = calculateAverageHeartRate(from: metrics, session: session)
         
         return WorkoutSummary(
@@ -58,6 +59,7 @@ public final class WorkoutSummaryBuilder {
     }
     
     /// Berechnet Live-Metriken für die aktuelle Session
+    @MainActor
     public func calculateLiveMetrics(for session: WorkoutSession) -> LiveWorkoutMetrics {
         let currentTime = Date()
         let duration = currentTime.timeIntervalSince(session.startDate!)
@@ -75,21 +77,18 @@ public final class WorkoutSummaryBuilder {
     
     // MARK: - Private Methods
     
-    private func getWorkoutMetrics(for session: WorkoutSession) async -> [WorkoutMetric] {
+    @MainActor
+    private func getWorkoutMetrics(for session: WorkoutSession) async throws -> [WorkoutMetric] {
         let request: NSFetchRequest<WorkoutMetric> = WorkoutMetric.fetchRequest()
         // Filter über Relationship statt nicht vorhandenem Feld "sessionId"
         request.predicate = NSPredicate(format: "session == %@", session)
         request.sortDescriptors = [NSSortDescriptor(keyPath: \WorkoutMetric.segmentIndex, ascending: true)]
         
-        do {
-            return try context.fetch(request)
-        } catch {
-            print("Failed to fetch workout metrics: \(error)")
-            return []
-        }
+        return try context.fetch(request)
     }
     
-    private func buildSegmentSummaries(from metrics: [WorkoutMetric]) async -> [SegmentSummary] {
+    @MainActor
+    private func buildSegmentSummaries(from metrics: [WorkoutMetric]) -> [SegmentSummary] {
         return metrics.map { metric in
             SegmentSummary(
                 segmentIndex: Int(metric.segmentIndex),

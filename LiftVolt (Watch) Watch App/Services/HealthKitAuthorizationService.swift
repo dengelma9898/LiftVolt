@@ -108,6 +108,7 @@ public final class HealthKitAuthorizationService {
             HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned)!,
             HKQuantityType.quantityType(forIdentifier: .distanceWalkingRunning)!,
             HKQuantityType.quantityType(forIdentifier: .distanceCycling)!,
+            HKSeriesType.workoutRoute(),
             HKObjectType.workoutType()
         ]
         
@@ -116,6 +117,7 @@ public final class HealthKitAuthorizationService {
             HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned)!,
             HKQuantityType.quantityType(forIdentifier: .distanceWalkingRunning)!,
             HKQuantityType.quantityType(forIdentifier: .distanceCycling)!,
+            HKSeriesType.workoutRoute(),
             HKObjectType.workoutType()
         ]
         
@@ -130,10 +132,31 @@ public final class HealthKitAuthorizationService {
         for type in allTypes {
             let status = healthStore.authorizationStatus(for: type)
             if status != .sharingAuthorized {
-                failedTypes.append(type.identifier)
+                failedTypes.append(type.localizedDescription)
             }
         }
         
         return failedTypes
+    }
+}
+
+private extension HKObjectType {
+    var localizedDescription: String {
+        switch self {
+        case HKObjectType.quantityType(forIdentifier: .heartRate):
+            return "Herzfrequenz"
+        case HKObjectType.quantityType(forIdentifier: .activeEnergyBurned):
+            return "Verbrannte Kalorien"
+        case HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning):
+            return "Laufstrecke"
+        case HKObjectType.quantityType(forIdentifier: .distanceCycling):
+            return "Radfahrstrecke"
+        case HKSeriesType.workoutRoute():
+            return "GPS-Route"
+        case HKObjectType.workoutType():
+            return "Workouts"
+        default:
+            return "Unbekannter Typ"
+        }
     }
 }
