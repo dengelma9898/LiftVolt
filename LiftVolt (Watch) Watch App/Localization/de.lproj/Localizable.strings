@@ -1,0 +1,5 @@
+"notification.km.title" = "Kilometer %d";
+"notification.km.body" = "Pace %@/km · HF %d · Zeit %@";
+
+"voice.km.template" = "Kilometer %d. Pace %@ pro Kilometer. Herzfrequenz %d Schläge pro Minute. Zeit %@.";
+

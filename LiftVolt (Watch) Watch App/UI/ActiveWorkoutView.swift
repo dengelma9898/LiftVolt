@@ -272,10 +272,20 @@ struct ActiveWorkoutView: View {
         
         // ViewModel entsprechend aktualisieren
         Task {
-            if isRunning {
-                await viewModel.resumeWorkout()
+            if viewModel.isiPhoneWorkout {
+                // iPhone-Workout steuern
+                if isRunning {
+                    await viewModel.resumeiPhoneWorkout()
+                } else {
+                    await viewModel.pauseiPhoneWorkout()
+                }
             } else {
-                await viewModel.pauseWorkout()
+                // Lokales Watch-Workout steuern
+                if isRunning {
+                    await viewModel.resumeWorkout()
+                } else {
+                    await viewModel.pauseWorkout()
+                }
             }
         }
     }

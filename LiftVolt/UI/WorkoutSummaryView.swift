@@ -530,34 +530,10 @@ struct SegmentRow: View {
             VStack(spacing: 4) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Distanz")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        Text(formatDistance(segment.distance))
-                            .font(.body)
-                            .fontWeight(.medium)
-                            .monospacedDigit()
-                    }
-                    
-                    Spacer()
-                    
-                    VStack(alignment: .trailing, spacing: 2) {
                         Text("Zeit")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                         Text(formatDuration(segment.duration))
-                            .font(.body)
-                            .fontWeight(.medium)
-                            .monospacedDigit()
-                    }
-                }
-                
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Pace")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        Text(formatPace(segment.pace))
                             .font(.body)
                             .fontWeight(.medium)
                             .monospacedDigit()
@@ -574,6 +550,68 @@ struct SegmentRow: View {
                             .fontWeight(.medium)
                             .monospacedDigit()
                     }
+                }
+                
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Geschwindigkeit")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(formatSpeed(segment.averageSpeed))
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                    }
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text("Kalorien")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(formatCalories(segment.calories))
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                    }
+                }
+                
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Kadenz")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(formatCadence(segment.cadence))
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                    }
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text("Intensität")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(formatIntensityZone(segment.intensityZone))
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                    }
+                }
+                
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Pace-Variation")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        Text(formatPaceVariation(segment.paceVariation))
+                            .font(.body)
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                    }
+                    
+                    Spacer()
                 }
             }
             
@@ -604,6 +642,41 @@ struct SegmentRow: View {
         let minutes = Int(pace) / 60
         let seconds = Int(pace) % 60
         return String(format: "%d:%02d", minutes, seconds)
+    }
+    
+    private func formatSpeed(_ speed: Double) -> String {
+        guard speed > 0 else { return "—" }
+        
+        // Geschwindigkeit ist in m/s, konvertiere zu km/h
+        let speedKmPerHour = speed * 3.6
+        return String(format: "%.1f km/h", speedKmPerHour)
+    }
+    
+    private func formatCalories(_ calories: Double?) -> String {
+        guard let calories = calories, calories > 0 else { return "—" }
+        return String(format: "%.0f kcal", calories)
+    }
+    
+    private func formatCadence(_ cadence: Double?) -> String {
+        guard let cadence = cadence, cadence > 0 else { return "—" }
+        return String(format: "%.0f spm", cadence)
+    }
+    
+    private func formatIntensityZone(_ zone: String?) -> String {
+        guard let zone = zone else { return "—" }
+        return zone
+    }
+    
+    private func formatPaceVariation(_ variation: Double?) -> String {
+        guard let variation = variation else { return "—" }
+        
+        if variation > 0 {
+            return String(format: "+%.1f%%", variation)
+        } else if variation < 0 {
+            return String(format: "%.1f%%", variation)
+        } else {
+            return "0.0%"
+        }
     }
     
     private func formatHeartRate(_ heartRate: Double?) -> String {

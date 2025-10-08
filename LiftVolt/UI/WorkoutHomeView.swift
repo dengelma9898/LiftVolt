@@ -47,6 +47,12 @@ struct WorkoutHomeView: View {
                 ToolbarItem(placement: .principal) {
                     TitleView()
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink(destination: SettingsView()) {
+                        Image(systemName: "gearshape")
+                    }
+                    .buttonStyle(.glass(.clear))
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink(destination: WorkoutHistoryView()) {
                         Label("Verlauf", systemImage: "clock.arrow.circlepath")

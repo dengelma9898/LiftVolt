@@ -27,6 +27,11 @@ public final class WorkoutSessionViewModel {
     public private(set) var isLoading: Bool = false
     public private(set) var errorMessage: String?
     
+    // MARK: - iPhone Workout Properties
+    public private(set) var isiPhoneWorkout: Bool = false
+    public private(set) var iphoneWorkoutId: UUID?
+    public private(set) var iphoneWorkoutActivity: WorkoutActivityType?
+    
     // MARK: - Workout Data
     public private(set) var currentActivity: HKWorkoutActivityType?
     public private(set) var elapsedTime: TimeInterval = 0
@@ -50,6 +55,13 @@ public final class WorkoutSessionViewModel {
     private var snapshotObserver: Any?
     private var pauseStartDate: Date?
     private var accumulatedPause: TimeInterval = 0
+    
+    // Kilometer segmentation
+    private var lastAnnouncedKilometer: Int = 0
+    private var segmentStartDistance: Double = 0
+    private var segmentStartTime: Date?
+    private let localNotificationService = LocalNotificationService.shared
+    private let voiceSummaryService = VoiceSummaryService.shared
     
     // Privacy-safe logging
     private let logger = Logger(subsystem: "com.liftvolt.app", category: "WorkoutSession")
@@ -99,7 +111,7 @@ public final class WorkoutSessionViewModel {
             // Start the session
             logger.info("🚀 Starting workout session...")
             let startDate = Date()
-            try await session.startActivity(with: startDate)
+            session.startActivity(with: startDate)
             logger.info("✅ Session activity started")
             
             try await builder.beginCollection(at: startDate)
@@ -120,6 +132,12 @@ public final class WorkoutSessionViewModel {
             self.workoutId = UUID()
             self.accumulatedPause = 0
             self.pauseStartDate = nil
+            
+            // Initialize kilometer segmentation
+            self.lastAnnouncedKilometer = 0
+            self.segmentStartDistance = 0
+            self.segmentStartTime = startDate
+            
             logger.info("✅ Workout session successfully started and active")
             
             // Start real-time data collection
@@ -155,16 +173,19 @@ public final class WorkoutSessionViewModel {
 
         // Observe snapshot requests from iOS
         snapshotObserver = NotificationCenter.default.addObserver(forName: .watchSyncSnapshotRequested, object: nil, queue: .main) { [weak self] notif in
-            guard let self = self, let wid = notif.object as? UUID, wid == self.workoutId else { return }
-            let pace = (self.distance > 0 && self.elapsedTime > 0) ? (self.elapsedTime / max(self.distance, 0.001)) : nil
-            WatchSyncService.shared.sendMetricUpdate(
-                workoutId: wid,
-                currentDistance: self.distance,
-                currentDuration: self.elapsedTime,
-                currentPace: pace,
-                liveHeartRate: self.heartRate > 0 ? self.heartRate : nil,
-                caloriesBurned: self.activeEnergy > 0 ? self.activeEnergy : nil
-            )
+            guard let self = self, let wid = notif.object as? UUID else { return }
+            Task { @MainActor in
+                guard wid == self.workoutId else { return }
+                let pace = (self.distance > 0 && self.elapsedTime > 0) ? (self.elapsedTime / max(self.distance, 0.001)) : nil
+                WatchSyncService.shared.sendMetricUpdate(
+                    workoutId: wid,
+                    currentDistance: self.distance,
+                    currentDuration: self.elapsedTime,
+                    currentPace: pace,
+                    liveHeartRate: self.heartRate > 0 ? self.heartRate : nil,
+                    caloriesBurned: self.activeEnergy > 0 ? self.activeEnergy : nil
+                )
+            }
         }
     }
     
@@ -218,7 +239,14 @@ public final class WorkoutSessionViewModel {
             stopRealTimeDataCollection()
             
             let endDate = Date()
-            session.end()
+            
+            // Check session state before ending to prevent HealthKit state machine errors
+            if session.state == .running || session.state == .paused {
+                session.end()
+            } else {
+                logger.warning("⚠️ Workout session already ended, state: \(session.state.rawValue)")
+            }
+            
             try await builder.endCollection(at: endDate)
             
             // Save the workout
@@ -256,6 +284,11 @@ public final class WorkoutSessionViewModel {
             self.activeEnergy = 0
             self.distance = 0
             
+            // Reset kilometer segmentation
+            self.lastAnnouncedKilometer = 0
+            self.segmentStartDistance = 0
+            self.segmentStartTime = nil
+            
         } catch {
             errorMessage = "Workout konnte nicht beendet werden: \(error.localizedDescription)"
         }
@@ -273,6 +306,9 @@ public final class WorkoutSessionViewModel {
             elapsedTime = max(0, base - accumulatedPause)
         }
         
+        // Check for kilometer completion
+        await checkKilometerCompletion()
+        
         // Real metrics are updated via HealthKit queries
         // This method just ensures elapsed time is current
     }
@@ -282,7 +318,8 @@ public final class WorkoutSessionViewModel {
     private func startRealTimeDataCollection() async {
         // Start timer for elapsed time updates
         await MainActor.run {
-            metricsUpdateTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+            metricsUpdateTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+                guard let self = self else { return }
                 Task { @MainActor in
                     await self.updateMetrics()
                     if let wid = self.workoutId {
@@ -341,14 +378,16 @@ public final class WorkoutSessionViewModel {
             anchor: nil,
             limit: HKObjectQueryNoLimit
         ) { [weak self] _, samples, _, _, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                self?.processHeartRateSamples(samples)
+                self.processHeartRateSamples(samples)
             }
         }
         
         query.updateHandler = { [weak self] _, samples, _, _, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                self?.processHeartRateSamples(samples)
+                self.processHeartRateSamples(samples)
             }
         }
         
@@ -374,16 +413,16 @@ public final class WorkoutSessionViewModel {
             anchor: distanceAnchor,
             limit: HKObjectQueryNoLimit
         ) { [weak self] _, samples, _, newAnchor, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                guard let self else { return }
                 self.distanceAnchor = newAnchor
                 self.updateDistance(with: samples, reset: true, type: distanceType)
             }
         }
 
         query.updateHandler = { [weak self] _, samples, _, newAnchor, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                guard let self else { return }
                 self.distanceAnchor = newAnchor
                 self.updateDistance(with: samples, reset: false, type: distanceType)
             }
@@ -404,14 +443,16 @@ public final class WorkoutSessionViewModel {
             anchor: nil,
             limit: HKObjectQueryNoLimit
         ) { [weak self] _, samples, _, _, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                self?.processActiveEnergySamples(samples)
+                self.processActiveEnergySamples(samples)
             }
         }
         
         query.updateHandler = { [weak self] _, samples, _, _, _ in
+            guard let self = self else { return }
             Task { @MainActor in
-                self?.processActiveEnergySamples(samples)
+                self.processActiveEnergySamples(samples)
             }
         }
         
@@ -473,5 +514,213 @@ public final class WorkoutSessionViewModel {
         }
         
         self.activeEnergy = totalEnergy
+    }
+    
+    // MARK: - Kilometer Segmentation
+    
+    private func checkKilometerCompletion() async {
+        guard let workoutId = workoutId else { return }
+        
+        let currentKilometer = Int(distance / 1000)
+        
+        // Prüfe auf neuen Kilometer-Abschluss
+        print("[WorkoutSession] checkKilometerCompletion: currentKilometer=\(currentKilometer), lastAnnouncedKilometer=\(lastAnnouncedKilometer)")
+        if currentKilometer > lastAnnouncedKilometer {
+            let segmentIndex = lastAnnouncedKilometer + 1
+            print("[WorkoutSession] New kilometer completed: \(segmentIndex)")
+            
+            // Berechne Segment-Metriken
+            let segmentDistance = Double(currentKilometer) * 1000 - segmentStartDistance
+            let segmentDuration = Date().timeIntervalSince(segmentStartTime ?? Date())
+            let avgPace = calculateAveragePace(distance: segmentDistance, duration: segmentDuration)
+            _ = calculateAverageSpeed(distance: segmentDistance, duration: segmentDuration)
+            
+            // Sende Benachrichtigung und Voice Summary
+            await localNotificationService.sendKilometerNotification(
+                workoutId: workoutId,
+                segmentIndex: segmentIndex,
+                avgPace: avgPace,
+                avgHeartRate: heartRate,
+                duration: segmentDuration,
+                distance: segmentDistance
+            )
+            
+            print("[WorkoutSession] Calling voiceSummaryService.speakKilometerSummary for segment \(segmentIndex)")
+            voiceSummaryService.speakKilometerSummary(
+                segmentIndex: segmentIndex,
+                avgPace: avgPace,
+                avgHeartRate: heartRate,
+                duration: segmentDuration
+            )
+            
+            // Send segment to iPhone via WatchConnectivity
+            WatchSyncService.shared.sendKilometerSegment(
+                workoutId: workoutId,
+                segmentIndex: segmentIndex,
+                avgPace: avgPace,
+                avgHeartRate: heartRate,
+                duration: segmentDuration,
+                distance: segmentDistance
+            )
+            
+            // Aktualisiere Tracking-State
+            lastAnnouncedKilometer = currentKilometer
+            segmentStartDistance = Double(currentKilometer) * 1000
+            segmentStartTime = Date()
+            
+            logger.info("🏃‍♂️ Completed kilometer \(segmentIndex) at \(self.distance)m")
+        }
+    }
+    
+    private func calculateAveragePace(distance: Double, duration: TimeInterval) -> Double {
+        guard distance > 0 && duration > 0 else { return 0 }
+        // Pace in Sekunden pro Kilometer
+        return duration / (distance / 1000)
+    }
+    
+    private func calculateAverageSpeed(distance: Double, duration: TimeInterval) -> Double {
+        guard distance > 0 && duration > 0 else { return 0 }
+        // Geschwindigkeit in Metern pro Sekunde
+        return distance / duration
+    }
+    
+    // MARK: - iPhone Workout Control Methods
+    
+    /// Startet die Steuerung eines iPhone-Workouts
+    public func startiPhoneWorkoutControl(workoutId: UUID, activity: WorkoutActivityType) {
+        logger.info("📱 Starting iPhone workout control for workout: \(workoutId)")
+        
+        isiPhoneWorkout = true
+        iphoneWorkoutId = workoutId
+        iphoneWorkoutActivity = activity
+        isActive = true
+        isPaused = false
+        
+        // Setze Workout-Daten für UI-Anzeige
+        currentActivity = activity.healthKitWorkoutType
+        startDate = Date()
+        
+        // Starte echte HealthKit-Datensammlung für iPhone-Workout
+        Task {
+            await startRealTimeDataCollection()
+        }
+        
+        logger.info("✅ iPhone workout control started with HealthKit data collection")
+    }
+    
+    /// Pausiert das iPhone-Workout
+    public func pauseiPhoneWorkout() async {
+        guard isiPhoneWorkout else { return }
+        
+        logger.info("⏸️ Pausing iPhone workout")
+        isLoading = true
+        
+        WatchSyncService.shared.pauseiPhoneWorkout()
+        
+        isPaused = true
+        
+        // Stoppe HealthKit-Datensammlung während Pause
+        stopRealTimeDataCollection()
+        
+        isLoading = false
+        
+        logger.info("✅ iPhone workout paused")
+    }
+    
+    /// Setzt das iPhone-Workout fort
+    public func resumeiPhoneWorkout() async {
+        guard isiPhoneWorkout else { return }
+        
+        logger.info("▶️ Resuming iPhone workout")
+        isLoading = true
+        
+        WatchSyncService.shared.resumeiPhoneWorkout()
+        
+        isPaused = false
+        
+        // Starte HealthKit-Datensammlung wieder
+        Task {
+            await startRealTimeDataCollection()
+        }
+        
+        isLoading = false
+        
+        logger.info("✅ iPhone workout resumed")
+    }
+    
+    /// Stoppt das iPhone-Workout
+    public func stopiPhoneWorkout() async {
+        guard isiPhoneWorkout else { return }
+        
+        logger.info("⏹️ Stopping iPhone workout")
+        isLoading = true
+        
+        WatchSyncService.shared.stopiPhoneWorkout()
+        
+        // Stoppe HealthKit-Datensammlung
+        stopRealTimeDataCollection()
+        
+        // Reset state
+        isiPhoneWorkout = false
+        iphoneWorkoutId = nil
+        iphoneWorkoutActivity = nil
+        isActive = false
+        isPaused = false
+        isLoading = false
+        
+        logger.info("✅ iPhone workout stopped")
+    }
+    
+    /// Prüft ob ein iPhone-Workout aktiv ist
+    public func checkForActiveiPhoneWorkout() -> Bool {
+        return WatchSyncService.shared.hasActiveWorkoutFromiPhone
+    }
+    
+    /// Lädt aktives iPhone-Workout
+    public func loadActiveiPhoneWorkout() {
+        guard WatchSyncService.shared.hasActiveWorkoutFromiPhone else { return }
+        
+        isiPhoneWorkout = true
+        iphoneWorkoutId = WatchSyncService.shared.activeWorkoutId
+        iphoneWorkoutActivity = WatchSyncService.shared.activeWorkoutActivity
+        isActive = true
+        isPaused = (WatchSyncService.shared.activeWorkoutStatus == "paused")
+        
+        // Starte Metriken-Updates für iPhone-Workout
+        startiPhoneWorkoutMetricsUpdates()
+        
+        logger.info("📱 iPhone workout loaded: \(self.iphoneWorkoutId?.uuidString ?? "unknown")")
+    }
+    
+    /// Startet Metriken-Updates für iPhone-Workouts
+    private func startiPhoneWorkoutMetricsUpdates() {
+        guard isiPhoneWorkout else { return }
+        
+        // Timer für regelmäßige Metriken-Updates
+        metricsUpdateTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            Task { @MainActor in
+                guard self.isiPhoneWorkout else { return }
+                await self.updateiPhoneWorkoutMetrics()
+            }
+        }
+    }
+    
+    /// Aktualisiert Metriken für iPhone-Workouts mit echten HealthKit-Daten
+    private func updateiPhoneWorkoutMetrics() async {
+        guard isiPhoneWorkout, let workoutId = iphoneWorkoutId else { return }
+        
+        // Verwende echte HealthKit-Daten von der Watch
+        // elapsedTime wird automatisch durch den Timer aktualisiert
+        
+        // Sende echte Metriken-Update an iPhone
+        WatchSyncService.shared.sendMetricUpdate(
+            workoutId: workoutId,
+            currentDistance: distance,
+            currentDuration: elapsedTime,
+            currentPace: (distance > 0 && elapsedTime > 0) ? (elapsedTime / max(distance, 0.001)) : nil,
+            liveHeartRate: heartRate > 0 ? heartRate : nil,
+            caloriesBurned: activeEnergy > 0 ? activeEnergy : nil
+        )
     }
 }

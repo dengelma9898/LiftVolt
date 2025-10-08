@@ -10,6 +10,7 @@ public enum SyncEventType: String, CaseIterable, Codable {
     case stopConfirmed = "stopConfirmed"
     case statusUpdate = "statusUpdate"
     case metricUpdate = "metricUpdate"
+    case kilometerSegment = "kilometerSegment"
     case syncAck = "syncAck"
     
     var displayName: String {
@@ -28,6 +29,8 @@ public enum SyncEventType: String, CaseIterable, Codable {
             return "Status aktualisiert"
         case .metricUpdate:
             return "Metriken aktualisiert"
+        case .kilometerSegment:
+            return "Kilometer-Segment"
         case .syncAck:
             return "Sync bestätigt"
         }
@@ -43,7 +46,7 @@ public enum SyncEventType: String, CaseIterable, Codable {
             return 3
         case .pause, .resume:
             return 2
-        case .statusUpdate, .metricUpdate, .syncAck:
+        case .statusUpdate, .metricUpdate, .kilometerSegment, .syncAck:
             return 1
         }
     }
@@ -197,6 +200,20 @@ public struct SyncEvent: Codable, Identifiable, Equatable {
         )
     }
     
+    public static func kilometerSegment(
+        sourceDevice: DeviceType,
+        workoutId: UUID,
+        segment: WorkoutSegmentData
+    ) -> SyncEvent {
+        let payload = SyncEventPayload.kilometerSegment(segment: segment)
+        return SyncEvent(
+            type: .kilometerSegment,
+            sourceDevice: sourceDevice,
+            workoutId: workoutId,
+            payload: payload
+        )
+    }
+    
     public static func syncAck(
         sourceDevice: DeviceType,
         workoutId: UUID,
@@ -218,6 +235,7 @@ public enum SyncEventPayload: Codable, Equatable {
     case start(activityType: WorkoutActivityType)
     case statusUpdate(status: WorkoutStatus)
     case metricUpdate(metrics: LiveWorkoutMetrics)
+    case kilometerSegment(segment: WorkoutSegmentData)
     case stopConfirmed(metrics: WorkoutSummaryMetrics)
     case syncAck(acknowledgedEventId: UUID)
     
@@ -229,11 +247,52 @@ public enum SyncEventPayload: Codable, Equatable {
             return WorkoutStatus.allCases.contains(status)
         case .metricUpdate(let metrics):
             return metrics.isValid
+        case .kilometerSegment(let segment):
+            return segment.isValid
         case .stopConfirmed(let metrics):
             return metrics.isValid
         case .syncAck:
             return true
         }
+    }
+}
+
+// MARK: - Workout Segment Data
+
+public struct WorkoutSegmentData: Codable, Equatable {
+    public let segmentIndex: Int
+    public let avgPace: Double
+    public let avgHeartRate: Double
+    public let duration: TimeInterval
+    public let distance: Double
+    public let startDate: Date
+    public let endDate: Date
+    
+    public init(
+        segmentIndex: Int,
+        avgPace: Double,
+        avgHeartRate: Double,
+        duration: TimeInterval,
+        distance: Double,
+        startDate: Date,
+        endDate: Date
+    ) {
+        self.segmentIndex = segmentIndex
+        self.avgPace = avgPace
+        self.avgHeartRate = avgHeartRate
+        self.duration = duration
+        self.distance = distance
+        self.startDate = startDate
+        self.endDate = endDate
+    }
+    
+    public var isValid: Bool {
+        return segmentIndex > 0 && 
+               avgPace > 0 && 
+               avgHeartRate > 0 && 
+               duration > 0 && 
+               distance > 0 && 
+               startDate < endDate
     }
 }
 

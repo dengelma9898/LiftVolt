@@ -31,8 +31,8 @@ public final class WorkoutSummaryBuilder {
             throw WorkoutSummaryError.sessionNotCompleted
         }
         
-        // Get all metrics for this session
-        let metrics = try await getWorkoutMetrics(for: session)
+        // Get all segments for this session
+        let segments = try await getWorkoutSegments(for: session)
         
         // Calculate totals
         let totalDistance = session.totalDistance
@@ -40,8 +40,8 @@ public final class WorkoutSummaryBuilder {
         let averagePace = calculateAveragePace(distance: totalDistance, duration: totalDuration)
         
         // Calculate segment-based metrics
-        let segmentSummaries = buildSegmentSummaries(from: metrics)
-        let averageHeartRate = calculateAverageHeartRate(from: metrics, session: session)
+        let segmentSummaries = buildSegmentSummaries(from: segments)
+        let averageHeartRate = calculateAverageHeartRate(from: segments, session: session)
         
         return WorkoutSummary(
             sessionId: session.id!,
@@ -78,24 +78,31 @@ public final class WorkoutSummaryBuilder {
     // MARK: - Private Methods
     
     @MainActor
-    private func getWorkoutMetrics(for session: WorkoutSession) async throws -> [WorkoutMetric] {
-        let request: NSFetchRequest<WorkoutMetric> = WorkoutMetric.fetchRequest()
-        // Filter über Relationship statt nicht vorhandenem Feld "sessionId"
-        request.predicate = NSPredicate(format: "session == %@", session)
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \WorkoutMetric.segmentIndex, ascending: true)]
+    private func getWorkoutSegments(for session: WorkoutSession) async throws -> [WorkoutSegment] {
+        let request: NSFetchRequest<WorkoutSegment> = WorkoutSegment.fetchRequest()
+        request.predicate = NSPredicate(format: "workoutId == %@", session.id! as CVarArg)
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \WorkoutSegment.segmentIndex, ascending: true)]
         
         return try context.fetch(request)
     }
     
     @MainActor
-    private func buildSegmentSummaries(from metrics: [WorkoutMetric]) -> [SegmentSummary] {
-        return metrics.map { metric in
+    private func buildSegmentSummaries(from segments: [WorkoutSegment]) -> [SegmentSummary] {
+        // Berechne Gesamtdurchschnitt für Pace-Variation
+        let averagePace = segments.reduce(0.0) { $0 + $1.avgPace } / Double(segments.count)
+        
+        return segments.map { segment in
             SegmentSummary(
-                segmentIndex: Int(metric.segmentIndex),
-                distance: metric.distance, 
-                duration: metric.duration,
-                pace: metric.pace,
-                averageHeartRate: metric.averageHeartRate
+                segmentIndex: Int(segment.segmentIndex),
+                distance: segment.distance, 
+                duration: segment.duration,
+                pace: segment.avgPace,
+                averageSpeed: segment.avgSpeed,
+                averageHeartRate: segment.avgHeartRate,
+                calories: segment.calories,
+                cadence: segment.cadence,
+                intensityZone: calculateIntensityZone(heartRate: segment.avgHeartRate),
+                paceVariation: calculatePaceVariation(segmentPace: segment.avgPace, averagePace: averagePace)
             )
         }
     }
@@ -105,15 +112,48 @@ public final class WorkoutSummaryBuilder {
         return duration / distance // seconds per meter
     }
     
-    private func calculateAverageHeartRate(from metrics: [WorkoutMetric], session: WorkoutSession) -> Double? {
+    private func calculateAverageHeartRate(from segments: [WorkoutSegment], session: WorkoutSession) -> Double? {
         // First try to get from segments
-        let segmentHRs = metrics.compactMap { $0.averageHeartRate > 0 ? $0.averageHeartRate : nil }
+        let segmentHRs = segments.compactMap { $0.avgHeartRate > 0 ? $0.avgHeartRate : nil }
         if !segmentHRs.isEmpty {
             return segmentHRs.reduce(0, +) / Double(segmentHRs.count)
         }
         
         // Fall back to session average
         return session.averageHeartRate > 0 ? session.averageHeartRate : nil
+    }
+    
+    private func calculateIntensityZone(heartRate: Double?) -> String? {
+        guard let heartRate = heartRate, heartRate > 0 else { return nil }
+        
+        // Einfache Herzfrequenz-Zonen basierend auf Maximal-Herzfrequenz (220 - Alter)
+        // Annahme: Durchschnittsalter 35 Jahre → Max-HF = 185 bpm
+        let maxHeartRate = 185.0
+        
+        let zonePercentage = heartRate / maxHeartRate
+        
+        switch zonePercentage {
+        case 0.0..<0.6:
+            return "Zone 1"
+        case 0.6..<0.7:
+            return "Zone 2"
+        case 0.7..<0.8:
+            return "Zone 3"
+        case 0.8..<0.9:
+            return "Zone 4"
+        case 0.9...1.0:
+            return "Zone 5"
+        default:
+            return "Zone 5+"
+        }
+    }
+    
+    private func calculatePaceVariation(segmentPace: Double, averagePace: Double) -> Double? {
+        guard segmentPace > 0 && averagePace > 0 else { return nil }
+        
+        // Berechne prozentuale Abweichung vom Durchschnitt
+        let variation = ((segmentPace - averagePace) / averagePace) * 100
+        return variation
     }
 }
 
@@ -138,7 +178,12 @@ public struct SegmentSummary {
     public let distance: Double
     public let duration: TimeInterval
     public let pace: Double
+    public let averageSpeed: Double
     public let averageHeartRate: Double?
+    public let calories: Double?
+    public let cadence: Double?
+    public let intensityZone: String?
+    public let paceVariation: Double?
 }
 
 public enum WorkoutSummaryError: LocalizedError {

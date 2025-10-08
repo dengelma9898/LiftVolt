@@ -1,9 +1,16 @@
 import Foundation
 import WatchConnectivity
+import Combine
 
 final class WatchSyncService: NSObject, WCSessionDelegate {
     static let shared = WatchSyncService()
-
+    
+    // MARK: - Properties
+    @Published var hasActiveWorkoutFromiPhone = false
+    @Published var activeWorkoutId: UUID?
+    @Published var activeWorkoutActivity: WorkoutActivityType?
+    @Published var activeWorkoutStatus: String = "inactive"
+    
     private override init() {
         super.init()
         if WCSession.isSupported() {
@@ -49,6 +56,11 @@ final class WatchSyncService: NSObject, WCSessionDelegate {
         }
     }
 
+    func sendStopRequest(workoutId: UUID) {
+        let payload: [String: Any] = [:]
+        sendEvent(type: "stopRequested", workoutId: workoutId, payload: payload)
+    }
+
     func sendStopConfirmed(workoutId: UUID,
                            totalDistance: Double,
                            totalDuration: TimeInterval,
@@ -88,6 +100,27 @@ final class WatchSyncService: NSObject, WCSessionDelegate {
             "metricUpdate": ["metrics": metrics]
         ]
         sendEvent(type: "metricUpdate", workoutId: workoutId, payload: payload)
+    }
+    
+    func sendKilometerSegment(workoutId: UUID,
+                              segmentIndex: Int,
+                              avgPace: Double,
+                              avgHeartRate: Double,
+                              duration: TimeInterval,
+                              distance: Double) {
+        let segment: [String: Any] = [
+            "segmentIndex": segmentIndex,
+            "avgPace": avgPace,
+            "avgHeartRate": avgHeartRate,
+            "duration": duration,
+            "distance": distance,
+            "startDate": ISO8601DateFormatter().string(from: Date().addingTimeInterval(-duration)),
+            "endDate": ISO8601DateFormatter().string(from: Date())
+        ]
+        let payload: [String: Any] = [
+            "kilometerSegment": ["segment": segment]
+        ]
+        sendEvent(type: "kilometerSegment", workoutId: workoutId, payload: payload)
     }
 
     // MARK: - Private
@@ -145,6 +178,11 @@ final class WatchSyncService: NSObject, WCSessionDelegate {
 
     // MARK: - WCSessionDelegate
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
+    
+    @objc func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
+        // Handle incoming application context from iPhone
+        handleIncomingApplicationContext(applicationContext)
+    }
 
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String : Any]) {
         handleIncoming(wrapper: userInfo)
@@ -180,15 +218,97 @@ final class WatchSyncService: NSObject, WCSessionDelegate {
               let workoutIdStr = payload["workoutId"] as? String,
               let wid = UUID(uuidString: workoutIdStr) else { return }
 
+        // Handle stopConfirmed - just reset state, no summary needed
+        if type == "stopConfirmed" {
+            DispatchQueue.main.async {
+                self.hasActiveWorkoutFromiPhone = false
+                self.activeWorkoutId = nil
+                self.activeWorkoutActivity = nil
+                self.activeWorkoutStatus = "inactive"
+            }
+            
+            NotificationCenter.default.post(
+                name: .watchActiveWorkoutFromiPhone,
+                object: nil,
+                userInfo: ["status": "inactive"]
+            )
+            return
+        }
+
         NotificationCenter.default.post(name: .watchSyncEventReceived,
                                         object: nil,
                                         userInfo: ["type": type, "workoutId": wid])
+    }
+    
+    
+    private func handleIncomingApplicationContext(_ context: [String: Any]) {
+        // Check if this is an active workout context from iPhone
+        if let status = context["status"] as? String,
+           let workoutIdStr = context["workoutId"] as? String,
+           let workoutId = UUID(uuidString: workoutIdStr),
+           let activityStr = context["activityType"] as? String,
+           let activity = WorkoutActivityType(rawValue: activityStr) {
+            
+            DispatchQueue.main.async {
+                self.activeWorkoutId = workoutId
+                self.activeWorkoutActivity = activity
+                self.activeWorkoutStatus = status
+                self.hasActiveWorkoutFromiPhone = (status == "active" || status == "paused")
+            }
+            
+            // Post notification for UI updates
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(
+                    name: .watchActiveWorkoutFromiPhone,
+                    object: nil,
+                    userInfo: [
+                        "workoutId": workoutId,
+                        "activity": activity,
+                        "status": status
+                    ]
+                )
+            }
+        } else if let status = context["status"] as? String, status == "inactive" {
+            // iPhone workout ended
+            DispatchQueue.main.async {
+                self.hasActiveWorkoutFromiPhone = false
+                self.activeWorkoutId = nil
+                self.activeWorkoutActivity = nil
+                self.activeWorkoutStatus = "inactive"
+            }
+            
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(
+                    name: .watchActiveWorkoutFromiPhone,
+                    object: nil,
+                    userInfo: ["status": "inactive"]
+                )
+            }
+        }
+    }
+    
+    // MARK: - Public Methods for iPhone Workout Control
+    
+    func pauseiPhoneWorkout() {
+        guard let workoutId = activeWorkoutId else { return }
+        sendPause(workoutId: workoutId)
+    }
+    
+    func resumeiPhoneWorkout() {
+        guard let workoutId = activeWorkoutId else { return }
+        sendResume(workoutId: workoutId)
+    }
+    
+    func stopiPhoneWorkout() {
+        guard let workoutId = activeWorkoutId else { return }
+        sendStopRequest(workoutId: workoutId)
     }
 }
 
 extension Notification.Name {
     static let watchSyncSnapshotRequested = Notification.Name("watchSyncSnapshotRequested")
     static let watchSyncEventReceived = Notification.Name("watchSyncEventReceived")
+    static let watchActiveWorkoutFromiPhone = Notification.Name("watchActiveWorkoutFromiPhone")
 }
 
 

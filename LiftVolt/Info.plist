@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleName</key>
+	<string>LiftVolt</string>
+	<key>CFBundleDisplayName</key>
+	<string>LiftVolt</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -9,6 +13,8 @@
 		<string>location</string>
 	</array>
 	<key>UIObservationTrackingEnabled</key>
+	<true/>
+	<key>NSObservationTrackingEnabled</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>LiftVolt nutzt deinen Standort zur Erfassung von Outdoor‑Distanzen und Routen.</string>
@@ -19,5 +25,7 @@
 		<key>LocationPurposeWorkout</key>
 		<string>Benötigt präzisen Standort, um Distanz und Pace während Outdoor‑Workouts korrekt zu messen.</string>
 	</dict>
+	<key>NSUserNotificationsUsageDescription</key>
+	<string>LiftVolt sendet Kilometer-Benachrichtigungen während deiner Workouts, um dich über deinen Fortschritt zu informieren.</string>
 </dict>
 </plist>

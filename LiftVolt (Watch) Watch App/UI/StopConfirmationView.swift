@@ -91,21 +91,23 @@ struct StopConfirmationView: View {
         
         // Echtes Workout-Stopp über ViewModel
         Task {
-            do {
+            if viewModel.isiPhoneWorkout {
+                // iPhone-Workout stoppen
+                await viewModel.stopiPhoneWorkout()
+            } else {
+                // Lokales Watch-Workout stoppen
                 await viewModel.endWorkout()
+            }
+            
+            await MainActor.run {
+                print("watchOS 26: Workout erfolgreich beendet")
+                isProcessing = false
                 
-                await MainActor.run {
-                    print("watchOS 26: Workout erfolgreich beendet und in HealthKit gespeichert")
-                    isProcessing = false
-                    
-                    // Sheet schließen und Success signalisieren
+                // Sheet schließen und Success signalisieren
+                // Verzögerung um UI-Präsentationskonflikte zu vermeiden
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     dismiss()
                     onCompletion(true)
-                }
-            } catch {
-                await MainActor.run {
-                    print("Fehler beim Beenden des Workouts: \(error)")
-                    isProcessing = false
                 }
             }
         }

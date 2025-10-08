@@ -2,9 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleName</key>
+	<string>LiftVolt Watch</string>
+	<key>CFBundleDisplayName</key>
+	<string>LiftVolt</string>
 	<key>NSAppTransportSecurity</key>
 	<dict/>
 	<key>NSObservationTrackingEnabled</key>
 	<true/>
+	<key>UIObservationTrackingEnabled</key>
+	<true/>
+	<key>NSUserNotificationsUsageDescription</key>
+	<string>LiftVolt sendet Kilometer-Benachrichtigungen während deiner Workouts, um dich über deinen Fortschritt zu informieren.</string>
 </dict>
 </plist>

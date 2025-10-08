@@ -164,6 +164,9 @@ public final class WorkoutCoordinator {
             self.deviceRole = .primary
             
             startLiveUpdates()
+            
+            // Update Watch Application Context
+            WorkoutSyncService.shared.updateWatchApplicationContext(for: session)
 #if os(iOS)
             if currentDevice == .phone {
                 let isOutdoor = configureLocationService(for: session)
@@ -228,6 +231,9 @@ public final class WorkoutCoordinator {
             await handleSyncEvent(syncEvent)
             await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
+            // Update Watch Application Context
+            WorkoutSyncService.shared.updateWatchApplicationContext(for: session)
+            
             stopLiveUpdates()
 #if os(iOS)
             if currentDevice == .phone {
@@ -267,6 +273,9 @@ public final class WorkoutCoordinator {
             )
             await handleSyncEvent(syncEvent)
             await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
+            
+            // Update Watch Application Context
+            WorkoutSyncService.shared.updateWatchApplicationContext(for: session)
             
             startLiveUpdates()
 #if os(iOS)
@@ -370,6 +379,9 @@ public final class WorkoutCoordinator {
             await handleSyncEvent(syncEvent)
             await WorkoutSyncService.shared.sendSyncEvent(syncEvent)
             
+            // Update Watch Application Context (inactive)
+            WorkoutSyncService.shared.updateWatchApplicationContext(for: session)
+            
             stopLiveUpdates()
 #if os(iOS)
             if currentDevice == .phone {
@@ -422,6 +434,8 @@ public final class WorkoutCoordinator {
             await handleMetricUpdateEvent(event)
         case .statusUpdate:
             await handleStatusUpdateEvent(event)
+        case .kilometerSegment:
+            await handleKilometerSegmentEvent(event)
         case .syncAck:
             await handleSyncAckEvent(event)
         }
@@ -673,18 +687,11 @@ public final class WorkoutCoordinator {
     private func handleStopRequestEvent(_ event: SyncEvent) async {
         guard let session = findSession(by: event.workoutId) else { return }
         
-        if let syncState = session.syncState {
-            var pendingActions = syncState.pendingActionsList
-            let stopAction = PendingAction(
-                type: .stopRequest,
-                sourceDevice: currentDevice,
-                payload: nil
-            )
-            if !pendingActions.contains(where: { $0.type == .stopRequest && $0.sourceDevice == currentDevice }) {
-                pendingActions.append(stopAction)
-                syncState.pendingActionsList = pendingActions
-                try? context.save()
-            }
+        // Actually stop the workout when stop request is received from Watch
+        do {
+            try await confirmStop()
+        } catch {
+            errorSubject.send(.healthKitError(error))
         }
     }
     
@@ -753,6 +760,33 @@ public final class WorkoutCoordinator {
             session.status = status.rawValue
             session.lastControlDevice = event.sourceDevice.rawValue
             try? context.save()
+        }
+    }
+    
+    private func handleKilometerSegmentEvent(_ event: SyncEvent) async {
+        guard let session = findSession(by: event.workoutId),
+              let payload = event.payload,
+              case .kilometerSegment(let segmentData) = payload else { return }
+        
+        // Persist segment in Core Data
+        let segment = WorkoutSegment(context: context)
+        segment.workoutId = event.workoutId
+        segment.segmentIndex = Int32(segmentData.segmentIndex)
+        segment.startDate = segmentData.startDate
+        segment.endDate = segmentData.endDate
+        segment.duration = segmentData.duration
+        segment.distance = segmentData.distance
+        segment.avgPace = segmentData.avgPace
+        segment.avgHeartRate = segmentData.avgHeartRate
+        segment.avgSpeed = segmentData.distance / segmentData.duration
+        segment.calories = 0 // Will be calculated later if needed
+        segment.cadence = 0 // Not available from watch data
+        
+        do {
+            try context.save()
+            logger.logGeneralEvent("✅ Kilometer segment persisted", context: "kilometer_segment_persist")
+        } catch {
+            logger.logError(error, context: "persist_kilometer_segment", category: .persistence)
         }
     }
     

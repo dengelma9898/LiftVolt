@@ -70,8 +70,9 @@
 ### V. Operative Absicherungen ohne automatisierte Tests
 - Automatisierte Tests sind nicht erforderlich; stattdessen MUSS jede Änderung eine strukturierte manuelle Testcheckliste durchlaufen.
 - Checklisten dokumentieren HealthKit-Berechtigungen, Workout-Start, Live-Tracking, Abschlusszusammenfassung und Datenpersistenz.
-- Build-Validierung erfolgt ausschließlich via XcodeMCP für alle Targets (iOS, watchOS).
-- Jede Änderung an Metriken oder Synchronisation MUSS in einer `.http`- oder Markdown-Testnotiz manuell verifiziert werden.
+- Build-Validierung erfolgt vorzugsweise über das MCP-Tool „XcodeBuild MCP" für alle Targets (iOS, watchOS). Alternativ ist die native „xcodebuild"-CLI zulässig, falls das MCP nicht verfügbar ist oder die Umgebung es erfordert. In beiden Fällen sind identische Targets zu bauen und ein non-interaktiver Modus zu verwenden.
+- **Keine HTTP-Test-Dateien**: `.http`-Dateien sind untersagt, da LiftVolt eine lokale iOS/watchOS-App ohne Server-APIs ist. Test-Verifikation erfolgt ausschließlich über manuelle Markdown-Checklisten in `docs/manual-checks/`.
+- Jede Änderung an Metriken oder Synchronisation MUSS in einer Markdown-Testnotiz manuell verifiziert werden.
 
 **Rationale**: Ressourcen werden auf schnelle Iteration gelegt; definierte manuelle Prüfpfade sichern dennoch Trainingsqualität und Datenschutz.
 
@@ -85,6 +86,7 @@
 ## Arbeitsweise
 - Architektur: Klare Trennung zwischen Datenzugriff (HealthKit/WorkoutKit), Domänenlogik und Präsentationsschicht. Verwende Protokolle und Test-Doubles zur Entkopplung, wo sinnvoll für manuelle Prüfungen. **Alle Komponenten sind strikt plattformspezifisch** - keine geteilten Dateien zwischen iOS und watchOS Targets.
 - Projektstruktur: Wir arbeiten im Repository (CLI/Editor), verändern die bestehende Ordnerstruktur jedoch nicht. Neue Dateien oder Unterordner werden ausschließlich innerhalb der vorhandenen Struktur ergänzt (keine Verschiebungen/Löschungen bestehender Ordner). Die Datei `LiftVolt.xcodeproj/project.pbxproj` wird nie manuell editiert; Anpassungen daran erfolgen, falls nötig, ausschließlich durch dich in Xcode.
+- Core Data Codegen-Policy: Für neue Core-Data-Entitäten verwenden wir ausschließlich das Xcode-Codegen der `.xcdatamodeld`. Es werden keine `+CoreDataClass.swift`/`+CoreDataProperties.swift` Dateien manuell eingecheckt. Begleitende Logik kommt in separate Extensions (z. B. `LiftVolt/Shared/Models/WorkoutSegment.swift`) ohne Duplikation generierter Properties. Begründung: verhindert "Multiple commands produce …"-Fehler und Doppeldefinitionen.
 - Entwicklungsprozess: Feature-Branches folgen dem `/specify → /plan → /tasks → /implement`-Workflow mit manuellen Testchecklisten als verpflichtendem Abschluss. Jede Task-Implementierung ist erst abgeschlossen, wenn sowohl der iOS- als auch der watchOS-Build über XcodeMCP erfolgreich validiert wurde.
 - UI-Entwicklung: Separate UI-Komponenten für iOS und watchOS gemäß Apple's Empfehlungen und Human Interface Guidelines. watchOS-UI folgt watchOS HIG (kompakte Layouts, Digital Crown, Haptic Feedback); iOS-UI folgt iOS HIG (Touch-Optimierung, große Bildschirme, Gestenerkennung).
 - Dokumentation: Jede neue Funktion dokumentiert Metrikdefinition, HealthKit-Berechtigungen, Nutzerfluss und die zugehörige manuelle Prüfsequenz in `docs/` oder projektspezifischen Ordnern.
@@ -96,6 +98,6 @@
 - Amendments: Änderungen bedürfen Review durch Projektverantwortliche und müssen im Repo dokumentiert werden.
 - Versionierung: Semantic Versioning (MAJOR.MINOR.PATCH). MAJOR bei Prinzipänderungen, MINOR bei neuen Leitplanken, PATCH bei Klarstellungen.
 - Compliance Review: Vor jedem Release erfolgt ein Check auf Prinzip-Erfüllung (Datenzugriff, manuelle Prüfpfade, Plattformparität, SwiftUI-Standards).
-- Tooling: Builds werden mit XcodeMCP durchgeführt; `.http`- oder Markdown-Checklisten dienen als verbindliche Nachweise für manuelle Tests.
+- Tooling: Builds werden mit „XcodeBuild MCP" (bevorzugt) oder alternativ mit der nativen „xcodebuild"-CLI durchgeführt; Markdown-Checklisten in `docs/manual-checks/` dienen als verbindliche Nachweise für manuelle Tests.
 
-**Version**: 1.3.0 | **Ratified**: 2025-09-28 | **Last Amended**: 2025-09-29
+**Version**: 1.3.2 | **Ratified**: 2025-09-28 | **Last Amended**: 2025-10-06

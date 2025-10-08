@@ -355,11 +355,12 @@ public final class WorkoutSyncService: NSObject {
         // Use transferUserInfo for background delivery; also try applicationContext for quick state hints
         session.transferUserInfo(message)
         if let workoutId = message["payload"] as? [String: Any],
-           let idStr = workoutId["workoutId"] as? String {
+           let idStr = workoutId["workoutId"] as? String,
+           let activityType = workoutId["activityType"] as? String {
             let ctx: [String: Any] = [
-                "type": "activeContext",
+                "status": "active",
                 "workoutId": idStr,
-                "status": "active"
+                "activityType": activityType
             ]
             try? session.updateApplicationContext(ctx)
         }
@@ -456,6 +457,29 @@ public final class WorkoutSyncService: NSObject {
         }
         
         try? context.save()
+    }
+    
+    // MARK: - Application Context Updates for Watch
+    
+    public func updateWatchApplicationContext(for workoutSession: WorkoutSession) {
+        guard isWatchConnectivitySupported else { return }
+        
+        let wcSession = WCSession.default
+        guard wcSession.activationState == .activated else { return }
+        
+        let ctx: [String: Any] = [
+            "status": workoutSession.statusEnum == .active ? "active" : 
+                     workoutSession.statusEnum == .paused ? "paused" : "inactive",
+            "workoutId": workoutSession.id!.uuidString,
+            "activityType": workoutSession.activityTypeEnum.rawValue
+        ]
+        
+        do {
+            try wcSession.updateApplicationContext(ctx)
+            print("[Sync] Updated application context for workout: \(workoutSession.id!.uuidString)")
+        } catch {
+            print("[Sync] Failed to update application context: \(error)")
+        }
     }
     
     private func getAllPendingActions() async -> [SyncEvent] {
@@ -605,7 +629,7 @@ public final class WorkoutSyncService: NSObject {
             }
         case .stopConfirmed:
             syncState.clearAllPendingActions()
-        case .statusUpdate, .metricUpdate:
+        case .statusUpdate, .metricUpdate, .kilometerSegment:
             break
         case .syncAck:
             if case .syncAck(let acknowledgedId) = event.payload {
@@ -723,17 +747,106 @@ extension WorkoutSyncService: WCSessionDelegate {
             }
             return
         }
-        guard let type = message["type"] as? String, type == "syncEvent", let payload = message["payload"] as? [String: Any] else {
+        
+        // Handle both new SyncEvent format and legacy WatchSyncService format
+        if let type = message["type"] as? String, type == "syncEvent" {
+            if let payload = message["payload"] as? [String: Any] {
+                do {
+                    let data = try JSONSerialization.data(withJSONObject: payload)
+                    let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+                    let event = try decoder.decode(SyncEvent.self, from: data)
+                    await self.receiveSyncEvent(event)
+                } catch {
+                    // Fallback: Try to parse legacy WatchSyncService format
+                    if let eventType = payload["type"] as? String,
+                       let workoutIdStr = payload["workoutId"] as? String,
+                       let workoutId = UUID(uuidString: workoutIdStr) {
+                        await handleLegacyWatchEvent(type: eventType, workoutId: workoutId, payload: payload)
+                    } else {
+                        await MainActor.run { errorSubject.send(.invalidPayload) }
+                    }
+                }
+            } else {
+                await MainActor.run { errorSubject.send(.invalidPayload) }
+            }
+        } else {
             await MainActor.run { errorSubject.send(.invalidPayload) }
-            return
         }
-        do {
-            let data = try JSONSerialization.data(withJSONObject: payload)
-            let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
-            let event = try decoder.decode(SyncEvent.self, from: data)
-            await self.receiveSyncEvent(event)
-        } catch {
-            await MainActor.run { errorSubject.send(.invalidPayload) }
+    }
+    
+    private func handleLegacyWatchEvent(type: String, workoutId: UUID, payload: [String: Any]) async {
+        switch type {
+        case "stopConfirmed":
+            // Parse metrics from legacy format
+            var metrics: WorkoutSummaryMetrics
+            if let stopConfirmed = payload["stopConfirmed"] as? [String: Any],
+               let metricsData = stopConfirmed["metrics"] as? [String: Any] {
+                let totalDistance = metricsData["totalDistance"] as? Double ?? 0
+                let totalDuration = metricsData["totalDuration"] as? TimeInterval ?? 0
+                let averagePace = metricsData["averagePace"] as? Double
+                let averageHeartRate = metricsData["averageHeartRate"] as? Double
+                let caloriesBurned = metricsData["caloriesBurned"] as? Double
+                let segmentCount = metricsData["segmentCount"] as? Int ?? 0
+                
+                metrics = WorkoutSummaryMetrics(
+                    totalDistance: totalDistance,
+                    totalDuration: totalDuration,
+                    averagePace: averagePace,
+                    averageHeartRate: averageHeartRate,
+                    caloriesBurned: caloriesBurned,
+                    segmentCount: segmentCount
+                )
+            } else {
+                // Fallback metrics
+                metrics = WorkoutSummaryMetrics(
+                    totalDistance: 0,
+                    totalDuration: 0,
+                    segmentCount: 0
+                )
+            }
+            
+            let syncEvent = SyncEvent.stopConfirmed(
+                sourceDevice: .watch,
+                workoutId: workoutId,
+                finalMetrics: metrics
+            )
+            await receiveSyncEvent(syncEvent)
+            
+        case "stopRequested":
+            let syncEvent = SyncEvent.stopRequested(
+                sourceDevice: .watch,
+                workoutId: workoutId
+            )
+            await receiveSyncEvent(syncEvent)
+            
+        case "pause":
+            let syncEvent = SyncEvent.pause(
+                sourceDevice: .watch,
+                workoutId: workoutId
+            )
+            await receiveSyncEvent(syncEvent)
+            
+        case "resume":
+            let syncEvent = SyncEvent.resume(
+                sourceDevice: .watch,
+                workoutId: workoutId
+            )
+            await receiveSyncEvent(syncEvent)
+            
+        case "start":
+            if let startData = payload["start"] as? [String: Any],
+               let activityStr = startData["activityType"] as? String,
+               let activityType = WorkoutActivityType(rawValue: activityStr) {
+                let syncEvent = SyncEvent.start(
+                    sourceDevice: .watch,
+                    workoutId: workoutId,
+                    activityType: activityType
+                )
+                await receiveSyncEvent(syncEvent)
+            }
+            
+        default:
+            print("Unknown legacy event type: \(type)")
         }
     }
     
