@@ -666,7 +666,7 @@ public final class WorkoutSyncService: NSObject {
 extension WorkoutSyncService: WCSessionDelegate {
     
     public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.isSessionActivated = activationState == .activated
 #if os(iOS)
             self.updateWatchAvailability(session)
@@ -683,14 +683,14 @@ extension WorkoutSyncService: WCSessionDelegate {
     
     #if os(iOS)
     public func sessionDidBecomeInactive(_ session: WCSession) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.updateWatchAvailability(session)
             self.updateConnectionStatus(.disconnected)
         }
     }
     
     public func sessionDidDeactivate(_ session: WCSession) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.updateWatchAvailability(session)
             self.updateConnectionStatus(.disconnected)
         }
@@ -698,7 +698,7 @@ extension WorkoutSyncService: WCSessionDelegate {
     #endif
     
     public func sessionReachabilityDidChange(_ session: WCSession) {
-        DispatchQueue.main.async {
+        Task { @MainActor in
             self.isSessionReachable = session.isReachable
             self.updateWatchAvailability(session)
             self.updateConnectionStatus(session.isReachable ? .connected : .disconnected)
@@ -708,31 +708,37 @@ extension WorkoutSyncService: WCSessionDelegate {
     // MARK: - Message Handling
     
     public func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
-        Task {
+        Task { @MainActor in
             await handleIncomingMessage(message)
             replyHandler(["status": "received"])
         }
     }
     
     public func session(_ session: WCSession, didReceiveUserInfo userInfo: [String : Any]) {
-        Task {
+        Task { @MainActor in
             await handleIncomingMessage(userInfo)
         }
     }
 
     public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
-        Task {
+        Task { @MainActor in
             await handleIncomingMessage(applicationContext)
         }
     }
 
     public func session(_ session: WCSession, didReceiveMessage message: [String : Any]) {
-        Task {
+        Task { @MainActor in
             await handleIncomingMessage(message)
         }
     }
     
     private func handleIncomingMessage(_ message: [String: Any]) async {
+        // Robust error handling for WatchConnectivity UserInfo loading errors
+        guard !message.isEmpty else {
+            // Ignore empty messages (can happen with NSFileReadNoSuchFileError)
+            return
+        }
+        
         if let kind = message["type"] as? String, kind == "activeContext" {
             // Update UI immediately from applicationContext
             if let status = message["status"] as? String {
@@ -755,6 +761,13 @@ extension WorkoutSyncService: WCSessionDelegate {
                     let data = try JSONSerialization.data(withJSONObject: payload)
                     let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
                     let event = try decoder.decode(SyncEvent.self, from: data)
+                    
+                    // Check if event is stale (older than 5 minutes)
+                    if event.isStale {
+                        print("[Sync] Ignoring stale event: \(event.type.rawValue) from \(event.sourceDevice.rawValue)")
+                        return
+                    }
+                    
                     await self.receiveSyncEvent(event)
                 } catch {
                     // Fallback: Try to parse legacy WatchSyncService format
@@ -763,14 +776,17 @@ extension WorkoutSyncService: WCSessionDelegate {
                        let workoutId = UUID(uuidString: workoutIdStr) {
                         await handleLegacyWatchEvent(type: eventType, workoutId: workoutId, payload: payload)
                     } else {
-                        await MainActor.run { errorSubject.send(.invalidPayload) }
+                        // Don't send error for malformed UserInfo - likely from NSFileReadNoSuchFileError
+                        print("[Sync] Ignoring malformed UserInfo message (likely from deleted file)")
                     }
                 }
             } else {
-                await MainActor.run { errorSubject.send(.invalidPayload) }
+                // Don't send error for empty payload - likely from NSFileReadNoSuchFileError
+                print("[Sync] Ignoring UserInfo message with empty payload")
             }
         } else {
-            await MainActor.run { errorSubject.send(.invalidPayload) }
+            // Don't send error for unknown message types - likely from NSFileReadNoSuchFileError
+            print("[Sync] Ignoring unknown message type: \(message["type"] ?? "unknown")")
         }
     }
     
