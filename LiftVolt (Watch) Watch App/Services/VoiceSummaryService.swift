@@ -7,8 +7,8 @@
 
 import Foundation
 import AVFoundation
-import WatchKit
 import Observation
+import WatchKit
 
 @MainActor
 @Observable
@@ -198,8 +198,12 @@ final class VoiceSummaryService: NSObject {
     
     private func isDeviceSilent() -> Bool {
         // Prüfe ob das Gerät lautlos ist
-        // TODO: Implementiere richtige Lautlos-Prüfung
-        return false
+        // Auf watchOS können wir nicht direkt auf den Silent-Modus zugreifen
+        // Stattdessen prüfen wir die Audio-Session-Konfiguration
+        let audioSession = AVAudioSession.sharedInstance()
+        
+        // Wenn die Audio-Session nicht aktiv ist oder auf stumm geschaltet wurde
+        return !audioSession.isOtherAudioPlaying && audioSession.outputVolume == 0.0
     }
     
     private func playHapticFallback() {

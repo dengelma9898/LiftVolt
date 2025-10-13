@@ -205,3 +205,4 @@ struct LiveWorkoutMetrics {
 iPhone-only workout tracking provides comprehensive distance, time, and pace tracking suitable for most fitness activities. While heart rate monitoring requires external hardware, the core functionality is robust and reliable. For users who prioritize heart rate data and advanced biometrics, an external heart rate monitor or Apple Watch is recommended.
 
 The implementation gracefully handles the absence of heart rate data and provides accurate tracking for all other metrics, making it a viable solution for users who prefer iPhone-only tracking.
+

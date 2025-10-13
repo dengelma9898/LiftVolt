@@ -8,6 +8,7 @@
 import Foundation
 import AVFoundation
 import Observation
+import WatchConnectivity
 
 @MainActor
 @Observable
@@ -149,8 +150,12 @@ final class VoiceSummaryService {
     }
     
     private func isWatchAvailable() -> Bool {
-        // TODO: Implementiere Watch-Verfügbarkeitsprüfung über WatchConnectivity
-        // Für jetzt: Placeholder
-        return false
+        // Prüfe WatchConnectivity-Support und Session-Status
+        guard WCSession.isSupported() else {
+            return false
+        }
+        
+        let session = WCSession.default
+        return session.isPaired && session.isWatchAppInstalled && session.isReachable
     }
 }
